@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360">
+  <rect width="480" height="360" fill="#faf9f6"/>
+  <rect width="480" height="92" fill="#0f2b38"/>
+  <circle cx="426" cy="46" r="13" fill="#e09b2d" stroke="#8ed6ce" stroke-width="2"/>
+  <text x="22" y="27" fill="#8ed6ce" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="11" font-weight="700" letter-spacing="0.6">D015 · TRANSIT · 2019</text>
+  <text x="22" y="56" fill="#ffffff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="21" font-weight="700">L 98-59 d</text>
+  <text x="22" y="77" fill="#c9d9e0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="11.5" font-weight="500">Host: L 98-59 · Transiting Exoplanet Survey Satellite…</text>
+  <rect x="20" y="106" width="440" height="196" rx="10" fill="#ffffff" stroke="#dfddd6" stroke-width="1.5"/>
+  <text x="36" y="124" fill="#6b7280" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="10" font-weight="700" letter-spacing="0.5">COMPOSITE PARAMETERS</text>
+  <text x="444" y="124" text-anchor="end" fill="#6b7280" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="10" font-weight="700" letter-spacing="0.5">NASA PSCOMPPARS</text>
+  <text x="36" y="148" fill="#525866" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="12.5" font-weight="600">Distance</text>
+  <text x="444" y="148" text-anchor="end" fill="#0f2b38" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="12.5" font-weight="700">10.62 pc (34.64 ly)</text>
+  <line x1="36" y1="159" x2="444" y2="159" stroke="#eeece6" stroke-width="1"/>
+  <text x="36" y="179" fill="#525866" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="12.5" font-weight="600">Radius / Mass</text>
+  <text x="444" y="179" text-anchor="end" fill="#0f2b38" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="12.5" font-weight="700">1.63 R⊕  ·  1.64 M⊕</text>
+  <line x1="36" y1="190" x2="444" y2="190" stroke="#eeece6" stroke-width="1"/>
+  <text x="36" y="210" fill="#525866" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="12.5" font-weight="600">Orbital Period</text>
+  <text x="444" y="210" text-anchor="end" fill="#0f2b38" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="12.5" font-weight="700">7.45 days (0.0494 AU)</text>
+  <line x1="36" y1="221" x2="444" y2="221" stroke="#eeece6" stroke-width="1"/>
+  <text x="36" y="241" fill="#525866" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="12.5" font-weight="600">Equilibrium Temp</text>
+  <text x="444" y="241" text-anchor="end" fill="#0f2b38" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="12.5" font-weight="700">416 K  ·  4.97 S⊕</text>
+  <line x1="36" y1="252" x2="444" y2="252" stroke="#eeece6" stroke-width="1"/>
+  <text x="36" y="272" fill="#525866" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="12.5" font-weight="600">Host Star</text>
+  <text x="444" y="272" text-anchor="end" fill="#0f2b38" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="12.5" font-weight="700">3,415 K  ·  0.316 R☉  ·  0.292 M☉</text>
+  <rect x="20" y="314" width="440" height="32" rx="7" fill="#f6f3e8" stroke="#d6c89a" stroke-width="1"/>
+  <text x="240" y="334" text-anchor="middle" fill="#4a3d14" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="11.5" font-weight="600">NASA Exoplanet Archive pscomppars · Canonical CC0-1.0</text>
+</svg>

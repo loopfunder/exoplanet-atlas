@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nearby Exoplanet Atlas — 30 Verified Worlds (NASA Exoplanet Archive)</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="canonical" href="https://loopfunder.github.io/exoplanet-atlas/" />
+  <meta name="description" content="Explore and compare 30 verified confirmed exoplanets from the NASA Exoplanet Archive (pscomppars) with canonical CC0-1.0 records and SHA-256 provenance." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Loopfunder" />
+  <meta property="og:url" content="https://loopfunder.github.io/exoplanet-atlas/" />
+  <meta property="og:title" content="Nearby Exoplanet Atlas" />
+  <meta property="og:description" content="30 verified confirmed exoplanets from 1.30 pc to 214.0 pc with canonical CC0-1.0 JSON records, shareable deep-links, and bulk NDJSON/CSV exports." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Nearby Exoplanet Atlas" />
+  <meta name="twitter:description" content="30 verified confirmed exoplanets from the NASA Exoplanet Archive (CC0-1.0)." />
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --surface-muted: #f3f2ee;
+      --header: #0f2b38;
+      --ink: #16181d;
+      --ink-muted: #5b6170;
+      --accent: #0f6b64;
+      --amber: #e09b2d;
+      --border: #dfddd6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    header {
+      background: var(--header);
+      color: #ffffff;
+      padding: 28px 0 24px;
+      border-bottom: 4px solid var(--amber);
+    }
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      line-height: 1.2;
+    }
+    header p {
+      margin: 0 0 14px;
+      color: #d6e4ea;
+      max-width: 780px;
+      font-size: 15px;
+    }
+    .header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      font-size: 13px;
+    }
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.12);
+      color: #e8f5f3;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .header-link {
+      color: #ffd382;
+      text-decoration: none;
+      font-weight: 600;
+      margin-left: auto;
+    }
+    .header-link:hover { text-decoration: underline; }
+    main { padding: 22px 0 40px; }
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .share-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-secondary {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .btn-secondary:hover { background: var(--surface-muted); }
+    .share-status {
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .hidden { display: none; }
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      margin-bottom: 5px;
+    }
+    select, input[type="text"], input[type="search"], input[type="number"] {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      background: #ffffff;
+      color: var(--ink);
+    }
+    .card-summary {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 16px;
+      background: var(--surface-muted);
+      border-radius: 10px;
+      margin-bottom: 16px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--header);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 5px;
+      vertical-align: middle;
+    }
+    .planet-heading {
+      font-size: 20px;
+      vertical-align: middle;
+    }
+    .summary-sub {
+      margin-top: 4px;
+      color: var(--ink-muted);
+      font-size: 14px;
+    }
+    .summary-thumb img {
+      display: block;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .metric {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      background: #ffffff;
+    }
+    .metric-label {
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+    .metric-value {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--header);
+      margin-top: 2px;
+    }
+    .metric-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+    .provenance {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      font-size: 13px;
+      color: var(--ink-muted);
+      display: grid;
+      gap: 6px;
+    }
+    .provenance a { color: var(--accent); }
+    .hash {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      word-break: break-all;
+      color: var(--ink);
+    }
+    .picker-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      background: var(--surface-muted);
+      margin-bottom: 16px;
+    }
+    .picker-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .picker-summary {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .picker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 6px 10px;
+      max-height: 170px;
+      overflow-y: auto;
+    }
+    .picker-chip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--ink);
+      margin: 0;
+    }
+    .picker-meta { color: var(--ink-muted); font-size: 12px; }
+    .table-scroll { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      background: var(--surface-muted);
+    }
+    th.num, td.num { text-align: right; white-space: nowrap; }
+    .cell-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    .exports-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .export-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      background: var(--surface-muted);
+    }
+    .export-card a {
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .export-card a:hover { text-decoration: underline; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 0 36px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    footer a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Nearby Exoplanet Atlas</h1>
+      <p>Canonical, byte-deterministic CC0-1.0 records for 30 confirmed exoplanets queried from the NASA Exoplanet Archive (pscomppars), ordered from 1.30 pc to 214.0 pc.</p>
+      <div class="header-meta">
+        <span class="stat-pill">30 Verified Planets</span>
+        <span class="stat-pill">1.30 – 214.0 pc</span>
+        <span class="stat-pill">Blind Agreement = 2</span>
+        <span class="stat-pill">CC0-1.0 Data</span>
+        <a class="header-link" href="https://loopfunder.com/help-build/exoplanet-atlas">View on Loopfunder</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div class="toolbar-row">
+        <div class="tabs" role="tablist" aria-label="Atlas views">
+          <button class="tab-btn" role="tab" id="tab-single" aria-selected="true" aria-controls="view-single">Single Planet Card</button>
+          <button class="tab-btn" role="tab" id="tab-compare" aria-selected="false" aria-controls="view-compare">Side-by-Side Comparison</button>
+          <button class="tab-btn" role="tab" id="tab-catalog" aria-selected="false" aria-controls="view-catalog">Catalog &amp; Bulk Exports</button>
+        </div>
+        <div class="share-bar">
+          <button type="button" id="copy-share-link" class="btn-secondary">Copy share link</button>
+          <span id="share-status" class="share-status" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <section id="view-single" class="panel" role="tabpanel" aria-labelledby="tab-single">
+        <div class="controls">
+          <div>
+            <label for="planet-select">Confirmed Exoplanet (by distance)</label>
+            <select id="planet-select"></select>
+          </div>
+        </div>
+        <div id="single-card-summary" class="card-summary"></div>
+        <div id="single-metrics" class="metrics"></div>
+        <div id="single-provenance" class="provenance"></div>
+      </section>
+
+      <section id="view-compare" class="panel hidden" role="tabpanel" aria-labelledby="tab-compare">
+        <div class="controls">
+          <div>
+            <label for="compare-search-input">Search planet, host star, or facility</label>
+            <input type="search" id="compare-search-input" placeholder="e.g. TRAPPIST-1, TESS, Keck" />
+          </div>
+          <div>
+            <label for="compare-method-select">Discovery method</label>
+            <select id="compare-method-select"></select>
+          </div>
+          <div>
+            <label for="compare-max-dist-input">Max distance (pc)</label>
+            <input type="number" id="compare-max-dist-input" min="0.1" max="10000" step="0.5" placeholder="e.g. 20" />
+          </div>
+        </div>
+
+        <div class="picker-box">
+          <div class="picker-header">
+            <span id="compare-filter-summary" class="picker-summary"></span>
+            <button type="button" id="compare-clear-btn" class="btn-secondary">Clear filter</button>
+          </div>
+          <div id="compare-planet-picker" class="picker-grid" role="group" aria-label="Select planets to compare"></div>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Planet &amp; Host</th>
+                <th class="num">Distance</th>
+                <th>Discovery</th>
+                <th class="num">Radius (R⊕)</th>
+                <th class="num">Mass (M⊕)</th>
+                <th class="num">Period (d)</th>
+                <th class="num">Eq. Temp (K)</th>
+                <th class="num">Insolation (S⊕)</th>
+                <th>NASA Provenance</th>
+              </tr>
+            </thead>
+            <tbody id="compare-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="view-catalog" class="panel hidden" role="tabpanel" aria-labelledby="tab-catalog">
+        <div class="exports-grid">
+          <div class="export-card">
+            <div><a href="catalog.json">catalog.json</a></div>
+            <div class="cell-sub">Full loopfunder-data-catalog-v1 manifest with SHA-256 hashes.</div>
+          </div>
+          <div class="export-card">
+            <div><a href="data.ndjson">data.ndjson</a></div>
+            <div class="cell-sub">Bulk newline-delimited JSON across all verified records.</div>
+          </div>
+          <div class="export-card">
+            <div><a href="data.csv">data.csv</a></div>
+            <div class="cell-sub">Deterministic RFC 4180 CSV summary table.</div>
+          </div>
+          <div class="export-card">
+            <div><a href="datapackage.json">datapackage.json</a></div>
+            <div class="cell-sub">Frictionless Data Package v1 descriptor with field schemas.</div>
+          </div>
+          <div class="export-card">
+            <div><a href="use.txt">use.txt</a></div>
+            <div class="cell-sub">Plain-text consumption and verification instructions.</div>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Slot</th>
+                <th>Planet</th>
+                <th>Tier</th>
+                <th class="num">Distance</th>
+                <th>Discovery</th>
+                <th>Facility</th>
+                <th>Files &amp; Provenance</th>
+              </tr>
+            </thead>
+            <tbody id="catalog-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div><strong>Source:</strong> NASA Exoplanet Archive composite planet parameters (<code>pscomppars</code>), Caltech/IPAC.</div>
+      <div><strong>Licences:</strong> Records, SVG cards, and <code>datapackage.json</code> are <strong>CC0-1.0</strong>; viewer, scripts, and tests are <strong>Apache-2.0</strong>.</div>
+    </div>
+  </footer>
+
+  <script id="atlas-data" type="application/json">{"project":"exoplanet-atlas","title":"Nearby Exoplanet Atlas","source_table":"pscomppars","planets":[{"attested_original":true,"dec_deg":-62.6761821,"discovery_facility":"European Southern Observatory","discovery_method":"Radial Velocity","discovery_year":2016,"distance_ly":4.244,"distance_pc":1.30119,"equilibrium_temp_k":218,"hostname":"Proxima Cen","insolation_earth":0.641,"licence":"CC0-1.0","mass_earth":1.055,"orbital_period_days":11.18465,"planet_id":"d001","planet_name":"Proxima Cen b","ra_deg":217.3934657,"radius_earth":1.02,"semi_major_axis_au":0.04848,"source_bytes":428,"source_sha256":"abca537e7fe5bc753942c936a7abcef35b1473c1c7149185109f42382a3dad0c","source_url":"https://exoplanetarchive.ipac.caltech.edu/overview/Proxima%20Cen%20b","stellar_mass_solar":0.1221,"stellar_radius_solar":0.141,"stellar_teff_k":2900,"title":"Proxima Cen b","tier":"starter","canonical_sha256":"1131a470e2bc914c95af592feb89483c8e52a7a3f9675f3b3c15fc4f4d5e3820","canonical_bytes":857},{"attested_original":true,"dec_deg":-62.6761821,"discovery_facility":"La Silla Observatory","discovery_method":"Radial Velocity","discovery_year":2025,"distance_ly":4.244,"distance_pc":1.30119,"equilibrium_temp_k":282,"hostname":"Proxima Cen","insolation_earth":1.814,"licence":"CC0-1.0","mass_earth":0.26,"orbital_period_days":5.12338,"planet_id":"d002","planet_name":"Proxima Cen d","ra_deg":217.3934657,"radius_earth":0.692,"semi_major_axis_au":0.02881,"source_bytes":418,"source_sha256":"19a4488f27515e3000b5defc0af88012fc62ba18ca03b2a2cb56b7059892ed87","source_url":"https://exoplanetarchive.ipac.caltech.edu/overview/Proxima%20Cen%20d","stellar_mass_solar":0.1221,"stellar_radius_solar":0.141,"stellar_teff_k":2900,"title":"Proxima Cen d","tier":"starter","canonical_sha256":"c7aba69734a50fc930e8ad3b88de6909a7899860b7a2c1b23237d0ef24c459b0","canonical_bytes":847},{"attested_original":true,"dec_deg":4.7379808,"discovery_facility":"Paranal Observatory","discovery_method":"Radial Velocity","discovery_year":2024,"distance_ly":5.957,"distance_pc":1.82655,"equilibrium_temp_k":438,"hostname":"Barnard's star","insolation_earth":6.76,"licence":"CC0-1.0","mass_earth":0.299,"orbital_period_days":3.1542,"planet_id":"d003","planet_name":"Barnard b","ra_deg":269.4486144,"radius_earth":0.72,"semi_major_axis_au":0.0229,"source_bytes":410,"source_sha256":"e70551129e2051939258740d2c11857511bcd08df023ba507ccf7e54c88cbb14","source_url":"https://exoplanetarchive.ipac.caltech.edu/overview/Barnard%20b","stellar_mass_solar":0.162,"stellar_radius_solar":0.185,"stellar_teff_k":3195,"title":"Barnard b","tier":"starter","canonical_sha256":"239091bd1a043ace4e4eadb757fb40d382423b7927837b6b8d455ac7512ebeeb","canonical_bytes":829},{"attested_original":true,"dec_deg":-9.4581715,"discovery_facility":"Multiple Observatories","discovery_method":"Radial Velocity","discovery_year":2000,"distance_ly":10.445,"distance_pc":3.2026,"equilibrium_temp_k":112.26,"hostname":"eps Eri","insolation_earth":0.0306,"licence":"CC0-1.0","mass_earth":317.828407,"orbital_period_days":2680,"planet_id":"d004","planet_name":"eps Eri b","ra_deg":53.2284306,"radius_earth":13.8,"semi_major_axis_au":3.53,"source_bytes":416,"source_sha256":"d00a2c581f78f57fbaaa58b78e046082aa02ea25d526e8934e8497453b177551","source_url":"https://exoplanetarchive.ipac.caltech.edu/overview/eps%20Eri%20b","stellar_mass_solar":0.82,"stellar_radius_solar":0.759106,"stellar_teff_k":5020.38,"title":"eps Eri b","tier":"starter","canonical_sha256":"cb5f29af8229d8ab749df4c9ed674d82965369575e62638b041ba4e8a2ddc44b","canonical_bytes":838},{"attested_original":true,"dec_deg":-35.8473489,"discovery_facility":"La Silla Observatory","discovery_method":"Radial Velocity","discovery_year":2020,"distance_ly":10.72,"distance_pc":3.28679,"equilibrium_temp_k":426,"hostname":"GJ 887","insolation_earth":7.8,"licence":"CC0-1.0","mass_earth":3.9,"orbital_period_days":9.2619,"planet_id":"d005","planet_name":"GJ 887 b","ra_deg":346.5027573,"radius_earth":1.8,"semi_major_axis_au":0.0683,"source_bytes":400,"source_sha256":"1f89f4d2c97536aa4e0ec6961e93facf4240a59faabac6277a77f618970aa8c9","source_url":"https://exoplanetarchive.ipac.caltech.edu/overview/GJ%20887%20b","stellar_mass_solar":0.495,"stellar_radius_solar":0.468,"stellar_teff_k":3688,"title":"GJ 887 b","tier":"starter","canonical_sha256":"a48ac1038e81dcfe5af944501ccad43d8fad30a6c110f74e1f4290831140acb5","canonical_bytes":819},{"attested_original":true,"dec_deg":0.7992898,"discovery_facility":"La Silla Observatory","discovery_method":"Radial Velocity","discovery_year":2017,"distance_ly":11.006,"distance_pc":3.37454,"equilibrium_temp_k":301,"hostname":"Ross 128","insolation_earth":1.38,"licence":"CC0-1.0","mass_earth":1.4,"orbital_period_days":9.8658,"planet_id":"d006","planet_name":"Ross 128 b","ra_deg":176.9376036,"radius_earth":1.11,"semi_major_axis_au":0.0496,"source_bytes":405,"source_sha256":"de9f73af04d9ccb78e94a542693f4b6761c0f7addf83e6c63536bde94fddb2ab","source_url":"https://exoplanetarchive.ipac.caltech.edu/overview/Ross%20128%20b","stellar_mass_solar":0.168,"stellar_radius_solar":0.1967,"stellar_teff_k":3192,"title":"Ross 128 b","tier":"starter","canonical_sha256":"f553c88a498feff4eed9d2fa981aee2794cecd597bfc05b7e2181f933c1a9d15","canonical_bytes":829},{"attested_original":true,"dec_deg":44.0247296,"discovery_facility":"W. M. Keck Observatory","discovery_method":"Radial Velocity","discovery_year":2014,"distance_ly":11.619,"distance_pc":3.56228,"equilibrium_temp_k":550,"hostname":"GJ 15 A","insolation_earth":4.2691,"licence":"CC0-1.0","mass_earth":3.03,"orbital_period_days":11.4407,"planet_id":"d007","planet_name":"GJ 15 A b","ra_deg":4.6126677,"radius_earth":1.55,"semi_major_axis_au":0.072,"source_bytes":404,"source_sha256":"a0519a188f00c38a7cd2a7d385045a59150faf07c5da9f2d5d97428be0204669","source_url":"https://exoplanetarchive.ipac.caltech.edu/overview/GJ%2015%20A%20b","stellar_mass_solar":0.38,"stellar_radius_solar":0.38,"stellar_teff_k":3607,"title":"GJ 15 A b","tier":"starter","canonical_sha256":"3bccd4a4af37be5484b90765392602269ce5fac29627618c48473b3f8f42b243","canonical_bytes":828},{"attested_original":true,"dec_deg":-15.9337987,"discovery_facility":"Multiple Observatories","discovery_method":"Radial Velocity","discovery_year":2017,"distance_ly":11.752,"distance_pc":3.60304,"equilibrium_temp_k":201.97,"hostname":"tau Cet","insolation_earth":0.2782,"licence":"CC0-1.0","mass_earth":3.93,"orbital_period_days":636.13,"planet_id":"d008","planet_name":"tau Cet f","ra_deg":26.0093029,"radius_earth":1.81,"semi_major_axis_au":1.334,"source_bytes":409,"source_sha256":"75df17136019f88a8adfefdac4e2d1e2f1a07ad8fdbbc6e68ea54e01f21e6cce","source_url":"https://exoplanetarchive.ipac.caltech.edu/overview/tau%20Cet%20f","stellar_mass_solar":0.783,"stellar_radius_solar":0.83,"stellar_teff_k":5310,"title":"tau Cet f","tier":"starter","canonical_sha256":"6415d96b660414f2bed796c8a44fd94acf47b8bf1875acaf19a580df2f3f3e42","canonical_bytes":831},{"attested_original":true,"dec_deg":16.8649024,"discovery_facility":"Calar Alto Observatory","discovery_method":"Radial Velocity","discovery_year":2019,"distance_ly":12.494,"distance_pc":3.83078,"equilibrium_temp_k":277,"hostname":"Teegarden's Star","insolation_earth":1.08,"licence":"CC0-1.0","mass_earth":1.16,"orbital_period_days":4.90634,"planet_id":"d009","planet_name":"Teegarden's Star b","ra_deg":43.2691449,"radius_earth":1.05,"semi_major_axis_au":0.0259,"source_bytes":423,"source_sha256":"3e4914c7323879813072513b46dc733f961def682921bb6a5467bfbcc42cfb76","source_url":"https://exoplanetarchive.ipac.caltech.edu/overview/Teegarden's%20Star%20b","stellar_mass_solar":0.097,"stellar_radius_solar":0.12,"stellar_teff_k":3034,"title":"Teegarden's Star b","tier":"starter","canonical_sha256":"7a1c94b328058cad733481a45587d3eae8aad5590fb8c482cdb2eb91b331bd0b","canonical_bytes":863},{"attested_original":true,"dec_deg":16.8649024,"discovery_facility":"Calar Alto Observatory","discovery_method":"Radial Velocity","discovery_year":2019,"distance_ly":12.494,"distance_pc":3.83078,"equilibrium_temp_k":209,"hostname":"Teegarden's Star","insolation_earth":0.35,"licence":"CC0-1.0","mass_earth":1.05,"orbital_period_days":11.416,"planet_id":"d010","planet_name":"Teegarden's Star c","ra_deg":43.2691449,"radius_earth":1.02,"semi_major_axis_au":0.0455,"source_bytes":422,"source_sha256":"3cce7106bc911c98780445d8cfa5b5d9cc8ec4fc2dd3cb5f5b1d9dc3002a4c07","source_url":"https://exoplanetarchive.ipac.caltech.edu/overview/Teegarden's%20Star%20c","stellar_mass_solar":0.097,"stellar_radius_solar":0.12,"stellar_teff_k":3034,"title":"Teegarden's Star c","tier":"starter","canonical_sha256":"7b5b738431783b5cc382ab76bc77a373c42dc0391e9fcd941fb7d9233fa266f6","canonical_bytes":862},{"attested_original":true,"dec_deg":-7.5462123,"discovery_facility":"Multiple Observatories","discovery_method":"Radial Velocity","discovery_year":2022,"distance_ly":15.814,"distance_pc":4.84867,"equilibrium_temp_k":230.9,"hostname":"GJ 1002","insolation_earth":0.67,"licence":"CC0-1.0","mass_earth":1.08,"orbital_period_days":10.3465,"planet_id":"d011","planet_name":"GJ 1002 b","ra_deg":1.6764641,"radius_earth":1.03,"semi_major_axis_au":0.0457,"source_bytes":406,"source_sha256":"618d9ac9ba85cb8ea750693270889112b6c528385321c8b67f0e10f88b4aa972","source_url":"https://exoplanetarchive.ipac.caltech.edu/overview/GJ%201002%20b","stellar_mass_solar":0.12,"stellar_radius_solar":0.137,"stellar_teff_k":3024,"title":"GJ 1002 b","tier":"starter","canonical_sha256":"3ff664483fea09d03d145380abfbb51b76c28bf64cc928c88ab1a8de6bbc5e70","canonical_bytes":828},{"attested_original":true,"dec_deg":-16.5944956,"discovery_facility":"Transiting Exoplanet Survey Satellite (TESS)","discovery_method":"Transit","discovery_year":2019,"distance_ly":22.405,"distance_pc":6.86929,"equilibrium_temp_k":431,"hostname":"LTT 1445 A","insolation_earth":5.7,"licence":"CC0-1.0","mass_earth":2.73,"orbital_period_days":5.3587635,"planet_id":"d012","planet_name":"LTT 1445 A b","ra_deg":45.4624781,"radius_earth":1.34,"semi_major_axis_au":0.0381,"source_bytes":428,"source_sha256":"db518f6d249199e0251f5d7ee8a2d10085b68a8f92de912c50d86e8a8e485db9","source_url":"https://exoplanetarchive.ipac.caltech.edu/overview/LTT%201445%20A%20b","stellar_mass_solar":0.257,"stellar_radius_solar":0.271,"stellar_teff_k":3562,"title":"LTT 1445 A b","tier":"starter","canonical_sha256":"8370974cfa32fc9939fc54a859967c0cd2c270400aa8952fb5dbfa1e47f35d14","canonical_bytes":858},{"attested_original":true,"dec_deg":-45.7790165,"discovery_facility":"Transiting Exoplanet Survey Satellite (TESS)","discovery_method":"Transit","discovery_year":2021,"distance_ly":30.7,"distance_pc":9.41263,"equilibrium_temp_k":1329,"hostname":"GJ 367","insolation_earth":579,"licence":"CC0-1.0","mass_earth":0.503,"orbital_period_days":0.3219226,"planet_id":"d013","planet_name":"GJ 367 b","ra_deg":146.121464,"radius_earth":0.736,"semi_major_axis_au":0.0071,"source_bytes":423,"source_sha256":"917da1c51e08c0fac0d37ce86067535e0553635b5d8a55170f85112ee04bb25c","source_url":"https://exoplanetarchive.ipac.caltech.edu/overview/GJ%20367%20b","stellar_mass_solar":0.451,"stellar_radius_solar":0.457,"stellar_teff_k":3535,"title":"GJ 367 b","tier":"standard","canonical_sha256":"0fba7fdc4f39fb8a1b684d3c0e6b9709b98a1e75f21ad13a95377ed4ffcb2289","canonical_bytes":841},{"attested_original":true,"dec_deg":58.5753044,"discovery_facility":"Calar Alto Observatory","discovery_method":"Radial Velocity","discovery_year":2023,"distance_ly":31.257,"distance_pc":9.58341,"equilibrium_temp_k":250.1,"hostname":"Wolf 1069","insolation_earth":0.652,"licence":"CC0-1.0","mass_earth":1.26,"orbital_period_days":15.564,"planet_id":"d014","planet_name":"Wolf 1069 b","ra_deg":306.5242477,"radius_earth":1.08,"semi_major_axis_au":0.0672,"source_bytes":414,"source_sha256":"3ae688efb93bf6ae68b8be8036f8707096aa1917775e71d959d6c9e71ad8a354","source_url":"https://exoplanetarchive.ipac.caltech.edu/overview/Wolf%201069%20b","stellar_mass_solar":0.167,"stellar_radius_solar":0.1813,"stellar_teff_k":3158,"title":"Wolf 1069 b","tier":"standard","canonical_sha256":"9133e6285071dda21e0b7a0625bdfa193f4f14b754fdef2cff866330727e5f22","canonical_bytes":840},{"attested_original":true,"dec_deg":-68.3144658,"discovery_facility":"Transiting Exoplanet Survey Satellite (TESS)","discovery_method":"Transit","discovery_year":2019,"distance_ly":34.636,"distance_pc":10.6194,"equilibrium_temp_k":416,"hostname":"L 98-59","insolation_earth":4.97,"licence":"CC0-1.0","mass_earth":1.64,"orbital_period_days":7.450729,"planet_id":"d015","planet_name":"L 98-59 d","ra_deg":124.5328604,"radius_earth":1.627,"semi_major_axis_au":0.0494,"source_bytes":426,"source_sha256":"19b8101cb8f184dd602164ff59b438cf569a76e3c73358ed384248b259b4e422","source_url":"https://exoplanetarchive.ipac.caltech.edu/overview/L%2098-59%20d","stellar_mass_solar":0.2923,"stellar_radius_solar":0.3155,"stellar_teff_k":3415,"title":"L 98-59 d","tier":"standard","canonical_sha256":"14edd521870f0754d3916cad5629e417910c816cdc464a61965a7ec26e4b286e","canonical_bytes":848},{"attested_original":true,"dec_deg":-5.0434618,"discovery_facility":"La Silla Observatory","discovery_method":"Transit","discovery_year":2016,"distance_ly":40.541,"distance_pc":12.42988881,"equilibrium_temp_k":397.6,"hostname":"TRAPPIST-1","insolation_earth":4.153,"licence":"CC0-1.0","mass_earth":1.374,"orbital_period_days":1.510826,"planet_id":"d016","planet_name":"TRAPPIST-1 b","ra_deg":346.6263919,"radius_earth":1.116,"semi_major_axis_au":0.01154,"source_bytes":416,"source_sha256":"80f59f928497f68a1d8645831d30b9e00dda8a330980d2155feb059547a1edd4","source_url":"https://exoplanetarchive.ipac.caltech.edu/overview/TRAPPIST-1%20b","stellar_mass_solar":0.0898,"stellar_radius_solar":0.1192,"stellar_teff_k":2566,"title":"TRAPPIST-1 b","tier":"standard","canonical_sha256":"52ab40468f0df1847113c0acf30efefeab60972eecd7f2f94f854a6d190a0e6a","canonical_bytes":842},{"attested_original":true,"dec_deg":-5.0434618,"discovery_facility":"La Silla Observatory","discovery_method":"Transit","discovery_year":2016,"distance_ly":40.541,"distance_pc":12.42988881,"equilibrium_temp_k":286.2,"hostname":"TRAPPIST-1","insolation_earth":1.115,"licence":"CC0-1.0","mass_earth":0.388,"orbital_period_days":4.049219,"planet_id":"d017","planet_name":"TRAPPIST-1 d","ra_deg":346.6263919,"radius_earth":0.788,"semi_major_axis_au":0.02227,"source_bytes":416,"source_sha256":"2198e03677def5cafd9868f81ccb3dacf3d3c9690529179f99870c16675e7b8b","source_url":"https://exoplanetarchive.ipac.caltech.edu/overview/TRAPPIST-1%20d","stellar_mass_solar":0.0898,"stellar_radius_solar":0.1192,"stellar_teff_k":2566,"title":"TRAPPIST-1 d","tier":"standard","canonical_sha256":"3e0757b8cc2684454299b4828716dcdea26148cc5f6c43036fb3f35a52dae1e0","canonical_bytes":842},{"attested_original":true,"dec_deg":-5.0434618,"discovery_facility":"Multiple Observatories","discovery_method":"Transit","discovery_year":2017,"distance_ly":40.541,"distance_pc":12.42988881,"equilibrium_temp_k":249.7,"hostname":"TRAPPIST-1","insolation_earth":0.646,"licence":"CC0-1.0","mass_earth":0.692,"orbital_period_days":6.101013,"planet_id":"d018","planet_name":"TRAPPIST-1 e","ra_deg":346.6263919,"radius_earth":0.92,"semi_major_axis_au":0.02925,"source_bytes":417,"source_sha256":"adcf48eb35a8a1fbbb93dc95699c6c58aeec1e3be1cca06a23814f6e8b7824fc","source_url":"https://exoplanetarchive.ipac.caltech.edu/overview/TRAPPIST-1%20e","stellar_mass_solar":0.0898,"stellar_radius_solar":0.1192,"stellar_teff_k":2566,"title":"TRAPPIST-1 e","tier":"standard","canonical_sha256":"2ead0531c60375a3354728c3d5278c951b899fb6d5ddff77fe03c58efa71acac","canonical_bytes":843},{"attested_original":true,"dec_deg":-5.0434618,"discovery_facility":"Multiple Observatories","discovery_method":"Transit","discovery_year":2017,"distance_ly":40.541,"distance_pc":12.42988881,"equilibrium_temp_k":217.7,"hostname":"TRAPPIST-1","insolation_earth":0.373,"licence":"CC0-1.0","mass_earth":1.039,"orbital_period_days":9.20754,"planet_id":"d019","planet_name":"TRAPPIST-1 f","ra_deg":346.6263919,"radius_earth":1.045,"semi_major_axis_au":0.03849,"source_bytes":417,"source_sha256":"c7bc297bcbe83a38eb68d0c871ae2cabeeb50d88edc190ae64ea73c5a48b9e00","source_url":"https://exoplanetarchive.ipac.caltech.edu/overview/TRAPPIST-1%20f","stellar_mass_solar":0.0898,"stellar_radius_solar":0.1192,"stellar_teff_k":2566,"title":"TRAPPIST-1 f","tier":"standard","canonical_sha256":"713fc28b8b6d6462ce3c1c02120dac1666bf4bc7263655d57781bf1ee8f4c90a","canonical_bytes":843},{"attested_original":true,"dec_deg":-5.0434618,"discovery_facility":"Multiple Observatories","discovery_method":"Transit","discovery_year":2017,"distance_ly":40.541,"distance_pc":12.42988881,"equilibrium_temp_k":197.3,"hostname":"TRAPPIST-1","insolation_earth":0.252,"licence":"CC0-1.0","mass_earth":1.321,"orbital_period_days":12.352446,"planet_id":"d020","planet_name":"TRAPPIST-1 g","ra_deg":346.6263919,"radius_earth":1.129,"semi_major_axis_au":0.04683,"source_bytes":419,"source_sha256":"fe613f338b1edbbb094bd105a0813bd24a916c1141207391e10ef7c9693fb36c","source_url":"https://exoplanetarchive.ipac.caltech.edu/overview/TRAPPIST-1%20g","stellar_mass_solar":0.0898,"stellar_radius_solar":0.1192,"stellar_teff_k":2566,"title":"TRAPPIST-1 g","tier":"standard","canonical_sha256":"36c6f2b3b4a1ba7b5759d71aed57daa7b6714be9831a435b6a07d336f5231a18","canonical_bytes":845},{"attested_original":true,"dec_deg":-82.5597883,"discovery_facility":"Transiting Exoplanet Survey Satellite (TESS)","discovery_method":"Transit","discovery_year":2023,"distance_ly":40.709,"distance_pc":12.4814,"equilibrium_temp_k":586,"hostname":"LHS 475","insolation_earth":20.8,"licence":"CC0-1.0","mass_earth":0.941,"orbital_period_days":2.029088,"planet_id":"d021","planet_name":"LHS 475 b","ra_deg":290.2379403,"radius_earth":0.991,"semi_major_axis_au":0.02037,"source_bytes":427,"source_sha256":"a2473a3d74180197cf7aa93cf15fc7a68e62ac07d7c9345052be9ee7281796e3","source_url":"https://exoplanetarchive.ipac.caltech.edu/overview/LHS%20475%20b","stellar_mass_solar":0.262,"stellar_radius_solar":0.2789,"stellar_teff_k":3300,"title":"LHS 475 b","tier":"standard","canonical_sha256":"467185b9d663913e8517928c1cd65ee534a4fcd6b30319aa9f681639849bd0d2","canonical_bytes":849},{"attested_original":true,"dec_deg":28.3298154,"discovery_facility":"McDonald Observatory","discovery_method":"Radial Velocity","discovery_year":2004,"distance_ly":41.048,"distance_pc":12.5855,"equilibrium_temp_k":1958,"hostname":"55 Cnc","insolation_earth":2657.8322,"licence":"CC0-1.0","mass_earth":7.99,"orbital_period_days":0.7365474,"planet_id":"d022","planet_name":"55 Cnc e","ra_deg":133.1468373,"radius_earth":1.875,"semi_major_axis_au":0.01544,"source_bytes":413,"source_sha256":"dd7db84fcfa3d1b6d151d980f3c9eab2a22f7ba05b14b5f4579ae83d40195f43","source_url":"https://exoplanetarchive.ipac.caltech.edu/overview/55%20Cnc%20e","stellar_mass_solar":0.905,"stellar_radius_solar":0.943,"stellar_teff_k":5172,"title":"55 Cnc e","tier":"standard","canonical_sha256":"bf426dbdf4ceeef7bf68b1afcc886e7e3cfc69acaa31d3ff1cbe2beee34e4170","canonical_bytes":833},{"attested_original":true,"dec_deg":4.9606795,"discovery_facility":"MEarth Project","discovery_method":"Transit","discovery_year":2009,"distance_ly":47.758,"distance_pc":14.6427,"equilibrium_temp_k":567,"hostname":"GJ 1214","insolation_earth":17.2,"licence":"CC0-1.0","mass_earth":8.41,"orbital_period_days":1.580404531,"planet_id":"d023","planet_name":"GJ 1214 b","ra_deg":258.8313991,"radius_earth":2.733,"semi_major_axis_au":0.01505,"source_bytes":397,"source_sha256":"fbdc5d49d051c33f94de37addecc856d150bce837ce65b95b222aff290314e8d","source_url":"https://exoplanetarchive.ipac.caltech.edu/overview/GJ%201214%20b","stellar_mass_solar":0.182,"stellar_radius_solar":0.2162,"stellar_teff_k":3101,"title":"GJ 1214 b","tier":"standard","canonical_sha256":"bf9e09dabaf718240d227e66d998d9691cf4776b7f83daa8d75c6c3d096a8386","canonical_bytes":819},{"attested_original":true,"dec_deg":-15.2741085,"discovery_facility":"MEarth Project","discovery_method":"Transit","discovery_year":2017,"distance_ly":48.878,"distance_pc":14.9861,"equilibrium_temp_k":226,"hostname":"LHS 1140","insolation_earth":0.43,"licence":"CC0-1.0","mass_earth":5.6,"orbital_period_days":24.73723,"planet_id":"d024","planet_name":"LHS 1140 b","ra_deg":11.248632,"radius_earth":1.73,"semi_major_axis_au":0.0946,"source_bytes":394,"source_sha256":"a1b3607d88f2d93c92e89ada35493e476deae4b58e33ba1693e55b1ebba049df","source_url":"https://exoplanetarchive.ipac.caltech.edu/overview/LHS%201140%20b","stellar_mass_solar":0.1844,"stellar_radius_solar":0.2159,"stellar_teff_k":3096,"title":"LHS 1140 b","tier":"standard","canonical_sha256":"cfe4e414ba7d318f77315c3f6983b6b066bdd7207d33425dc132e97e4cd8d2d1","canonical_bytes":818},{"attested_original":true,"dec_deg":20.7690958,"discovery_facility":"Haute-Provence Observatory","discovery_method":"Radial Velocity","discovery_year":1995,"distance_ly":50.428,"distance_pc":15.4614,"equilibrium_temp_k":1328.93,"hostname":"51 Peg","insolation_earth":506.1775,"licence":"CC0-1.0","mass_earth":193.87532827,"orbital_period_days":4.2307966,"planet_id":"d025","planet_name":"51 Peg b","ra_deg":344.3675399,"radius_earth":14.1,"semi_major_axis_au":0.052,"source_bytes":424,"source_sha256":"5c0da2a536a56660a564b9195f4740e29b98db9347879cc5163e50ddc1ac7ec8","source_url":"https://exoplanetarchive.ipac.caltech.edu/overview/51%20Peg%20b","stellar_mass_solar":1.07,"stellar_radius_solar":1.19,"stellar_teff_k":5761,"title":"51 Peg b","tier":"showcase","canonical_sha256":"a41cd70e8dac080de4e23d171eda13f34dc608fe50371986b2b8f9b375263c29","canonical_bytes":844},{"attested_original":true,"dec_deg":22.7097759,"discovery_facility":"Haute-Provence Observatory","discovery_method":"Radial Velocity","discovery_year":2005,"distance_ly":64.461,"distance_pc":19.7638,"equilibrium_temp_k":1209,"hostname":"HD 189733","insolation_earth":356,"licence":"CC0-1.0","mass_earth":359.1479,"orbital_period_days":2.21857567,"planet_id":"d026","planet_name":"HD 189733 b","ra_deg":300.1821223,"radius_earth":12.66617,"semi_major_axis_au":0.03126,"source_bytes":425,"source_sha256":"a493154cd373065b111dd7e614a8f8e47368e99a5e3e6c214d2bcc39537441ac","source_url":"https://exoplanetarchive.ipac.caltech.edu/overview/HD%20189733%20b","stellar_mass_solar":0.79,"stellar_radius_solar":0.75,"stellar_teff_k":5052,"title":"HD 189733 b","tier":"showcase","canonical_sha256":"bb75a1b4961d47db32d99a47da05bb8093d83de80050af78d3b840ab9ad51466","canonical_bytes":851},{"attested_original":true,"dec_deg":-65.5786149,"discovery_facility":"Transiting Exoplanet Survey Satellite (TESS)","discovery_method":"Transit","discovery_year":2020,"distance_ly":101.521,"distance_pc":31.1265,"equilibrium_temp_k":268.8,"hostname":"TOI-700","insolation_earth":0.85,"licence":"CC0-1.0","mass_earth":1.58,"orbital_period_days":37.423457,"planet_id":"d027","planet_name":"TOI-700 d","ra_deg":97.0957165,"radius_earth":1.145,"semi_major_axis_au":0.1642,"source_bytes":427,"source_sha256":"23eb7ca89a0bfefd7a9e1ed12eb87d017bbd38d19a8775be8aea7605ca9591df","source_url":"https://exoplanetarchive.ipac.caltech.edu/overview/TOI-700%20d","stellar_mass_solar":0.417,"stellar_radius_solar":0.4104,"stellar_teff_k":3459,"title":"TOI-700 d","tier":"showcase","canonical_sha256":"c9675cfd9d6797956a9304a62dd33804dd79fc31b35e37219f94b0aca104cb45","canonical_bytes":848},{"attested_original":true,"dec_deg":7.5878315,"discovery_facility":"K2","discovery_method":"Transit","discovery_year":2015,"distance_ly":124.026,"distance_pc":38.0266,"equilibrium_temp_k":284,"hostname":"K2-18","insolation_earth":1.005,"licence":"CC0-1.0","mass_earth":8.92,"orbital_period_days":32.939623,"planet_id":"d028","planet_name":"K2-18 b","ra_deg":172.560141,"radius_earth":2.37,"semi_major_axis_au":0.1429,"source_bytes":376,"source_sha256":"3ec3173ee3bfe694187e3032738a50cbbdfd13c1636c0d105ee78865bc7a2062","source_url":"https://exoplanetarchive.ipac.caltech.edu/overview/K2-18%20b","stellar_mass_solar":0.359,"stellar_radius_solar":0.411,"stellar_teff_k":3457,"title":"K2-18 b","tier":"showcase","canonical_sha256":"ce5f2add83f22070a8eaa05127f471b9dd55a00dd24f88334d23e991b63dbd62","canonical_bytes":793},{"attested_original":true,"dec_deg":43.9549884,"discovery_facility":"Kepler","discovery_method":"Transit","discovery_year":2014,"distance_ly":579.233,"distance_pc":177.594,"equilibrium_temp_k":177,"hostname":"Kepler-186","insolation_earth":0.3,"licence":"CC0-1.0","mass_earth":1.71,"orbital_period_days":129.9441,"planet_id":"d029","planet_name":"Kepler-186 f","ra_deg":298.652736,"radius_earth":1.17,"semi_major_axis_au":0.432,"source_bytes":387,"source_sha256":"778df3a753a44bcbc115a9cd1fe29bf877ec855868835db8f693a369cf9656a0","source_url":"https://exoplanetarchive.ipac.caltech.edu/overview/Kepler-186%20f","stellar_mass_solar":0.544,"stellar_radius_solar":0.523,"stellar_teff_k":3755,"title":"Kepler-186 f","tier":"showcase","canonical_sha256":"9d4154cca3f5de69b952ad7c5511be6551e85cc9e67572f8741284fad44076a1","canonical_bytes":814},{"attested_original":true,"dec_deg":-3.4444994,"discovery_facility":"SuperWASP","discovery_method":"Transit","discovery_year":2011,"distance_ly":697.915,"distance_pc":213.982,"equilibrium_temp_k":1166,"hostname":"WASP-39","insolation_earth":316.269,"licence":"CC0-1.0","mass_earth":89.31023,"orbital_period_days":4.0552941,"planet_id":"d030","planet_name":"WASP-39 b","ra_deg":217.3266477,"radius_earth":14.336311,"semi_major_axis_au":0.04828,"source_bytes":402,"source_sha256":"fe26b1f6f307f0ccc24cf4b453b741ea01a092e42a93c8d1ff592eb0bcda165e","source_url":"https://exoplanetarchive.ipac.caltech.edu/overview/WASP-39%20b","stellar_mass_solar":0.913,"stellar_radius_solar":0.939,"stellar_teff_k":5485,"title":"WASP-39 b","tier":"showcase","canonical_sha256":"7183644616028c932154965044dc430d583c89dd049b8ec17ffd9a698211e4c7","canonical_bytes":823}]}</script>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

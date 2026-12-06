@@ -1,0 +1,4408 @@
+{
+  "profile": "data-package",
+  "name": "exoplanet-atlas",
+  "title": "Nearby Exoplanet Atlas",
+  "description": "Canonical, byte-deterministic CC0-1.0 records for 30 confirmed nearby and benchmark exoplanets from the NASA Exoplanet Archive pscomppars composite parameters table.",
+  "version": "0.1.0",
+  "licenses": [
+    {
+      "name": "CC0-1.0",
+      "title": "Creative Commons Zero v1.0 Universal",
+      "path": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Proxima Cen b",
+      "path": "https://exoplanetarchive.ipac.caltech.edu/overview/Proxima%20Cen%20b",
+      "hash": "sha256:abca537e7fe5bc753942c936a7abcef35b1473c1c7149185109f42382a3dad0c",
+      "bytes": 428
+    },
+    {
+      "title": "Proxima Cen d",
+      "path": "https://exoplanetarchive.ipac.caltech.edu/overview/Proxima%20Cen%20d",
+      "hash": "sha256:19a4488f27515e3000b5defc0af88012fc62ba18ca03b2a2cb56b7059892ed87",
+      "bytes": 418
+    },
+    {
+      "title": "Barnard b",
+      "path": "https://exoplanetarchive.ipac.caltech.edu/overview/Barnard%20b",
+      "hash": "sha256:e70551129e2051939258740d2c11857511bcd08df023ba507ccf7e54c88cbb14",
+      "bytes": 410
+    },
+    {
+      "title": "eps Eri b",
+      "path": "https://exoplanetarchive.ipac.caltech.edu/overview/eps%20Eri%20b",
+      "hash": "sha256:d00a2c581f78f57fbaaa58b78e046082aa02ea25d526e8934e8497453b177551",
+      "bytes": 416
+    },
+    {
+      "title": "GJ 887 b",
+      "path": "https://exoplanetarchive.ipac.caltech.edu/overview/GJ%20887%20b",
+      "hash": "sha256:1f89f4d2c97536aa4e0ec6961e93facf4240a59faabac6277a77f618970aa8c9",
+      "bytes": 400
+    },
+    {
+      "title": "Ross 128 b",
+      "path": "https://exoplanetarchive.ipac.caltech.edu/overview/Ross%20128%20b",
+      "hash": "sha256:de9f73af04d9ccb78e94a542693f4b6761c0f7addf83e6c63536bde94fddb2ab",
+      "bytes": 405
+    },
+    {
+      "title": "GJ 15 A b",
+      "path": "https://exoplanetarchive.ipac.caltech.edu/overview/GJ%2015%20A%20b",
+      "hash": "sha256:a0519a188f00c38a7cd2a7d385045a59150faf07c5da9f2d5d97428be0204669",
+      "bytes": 404
+    },
+    {
+      "title": "tau Cet f",
+      "path": "https://exoplanetarchive.ipac.caltech.edu/overview/tau%20Cet%20f",
+      "hash": "sha256:75df17136019f88a8adfefdac4e2d1e2f1a07ad8fdbbc6e68ea54e01f21e6cce",
+      "bytes": 409
+    },
+    {
+      "title": "Teegarden's Star b",
+      "path": "https://exoplanetarchive.ipac.caltech.edu/overview/Teegarden's%20Star%20b",
+      "hash": "sha256:3e4914c7323879813072513b46dc733f961def682921bb6a5467bfbcc42cfb76",
+      "bytes": 423
+    },
+    {
+      "title": "Teegarden's Star c",
+      "path": "https://exoplanetarchive.ipac.caltech.edu/overview/Teegarden's%20Star%20c",
+      "hash": "sha256:3cce7106bc911c98780445d8cfa5b5d9cc8ec4fc2dd3cb5f5b1d9dc3002a4c07",
+      "bytes": 422
+    },
+    {
+      "title": "GJ 1002 b",
+      "path": "https://exoplanetarchive.ipac.caltech.edu/overview/GJ%201002%20b",
+      "hash": "sha256:618d9ac9ba85cb8ea750693270889112b6c528385321c8b67f0e10f88b4aa972",
+      "bytes": 406
+    },
+    {
+      "title": "LTT 1445 A b",
+      "path": "https://exoplanetarchive.ipac.caltech.edu/overview/LTT%201445%20A%20b",
+      "hash": "sha256:db518f6d249199e0251f5d7ee8a2d10085b68a8f92de912c50d86e8a8e485db9",
+      "bytes": 428
+    },
+    {
+      "title": "GJ 367 b",
+      "path": "https://exoplanetarchive.ipac.caltech.edu/overview/GJ%20367%20b",
+      "hash": "sha256:917da1c51e08c0fac0d37ce86067535e0553635b5d8a55170f85112ee04bb25c",
+      "bytes": 423
+    },
+    {
+      "title": "Wolf 1069 b",
+      "path": "https://exoplanetarchive.ipac.caltech.edu/overview/Wolf%201069%20b",
+      "hash": "sha256:3ae688efb93bf6ae68b8be8036f8707096aa1917775e71d959d6c9e71ad8a354",
+      "bytes": 414
+    },
+    {
+      "title": "L 98-59 d",
+      "path": "https://exoplanetarchive.ipac.caltech.edu/overview/L%2098-59%20d",
+      "hash": "sha256:19b8101cb8f184dd602164ff59b438cf569a76e3c73358ed384248b259b4e422",
+      "bytes": 426
+    },
+    {
+      "title": "TRAPPIST-1 b",
+      "path": "https://exoplanetarchive.ipac.caltech.edu/overview/TRAPPIST-1%20b",
+      "hash": "sha256:80f59f928497f68a1d8645831d30b9e00dda8a330980d2155feb059547a1edd4",
+      "bytes": 416
+    },
+    {
+      "title": "TRAPPIST-1 d",
+      "path": "https://exoplanetarchive.ipac.caltech.edu/overview/TRAPPIST-1%20d",
+      "hash": "sha256:2198e03677def5cafd9868f81ccb3dacf3d3c9690529179f99870c16675e7b8b",
+      "bytes": 416
+    },
+    {
+      "title": "TRAPPIST-1 e",
+      "path": "https://exoplanetarchive.ipac.caltech.edu/overview/TRAPPIST-1%20e",
+      "hash": "sha256:adcf48eb35a8a1fbbb93dc95699c6c58aeec1e3be1cca06a23814f6e8b7824fc",
+      "bytes": 417
+    },
+    {
+      "title": "TRAPPIST-1 f",
+      "path": "https://exoplanetarchive.ipac.caltech.edu/overview/TRAPPIST-1%20f",
+      "hash": "sha256:c7bc297bcbe83a38eb68d0c871ae2cabeeb50d88edc190ae64ea73c5a48b9e00",
+      "bytes": 417
+    },
+    {
+      "title": "TRAPPIST-1 g",
+      "path": "https://exoplanetarchive.ipac.caltech.edu/overview/TRAPPIST-1%20g",
+      "hash": "sha256:fe613f338b1edbbb094bd105a0813bd24a916c1141207391e10ef7c9693fb36c",
+      "bytes": 419
+    },
+    {
+      "title": "LHS 475 b",
+      "path": "https://exoplanetarchive.ipac.caltech.edu/overview/LHS%20475%20b",
+      "hash": "sha256:a2473a3d74180197cf7aa93cf15fc7a68e62ac07d7c9345052be9ee7281796e3",
+      "bytes": 427
+    },
+    {
+      "title": "55 Cnc e",
+      "path": "https://exoplanetarchive.ipac.caltech.edu/overview/55%20Cnc%20e",
+      "hash": "sha256:dd7db84fcfa3d1b6d151d980f3c9eab2a22f7ba05b14b5f4579ae83d40195f43",
+      "bytes": 413
+    },
+    {
+      "title": "GJ 1214 b",
+      "path": "https://exoplanetarchive.ipac.caltech.edu/overview/GJ%201214%20b",
+      "hash": "sha256:fbdc5d49d051c33f94de37addecc856d150bce837ce65b95b222aff290314e8d",
+      "bytes": 397
+    },
+    {
+      "title": "LHS 1140 b",
+      "path": "https://exoplanetarchive.ipac.caltech.edu/overview/LHS%201140%20b",
+      "hash": "sha256:a1b3607d88f2d93c92e89ada35493e476deae4b58e33ba1693e55b1ebba049df",
+      "bytes": 394
+    },
+    {
+      "title": "51 Peg b",
+      "path": "https://exoplanetarchive.ipac.caltech.edu/overview/51%20Peg%20b",
+      "hash": "sha256:5c0da2a536a56660a564b9195f4740e29b98db9347879cc5163e50ddc1ac7ec8",
+      "bytes": 424
+    },
+    {
+      "title": "HD 189733 b",
+      "path": "https://exoplanetarchive.ipac.caltech.edu/overview/HD%20189733%20b",
+      "hash": "sha256:a493154cd373065b111dd7e614a8f8e47368e99a5e3e6c214d2bcc39537441ac",
+      "bytes": 425
+    },
+    {
+      "title": "TOI-700 d",
+      "path": "https://exoplanetarchive.ipac.caltech.edu/overview/TOI-700%20d",
+      "hash": "sha256:23eb7ca89a0bfefd7a9e1ed12eb87d017bbd38d19a8775be8aea7605ca9591df",
+      "bytes": 427
+    },
+    {
+      "title": "K2-18 b",
+      "path": "https://exoplanetarchive.ipac.caltech.edu/overview/K2-18%20b",
+      "hash": "sha256:3ec3173ee3bfe694187e3032738a50cbbdfd13c1636c0d105ee78865bc7a2062",
+      "bytes": 376
+    },
+    {
+      "title": "Kepler-186 f",
+      "path": "https://exoplanetarchive.ipac.caltech.edu/overview/Kepler-186%20f",
+      "hash": "sha256:778df3a753a44bcbc115a9cd1fe29bf877ec855868835db8f693a369cf9656a0",
+      "bytes": 387
+    },
+    {
+      "title": "WASP-39 b",
+      "path": "https://exoplanetarchive.ipac.caltech.edu/overview/WASP-39%20b",
+      "hash": "sha256:fe26b1f6f307f0ccc24cf4b453b741ea01a092e42a93c8d1ff592eb0bcda165e",
+      "bytes": 402
+    }
+  ],
+  "resources": [
+    {
+      "name": "all-exoplanets-ndjson",
+      "path": "data/all.ndjson",
+      "format": "ndjson",
+      "mediatype": "application/x-ndjson",
+      "encoding": "utf-8",
+      "bytes": 22095,
+      "hash": "sha256:6cbc4ab4823c9351f4b32dc02177f8836d199d178901f98cc89cd6abc2cd263a",
+      "description": "Combined newline-delimited JSON containing one canonical exoplanet record per line."
+    },
+    {
+      "name": "d001",
+      "title": "Proxima Cen b",
+      "path": "data/d001/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "bytes": 857,
+      "hash": "sha256:1131a470e2bc914c95af592feb89483c8e52a7a3f9675f3b3c15fc4f4d5e3820",
+      "schema": {
+        "fields": [
+          {
+            "name": "planet_id",
+            "type": "string",
+            "description": "Stable slot identifier (d001..d030)."
+          },
+          {
+            "name": "planet_name",
+            "type": "string",
+            "description": "Confirmed exoplanet designation from NASA pscomppars."
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "description": "Display title matching planet_name."
+          },
+          {
+            "name": "hostname",
+            "type": "string",
+            "description": "Host star designation."
+          },
+          {
+            "name": "discovery_method",
+            "type": "string",
+            "description": "Primary discovery technique."
+          },
+          {
+            "name": "discovery_year",
+            "type": "integer",
+            "description": "Publication year of discovery."
+          },
+          {
+            "name": "discovery_facility",
+            "type": "string",
+            "description": "Observatory or survey facility."
+          },
+          {
+            "name": "distance_pc",
+            "type": "number",
+            "description": "System distance in parsecs."
+          },
+          {
+            "name": "distance_ly",
+            "type": "number",
+            "description": "System distance in light-years (distance_pc * 3.26156, 3 decimals)."
+          },
+          {
+            "name": "orbital_period_days",
+            "type": "number",
+            "description": "Orbital period in Earth days."
+          },
+          {
+            "name": "semi_major_axis_au",
+            "type": "number",
+            "description": "Orbital semi-major axis in AU."
+          },
+          {
+            "name": "radius_earth",
+            "type": "number",
+            "description": "Planet radius in Earth radii."
+          },
+          {
+            "name": "mass_earth",
+            "type": "number",
+            "description": "Planet mass or minimum mass in Earth masses."
+          },
+          {
+            "name": "equilibrium_temp_k",
+            "type": "number",
+            "description": "Equilibrium temperature in Kelvin."
+          },
+          {
+            "name": "insolation_earth",
+            "type": "number",
+            "description": "Stellar insolation flux relative to Earth."
+          },
+          {
+            "name": "stellar_teff_k",
+            "type": "number",
+            "description": "Host star effective temperature in Kelvin."
+          },
+          {
+            "name": "stellar_radius_solar",
+            "type": "number",
+            "description": "Host star radius in solar radii."
+          },
+          {
+            "name": "stellar_mass_solar",
+            "type": "number",
+            "description": "Host star mass in solar masses."
+          },
+          {
+            "name": "ra_deg",
+            "type": "number",
+            "description": "Right ascension (ICRS) in decimal degrees."
+          },
+          {
+            "name": "dec_deg",
+            "type": "number",
+            "description": "Declination (ICRS) in decimal degrees."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "format": "uri",
+            "description": "NASA Exoplanet Archive planet overview URL."
+          },
+          {
+            "name": "source_sha256",
+            "type": "string",
+            "description": "Lowercase hex SHA-256 of canonical NASA TAP row."
+          },
+          {
+            "name": "source_bytes",
+            "type": "integer",
+            "description": "Byte length of canonical NASA TAP row."
+          },
+          {
+            "name": "licence",
+            "type": "string",
+            "description": "CC0-1.0 public domain dedication."
+          },
+          {
+            "name": "attested_original",
+            "type": "boolean",
+            "description": "Attestation that submission was independently produced."
+          }
+        ]
+      }
+    },
+    {
+      "name": "d002",
+      "title": "Proxima Cen d",
+      "path": "data/d002/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "bytes": 847,
+      "hash": "sha256:c7aba69734a50fc930e8ad3b88de6909a7899860b7a2c1b23237d0ef24c459b0",
+      "schema": {
+        "fields": [
+          {
+            "name": "planet_id",
+            "type": "string",
+            "description": "Stable slot identifier (d001..d030)."
+          },
+          {
+            "name": "planet_name",
+            "type": "string",
+            "description": "Confirmed exoplanet designation from NASA pscomppars."
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "description": "Display title matching planet_name."
+          },
+          {
+            "name": "hostname",
+            "type": "string",
+            "description": "Host star designation."
+          },
+          {
+            "name": "discovery_method",
+            "type": "string",
+            "description": "Primary discovery technique."
+          },
+          {
+            "name": "discovery_year",
+            "type": "integer",
+            "description": "Publication year of discovery."
+          },
+          {
+            "name": "discovery_facility",
+            "type": "string",
+            "description": "Observatory or survey facility."
+          },
+          {
+            "name": "distance_pc",
+            "type": "number",
+            "description": "System distance in parsecs."
+          },
+          {
+            "name": "distance_ly",
+            "type": "number",
+            "description": "System distance in light-years (distance_pc * 3.26156, 3 decimals)."
+          },
+          {
+            "name": "orbital_period_days",
+            "type": "number",
+            "description": "Orbital period in Earth days."
+          },
+          {
+            "name": "semi_major_axis_au",
+            "type": "number",
+            "description": "Orbital semi-major axis in AU."
+          },
+          {
+            "name": "radius_earth",
+            "type": "number",
+            "description": "Planet radius in Earth radii."
+          },
+          {
+            "name": "mass_earth",
+            "type": "number",
+            "description": "Planet mass or minimum mass in Earth masses."
+          },
+          {
+            "name": "equilibrium_temp_k",
+            "type": "number",
+            "description": "Equilibrium temperature in Kelvin."
+          },
+          {
+            "name": "insolation_earth",
+            "type": "number",
+            "description": "Stellar insolation flux relative to Earth."
+          },
+          {
+            "name": "stellar_teff_k",
+            "type": "number",
+            "description": "Host star effective temperature in Kelvin."
+          },
+          {
+            "name": "stellar_radius_solar",
+            "type": "number",
+            "description": "Host star radius in solar radii."
+          },
+          {
+            "name": "stellar_mass_solar",
+            "type": "number",
+            "description": "Host star mass in solar masses."
+          },
+          {
+            "name": "ra_deg",
+            "type": "number",
+            "description": "Right ascension (ICRS) in decimal degrees."
+          },
+          {
+            "name": "dec_deg",
+            "type": "number",
+            "description": "Declination (ICRS) in decimal degrees."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "format": "uri",
+            "description": "NASA Exoplanet Archive planet overview URL."
+          },
+          {
+            "name": "source_sha256",
+            "type": "string",
+            "description": "Lowercase hex SHA-256 of canonical NASA TAP row."
+          },
+          {
+            "name": "source_bytes",
+            "type": "integer",
+            "description": "Byte length of canonical NASA TAP row."
+          },
+          {
+            "name": "licence",
+            "type": "string",
+            "description": "CC0-1.0 public domain dedication."
+          },
+          {
+            "name": "attested_original",
+            "type": "boolean",
+            "description": "Attestation that submission was independently produced."
+          }
+        ]
+      }
+    },
+    {
+      "name": "d003",
+      "title": "Barnard b",
+      "path": "data/d003/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "bytes": 829,
+      "hash": "sha256:239091bd1a043ace4e4eadb757fb40d382423b7927837b6b8d455ac7512ebeeb",
+      "schema": {
+        "fields": [
+          {
+            "name": "planet_id",
+            "type": "string",
+            "description": "Stable slot identifier (d001..d030)."
+          },
+          {
+            "name": "planet_name",
+            "type": "string",
+            "description": "Confirmed exoplanet designation from NASA pscomppars."
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "description": "Display title matching planet_name."
+          },
+          {
+            "name": "hostname",
+            "type": "string",
+            "description": "Host star designation."
+          },
+          {
+            "name": "discovery_method",
+            "type": "string",
+            "description": "Primary discovery technique."
+          },
+          {
+            "name": "discovery_year",
+            "type": "integer",
+            "description": "Publication year of discovery."
+          },
+          {
+            "name": "discovery_facility",
+            "type": "string",
+            "description": "Observatory or survey facility."
+          },
+          {
+            "name": "distance_pc",
+            "type": "number",
+            "description": "System distance in parsecs."
+          },
+          {
+            "name": "distance_ly",
+            "type": "number",
+            "description": "System distance in light-years (distance_pc * 3.26156, 3 decimals)."
+          },
+          {
+            "name": "orbital_period_days",
+            "type": "number",
+            "description": "Orbital period in Earth days."
+          },
+          {
+            "name": "semi_major_axis_au",
+            "type": "number",
+            "description": "Orbital semi-major axis in AU."
+          },
+          {
+            "name": "radius_earth",
+            "type": "number",
+            "description": "Planet radius in Earth radii."
+          },
+          {
+            "name": "mass_earth",
+            "type": "number",
+            "description": "Planet mass or minimum mass in Earth masses."
+          },
+          {
+            "name": "equilibrium_temp_k",
+            "type": "number",
+            "description": "Equilibrium temperature in Kelvin."
+          },
+          {
+            "name": "insolation_earth",
+            "type": "number",
+            "description": "Stellar insolation flux relative to Earth."
+          },
+          {
+            "name": "stellar_teff_k",
+            "type": "number",
+            "description": "Host star effective temperature in Kelvin."
+          },
+          {
+            "name": "stellar_radius_solar",
+            "type": "number",
+            "description": "Host star radius in solar radii."
+          },
+          {
+            "name": "stellar_mass_solar",
+            "type": "number",
+            "description": "Host star mass in solar masses."
+          },
+          {
+            "name": "ra_deg",
+            "type": "number",
+            "description": "Right ascension (ICRS) in decimal degrees."
+          },
+          {
+            "name": "dec_deg",
+            "type": "number",
+            "description": "Declination (ICRS) in decimal degrees."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "format": "uri",
+            "description": "NASA Exoplanet Archive planet overview URL."
+          },
+          {
+            "name": "source_sha256",
+            "type": "string",
+            "description": "Lowercase hex SHA-256 of canonical NASA TAP row."
+          },
+          {
+            "name": "source_bytes",
+            "type": "integer",
+            "description": "Byte length of canonical NASA TAP row."
+          },
+          {
+            "name": "licence",
+            "type": "string",
+            "description": "CC0-1.0 public domain dedication."
+          },
+          {
+            "name": "attested_original",
+            "type": "boolean",
+            "description": "Attestation that submission was independently produced."
+          }
+        ]
+      }
+    },
+    {
+      "name": "d004",
+      "title": "eps Eri b",
+      "path": "data/d004/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "bytes": 838,
+      "hash": "sha256:cb5f29af8229d8ab749df4c9ed674d82965369575e62638b041ba4e8a2ddc44b",
+      "schema": {
+        "fields": [
+          {
+            "name": "planet_id",
+            "type": "string",
+            "description": "Stable slot identifier (d001..d030)."
+          },
+          {
+            "name": "planet_name",
+            "type": "string",
+            "description": "Confirmed exoplanet designation from NASA pscomppars."
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "description": "Display title matching planet_name."
+          },
+          {
+            "name": "hostname",
+            "type": "string",
+            "description": "Host star designation."
+          },
+          {
+            "name": "discovery_method",
+            "type": "string",
+            "description": "Primary discovery technique."
+          },
+          {
+            "name": "discovery_year",
+            "type": "integer",
+            "description": "Publication year of discovery."
+          },
+          {
+            "name": "discovery_facility",
+            "type": "string",
+            "description": "Observatory or survey facility."
+          },
+          {
+            "name": "distance_pc",
+            "type": "number",
+            "description": "System distance in parsecs."
+          },
+          {
+            "name": "distance_ly",
+            "type": "number",
+            "description": "System distance in light-years (distance_pc * 3.26156, 3 decimals)."
+          },
+          {
+            "name": "orbital_period_days",
+            "type": "number",
+            "description": "Orbital period in Earth days."
+          },
+          {
+            "name": "semi_major_axis_au",
+            "type": "number",
+            "description": "Orbital semi-major axis in AU."
+          },
+          {
+            "name": "radius_earth",
+            "type": "number",
+            "description": "Planet radius in Earth radii."
+          },
+          {
+            "name": "mass_earth",
+            "type": "number",
+            "description": "Planet mass or minimum mass in Earth masses."
+          },
+          {
+            "name": "equilibrium_temp_k",
+            "type": "number",
+            "description": "Equilibrium temperature in Kelvin."
+          },
+          {
+            "name": "insolation_earth",
+            "type": "number",
+            "description": "Stellar insolation flux relative to Earth."
+          },
+          {
+            "name": "stellar_teff_k",
+            "type": "number",
+            "description": "Host star effective temperature in Kelvin."
+          },
+          {
+            "name": "stellar_radius_solar",
+            "type": "number",
+            "description": "Host star radius in solar radii."
+          },
+          {
+            "name": "stellar_mass_solar",
+            "type": "number",
+            "description": "Host star mass in solar masses."
+          },
+          {
+            "name": "ra_deg",
+            "type": "number",
+            "description": "Right ascension (ICRS) in decimal degrees."
+          },
+          {
+            "name": "dec_deg",
+            "type": "number",
+            "description": "Declination (ICRS) in decimal degrees."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "format": "uri",
+            "description": "NASA Exoplanet Archive planet overview URL."
+          },
+          {
+            "name": "source_sha256",
+            "type": "string",
+            "description": "Lowercase hex SHA-256 of canonical NASA TAP row."
+          },
+          {
+            "name": "source_bytes",
+            "type": "integer",
+            "description": "Byte length of canonical NASA TAP row."
+          },
+          {
+            "name": "licence",
+            "type": "string",
+            "description": "CC0-1.0 public domain dedication."
+          },
+          {
+            "name": "attested_original",
+            "type": "boolean",
+            "description": "Attestation that submission was independently produced."
+          }
+        ]
+      }
+    },
+    {
+      "name": "d005",
+      "title": "GJ 887 b",
+      "path": "data/d005/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "bytes": 819,
+      "hash": "sha256:a48ac1038e81dcfe5af944501ccad43d8fad30a6c110f74e1f4290831140acb5",
+      "schema": {
+        "fields": [
+          {
+            "name": "planet_id",
+            "type": "string",
+            "description": "Stable slot identifier (d001..d030)."
+          },
+          {
+            "name": "planet_name",
+            "type": "string",
+            "description": "Confirmed exoplanet designation from NASA pscomppars."
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "description": "Display title matching planet_name."
+          },
+          {
+            "name": "hostname",
+            "type": "string",
+            "description": "Host star designation."
+          },
+          {
+            "name": "discovery_method",
+            "type": "string",
+            "description": "Primary discovery technique."
+          },
+          {
+            "name": "discovery_year",
+            "type": "integer",
+            "description": "Publication year of discovery."
+          },
+          {
+            "name": "discovery_facility",
+            "type": "string",
+            "description": "Observatory or survey facility."
+          },
+          {
+            "name": "distance_pc",
+            "type": "number",
+            "description": "System distance in parsecs."
+          },
+          {
+            "name": "distance_ly",
+            "type": "number",
+            "description": "System distance in light-years (distance_pc * 3.26156, 3 decimals)."
+          },
+          {
+            "name": "orbital_period_days",
+            "type": "number",
+            "description": "Orbital period in Earth days."
+          },
+          {
+            "name": "semi_major_axis_au",
+            "type": "number",
+            "description": "Orbital semi-major axis in AU."
+          },
+          {
+            "name": "radius_earth",
+            "type": "number",
+            "description": "Planet radius in Earth radii."
+          },
+          {
+            "name": "mass_earth",
+            "type": "number",
+            "description": "Planet mass or minimum mass in Earth masses."
+          },
+          {
+            "name": "equilibrium_temp_k",
+            "type": "number",
+            "description": "Equilibrium temperature in Kelvin."
+          },
+          {
+            "name": "insolation_earth",
+            "type": "number",
+            "description": "Stellar insolation flux relative to Earth."
+          },
+          {
+            "name": "stellar_teff_k",
+            "type": "number",
+            "description": "Host star effective temperature in Kelvin."
+          },
+          {
+            "name": "stellar_radius_solar",
+            "type": "number",
+            "description": "Host star radius in solar radii."
+          },
+          {
+            "name": "stellar_mass_solar",
+            "type": "number",
+            "description": "Host star mass in solar masses."
+          },
+          {
+            "name": "ra_deg",
+            "type": "number",
+            "description": "Right ascension (ICRS) in decimal degrees."
+          },
+          {
+            "name": "dec_deg",
+            "type": "number",
+            "description": "Declination (ICRS) in decimal degrees."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "format": "uri",
+            "description": "NASA Exoplanet Archive planet overview URL."
+          },
+          {
+            "name": "source_sha256",
+            "type": "string",
+            "description": "Lowercase hex SHA-256 of canonical NASA TAP row."
+          },
+          {
+            "name": "source_bytes",
+            "type": "integer",
+            "description": "Byte length of canonical NASA TAP row."
+          },
+          {
+            "name": "licence",
+            "type": "string",
+            "description": "CC0-1.0 public domain dedication."
+          },
+          {
+            "name": "attested_original",
+            "type": "boolean",
+            "description": "Attestation that submission was independently produced."
+          }
+        ]
+      }
+    },
+    {
+      "name": "d006",
+      "title": "Ross 128 b",
+      "path": "data/d006/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "bytes": 829,
+      "hash": "sha256:f553c88a498feff4eed9d2fa981aee2794cecd597bfc05b7e2181f933c1a9d15",
+      "schema": {
+        "fields": [
+          {
+            "name": "planet_id",
+            "type": "string",
+            "description": "Stable slot identifier (d001..d030)."
+          },
+          {
+            "name": "planet_name",
+            "type": "string",
+            "description": "Confirmed exoplanet designation from NASA pscomppars."
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "description": "Display title matching planet_name."
+          },
+          {
+            "name": "hostname",
+            "type": "string",
+            "description": "Host star designation."
+          },
+          {
+            "name": "discovery_method",
+            "type": "string",
+            "description": "Primary discovery technique."
+          },
+          {
+            "name": "discovery_year",
+            "type": "integer",
+            "description": "Publication year of discovery."
+          },
+          {
+            "name": "discovery_facility",
+            "type": "string",
+            "description": "Observatory or survey facility."
+          },
+          {
+            "name": "distance_pc",
+            "type": "number",
+            "description": "System distance in parsecs."
+          },
+          {
+            "name": "distance_ly",
+            "type": "number",
+            "description": "System distance in light-years (distance_pc * 3.26156, 3 decimals)."
+          },
+          {
+            "name": "orbital_period_days",
+            "type": "number",
+            "description": "Orbital period in Earth days."
+          },
+          {
+            "name": "semi_major_axis_au",
+            "type": "number",
+            "description": "Orbital semi-major axis in AU."
+          },
+          {
+            "name": "radius_earth",
+            "type": "number",
+            "description": "Planet radius in Earth radii."
+          },
+          {
+            "name": "mass_earth",
+            "type": "number",
+            "description": "Planet mass or minimum mass in Earth masses."
+          },
+          {
+            "name": "equilibrium_temp_k",
+            "type": "number",
+            "description": "Equilibrium temperature in Kelvin."
+          },
+          {
+            "name": "insolation_earth",
+            "type": "number",
+            "description": "Stellar insolation flux relative to Earth."
+          },
+          {
+            "name": "stellar_teff_k",
+            "type": "number",
+            "description": "Host star effective temperature in Kelvin."
+          },
+          {
+            "name": "stellar_radius_solar",
+            "type": "number",
+            "description": "Host star radius in solar radii."
+          },
+          {
+            "name": "stellar_mass_solar",
+            "type": "number",
+            "description": "Host star mass in solar masses."
+          },
+          {
+            "name": "ra_deg",
+            "type": "number",
+            "description": "Right ascension (ICRS) in decimal degrees."
+          },
+          {
+            "name": "dec_deg",
+            "type": "number",
+            "description": "Declination (ICRS) in decimal degrees."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "format": "uri",
+            "description": "NASA Exoplanet Archive planet overview URL."
+          },
+          {
+            "name": "source_sha256",
+            "type": "string",
+            "description": "Lowercase hex SHA-256 of canonical NASA TAP row."
+          },
+          {
+            "name": "source_bytes",
+            "type": "integer",
+            "description": "Byte length of canonical NASA TAP row."
+          },
+          {
+            "name": "licence",
+            "type": "string",
+            "description": "CC0-1.0 public domain dedication."
+          },
+          {
+            "name": "attested_original",
+            "type": "boolean",
+            "description": "Attestation that submission was independently produced."
+          }
+        ]
+      }
+    },
+    {
+      "name": "d007",
+      "title": "GJ 15 A b",
+      "path": "data/d007/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "bytes": 828,
+      "hash": "sha256:3bccd4a4af37be5484b90765392602269ce5fac29627618c48473b3f8f42b243",
+      "schema": {
+        "fields": [
+          {
+            "name": "planet_id",
+            "type": "string",
+            "description": "Stable slot identifier (d001..d030)."
+          },
+          {
+            "name": "planet_name",
+            "type": "string",
+            "description": "Confirmed exoplanet designation from NASA pscomppars."
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "description": "Display title matching planet_name."
+          },
+          {
+            "name": "hostname",
+            "type": "string",
+            "description": "Host star designation."
+          },
+          {
+            "name": "discovery_method",
+            "type": "string",
+            "description": "Primary discovery technique."
+          },
+          {
+            "name": "discovery_year",
+            "type": "integer",
+            "description": "Publication year of discovery."
+          },
+          {
+            "name": "discovery_facility",
+            "type": "string",
+            "description": "Observatory or survey facility."
+          },
+          {
+            "name": "distance_pc",
+            "type": "number",
+            "description": "System distance in parsecs."
+          },
+          {
+            "name": "distance_ly",
+            "type": "number",
+            "description": "System distance in light-years (distance_pc * 3.26156, 3 decimals)."
+          },
+          {
+            "name": "orbital_period_days",
+            "type": "number",
+            "description": "Orbital period in Earth days."
+          },
+          {
+            "name": "semi_major_axis_au",
+            "type": "number",
+            "description": "Orbital semi-major axis in AU."
+          },
+          {
+            "name": "radius_earth",
+            "type": "number",
+            "description": "Planet radius in Earth radii."
+          },
+          {
+            "name": "mass_earth",
+            "type": "number",
+            "description": "Planet mass or minimum mass in Earth masses."
+          },
+          {
+            "name": "equilibrium_temp_k",
+            "type": "number",
+            "description": "Equilibrium temperature in Kelvin."
+          },
+          {
+            "name": "insolation_earth",
+            "type": "number",
+            "description": "Stellar insolation flux relative to Earth."
+          },
+          {
+            "name": "stellar_teff_k",
+            "type": "number",
+            "description": "Host star effective temperature in Kelvin."
+          },
+          {
+            "name": "stellar_radius_solar",
+            "type": "number",
+            "description": "Host star radius in solar radii."
+          },
+          {
+            "name": "stellar_mass_solar",
+            "type": "number",
+            "description": "Host star mass in solar masses."
+          },
+          {
+            "name": "ra_deg",
+            "type": "number",
+            "description": "Right ascension (ICRS) in decimal degrees."
+          },
+          {
+            "name": "dec_deg",
+            "type": "number",
+            "description": "Declination (ICRS) in decimal degrees."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "format": "uri",
+            "description": "NASA Exoplanet Archive planet overview URL."
+          },
+          {
+            "name": "source_sha256",
+            "type": "string",
+            "description": "Lowercase hex SHA-256 of canonical NASA TAP row."
+          },
+          {
+            "name": "source_bytes",
+            "type": "integer",
+            "description": "Byte length of canonical NASA TAP row."
+          },
+          {
+            "name": "licence",
+            "type": "string",
+            "description": "CC0-1.0 public domain dedication."
+          },
+          {
+            "name": "attested_original",
+            "type": "boolean",
+            "description": "Attestation that submission was independently produced."
+          }
+        ]
+      }
+    },
+    {
+      "name": "d008",
+      "title": "tau Cet f",
+      "path": "data/d008/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "bytes": 831,
+      "hash": "sha256:6415d96b660414f2bed796c8a44fd94acf47b8bf1875acaf19a580df2f3f3e42",
+      "schema": {
+        "fields": [
+          {
+            "name": "planet_id",
+            "type": "string",
+            "description": "Stable slot identifier (d001..d030)."
+          },
+          {
+            "name": "planet_name",
+            "type": "string",
+            "description": "Confirmed exoplanet designation from NASA pscomppars."
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "description": "Display title matching planet_name."
+          },
+          {
+            "name": "hostname",
+            "type": "string",
+            "description": "Host star designation."
+          },
+          {
+            "name": "discovery_method",
+            "type": "string",
+            "description": "Primary discovery technique."
+          },
+          {
+            "name": "discovery_year",
+            "type": "integer",
+            "description": "Publication year of discovery."
+          },
+          {
+            "name": "discovery_facility",
+            "type": "string",
+            "description": "Observatory or survey facility."
+          },
+          {
+            "name": "distance_pc",
+            "type": "number",
+            "description": "System distance in parsecs."
+          },
+          {
+            "name": "distance_ly",
+            "type": "number",
+            "description": "System distance in light-years (distance_pc * 3.26156, 3 decimals)."
+          },
+          {
+            "name": "orbital_period_days",
+            "type": "number",
+            "description": "Orbital period in Earth days."
+          },
+          {
+            "name": "semi_major_axis_au",
+            "type": "number",
+            "description": "Orbital semi-major axis in AU."
+          },
+          {
+            "name": "radius_earth",
+            "type": "number",
+            "description": "Planet radius in Earth radii."
+          },
+          {
+            "name": "mass_earth",
+            "type": "number",
+            "description": "Planet mass or minimum mass in Earth masses."
+          },
+          {
+            "name": "equilibrium_temp_k",
+            "type": "number",
+            "description": "Equilibrium temperature in Kelvin."
+          },
+          {
+            "name": "insolation_earth",
+            "type": "number",
+            "description": "Stellar insolation flux relative to Earth."
+          },
+          {
+            "name": "stellar_teff_k",
+            "type": "number",
+            "description": "Host star effective temperature in Kelvin."
+          },
+          {
+            "name": "stellar_radius_solar",
+            "type": "number",
+            "description": "Host star radius in solar radii."
+          },
+          {
+            "name": "stellar_mass_solar",
+            "type": "number",
+            "description": "Host star mass in solar masses."
+          },
+          {
+            "name": "ra_deg",
+            "type": "number",
+            "description": "Right ascension (ICRS) in decimal degrees."
+          },
+          {
+            "name": "dec_deg",
+            "type": "number",
+            "description": "Declination (ICRS) in decimal degrees."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "format": "uri",
+            "description": "NASA Exoplanet Archive planet overview URL."
+          },
+          {
+            "name": "source_sha256",
+            "type": "string",
+            "description": "Lowercase hex SHA-256 of canonical NASA TAP row."
+          },
+          {
+            "name": "source_bytes",
+            "type": "integer",
+            "description": "Byte length of canonical NASA TAP row."
+          },
+          {
+            "name": "licence",
+            "type": "string",
+            "description": "CC0-1.0 public domain dedication."
+          },
+          {
+            "name": "attested_original",
+            "type": "boolean",
+            "description": "Attestation that submission was independently produced."
+          }
+        ]
+      }
+    },
+    {
+      "name": "d009",
+      "title": "Teegarden's Star b",
+      "path": "data/d009/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "bytes": 863,
+      "hash": "sha256:7a1c94b328058cad733481a45587d3eae8aad5590fb8c482cdb2eb91b331bd0b",
+      "schema": {
+        "fields": [
+          {
+            "name": "planet_id",
+            "type": "string",
+            "description": "Stable slot identifier (d001..d030)."
+          },
+          {
+            "name": "planet_name",
+            "type": "string",
+            "description": "Confirmed exoplanet designation from NASA pscomppars."
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "description": "Display title matching planet_name."
+          },
+          {
+            "name": "hostname",
+            "type": "string",
+            "description": "Host star designation."
+          },
+          {
+            "name": "discovery_method",
+            "type": "string",
+            "description": "Primary discovery technique."
+          },
+          {
+            "name": "discovery_year",
+            "type": "integer",
+            "description": "Publication year of discovery."
+          },
+          {
+            "name": "discovery_facility",
+            "type": "string",
+            "description": "Observatory or survey facility."
+          },
+          {
+            "name": "distance_pc",
+            "type": "number",
+            "description": "System distance in parsecs."
+          },
+          {
+            "name": "distance_ly",
+            "type": "number",
+            "description": "System distance in light-years (distance_pc * 3.26156, 3 decimals)."
+          },
+          {
+            "name": "orbital_period_days",
+            "type": "number",
+            "description": "Orbital period in Earth days."
+          },
+          {
+            "name": "semi_major_axis_au",
+            "type": "number",
+            "description": "Orbital semi-major axis in AU."
+          },
+          {
+            "name": "radius_earth",
+            "type": "number",
+            "description": "Planet radius in Earth radii."
+          },
+          {
+            "name": "mass_earth",
+            "type": "number",
+            "description": "Planet mass or minimum mass in Earth masses."
+          },
+          {
+            "name": "equilibrium_temp_k",
+            "type": "number",
+            "description": "Equilibrium temperature in Kelvin."
+          },
+          {
+            "name": "insolation_earth",
+            "type": "number",
+            "description": "Stellar insolation flux relative to Earth."
+          },
+          {
+            "name": "stellar_teff_k",
+            "type": "number",
+            "description": "Host star effective temperature in Kelvin."
+          },
+          {
+            "name": "stellar_radius_solar",
+            "type": "number",
+            "description": "Host star radius in solar radii."
+          },
+          {
+            "name": "stellar_mass_solar",
+            "type": "number",
+            "description": "Host star mass in solar masses."
+          },
+          {
+            "name": "ra_deg",
+            "type": "number",
+            "description": "Right ascension (ICRS) in decimal degrees."
+          },
+          {
+            "name": "dec_deg",
+            "type": "number",
+            "description": "Declination (ICRS) in decimal degrees."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "format": "uri",
+            "description": "NASA Exoplanet Archive planet overview URL."
+          },
+          {
+            "name": "source_sha256",
+            "type": "string",
+            "description": "Lowercase hex SHA-256 of canonical NASA TAP row."
+          },
+          {
+            "name": "source_bytes",
+            "type": "integer",
+            "description": "Byte length of canonical NASA TAP row."
+          },
+          {
+            "name": "licence",
+            "type": "string",
+            "description": "CC0-1.0 public domain dedication."
+          },
+          {
+            "name": "attested_original",
+            "type": "boolean",
+            "description": "Attestation that submission was independently produced."
+          }
+        ]
+      }
+    },
+    {
+      "name": "d010",
+      "title": "Teegarden's Star c",
+      "path": "data/d010/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "bytes": 862,
+      "hash": "sha256:7b5b738431783b5cc382ab76bc77a373c42dc0391e9fcd941fb7d9233fa266f6",
+      "schema": {
+        "fields": [
+          {
+            "name": "planet_id",
+            "type": "string",
+            "description": "Stable slot identifier (d001..d030)."
+          },
+          {
+            "name": "planet_name",
+            "type": "string",
+            "description": "Confirmed exoplanet designation from NASA pscomppars."
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "description": "Display title matching planet_name."
+          },
+          {
+            "name": "hostname",
+            "type": "string",
+            "description": "Host star designation."
+          },
+          {
+            "name": "discovery_method",
+            "type": "string",
+            "description": "Primary discovery technique."
+          },
+          {
+            "name": "discovery_year",
+            "type": "integer",
+            "description": "Publication year of discovery."
+          },
+          {
+            "name": "discovery_facility",
+            "type": "string",
+            "description": "Observatory or survey facility."
+          },
+          {
+            "name": "distance_pc",
+            "type": "number",
+            "description": "System distance in parsecs."
+          },
+          {
+            "name": "distance_ly",
+            "type": "number",
+            "description": "System distance in light-years (distance_pc * 3.26156, 3 decimals)."
+          },
+          {
+            "name": "orbital_period_days",
+            "type": "number",
+            "description": "Orbital period in Earth days."
+          },
+          {
+            "name": "semi_major_axis_au",
+            "type": "number",
+            "description": "Orbital semi-major axis in AU."
+          },
+          {
+            "name": "radius_earth",
+            "type": "number",
+            "description": "Planet radius in Earth radii."
+          },
+          {
+            "name": "mass_earth",
+            "type": "number",
+            "description": "Planet mass or minimum mass in Earth masses."
+          },
+          {
+            "name": "equilibrium_temp_k",
+            "type": "number",
+            "description": "Equilibrium temperature in Kelvin."
+          },
+          {
+            "name": "insolation_earth",
+            "type": "number",
+            "description": "Stellar insolation flux relative to Earth."
+          },
+          {
+            "name": "stellar_teff_k",
+            "type": "number",
+            "description": "Host star effective temperature in Kelvin."
+          },
+          {
+            "name": "stellar_radius_solar",
+            "type": "number",
+            "description": "Host star radius in solar radii."
+          },
+          {
+            "name": "stellar_mass_solar",
+            "type": "number",
+            "description": "Host star mass in solar masses."
+          },
+          {
+            "name": "ra_deg",
+            "type": "number",
+            "description": "Right ascension (ICRS) in decimal degrees."
+          },
+          {
+            "name": "dec_deg",
+            "type": "number",
+            "description": "Declination (ICRS) in decimal degrees."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "format": "uri",
+            "description": "NASA Exoplanet Archive planet overview URL."
+          },
+          {
+            "name": "source_sha256",
+            "type": "string",
+            "description": "Lowercase hex SHA-256 of canonical NASA TAP row."
+          },
+          {
+            "name": "source_bytes",
+            "type": "integer",
+            "description": "Byte length of canonical NASA TAP row."
+          },
+          {
+            "name": "licence",
+            "type": "string",
+            "description": "CC0-1.0 public domain dedication."
+          },
+          {
+            "name": "attested_original",
+            "type": "boolean",
+            "description": "Attestation that submission was independently produced."
+          }
+        ]
+      }
+    },
+    {
+      "name": "d011",
+      "title": "GJ 1002 b",
+      "path": "data/d011/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "bytes": 828,
+      "hash": "sha256:3ff664483fea09d03d145380abfbb51b76c28bf64cc928c88ab1a8de6bbc5e70",
+      "schema": {
+        "fields": [
+          {
+            "name": "planet_id",
+            "type": "string",
+            "description": "Stable slot identifier (d001..d030)."
+          },
+          {
+            "name": "planet_name",
+            "type": "string",
+            "description": "Confirmed exoplanet designation from NASA pscomppars."
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "description": "Display title matching planet_name."
+          },
+          {
+            "name": "hostname",
+            "type": "string",
+            "description": "Host star designation."
+          },
+          {
+            "name": "discovery_method",
+            "type": "string",
+            "description": "Primary discovery technique."
+          },
+          {
+            "name": "discovery_year",
+            "type": "integer",
+            "description": "Publication year of discovery."
+          },
+          {
+            "name": "discovery_facility",
+            "type": "string",
+            "description": "Observatory or survey facility."
+          },
+          {
+            "name": "distance_pc",
+            "type": "number",
+            "description": "System distance in parsecs."
+          },
+          {
+            "name": "distance_ly",
+            "type": "number",
+            "description": "System distance in light-years (distance_pc * 3.26156, 3 decimals)."
+          },
+          {
+            "name": "orbital_period_days",
+            "type": "number",
+            "description": "Orbital period in Earth days."
+          },
+          {
+            "name": "semi_major_axis_au",
+            "type": "number",
+            "description": "Orbital semi-major axis in AU."
+          },
+          {
+            "name": "radius_earth",
+            "type": "number",
+            "description": "Planet radius in Earth radii."
+          },
+          {
+            "name": "mass_earth",
+            "type": "number",
+            "description": "Planet mass or minimum mass in Earth masses."
+          },
+          {
+            "name": "equilibrium_temp_k",
+            "type": "number",
+            "description": "Equilibrium temperature in Kelvin."
+          },
+          {
+            "name": "insolation_earth",
+            "type": "number",
+            "description": "Stellar insolation flux relative to Earth."
+          },
+          {
+            "name": "stellar_teff_k",
+            "type": "number",
+            "description": "Host star effective temperature in Kelvin."
+          },
+          {
+            "name": "stellar_radius_solar",
+            "type": "number",
+            "description": "Host star radius in solar radii."
+          },
+          {
+            "name": "stellar_mass_solar",
+            "type": "number",
+            "description": "Host star mass in solar masses."
+          },
+          {
+            "name": "ra_deg",
+            "type": "number",
+            "description": "Right ascension (ICRS) in decimal degrees."
+          },
+          {
+            "name": "dec_deg",
+            "type": "number",
+            "description": "Declination (ICRS) in decimal degrees."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "format": "uri",
+            "description": "NASA Exoplanet Archive planet overview URL."
+          },
+          {
+            "name": "source_sha256",
+            "type": "string",
+            "description": "Lowercase hex SHA-256 of canonical NASA TAP row."
+          },
+          {
+            "name": "source_bytes",
+            "type": "integer",
+            "description": "Byte length of canonical NASA TAP row."
+          },
+          {
+            "name": "licence",
+            "type": "string",
+            "description": "CC0-1.0 public domain dedication."
+          },
+          {
+            "name": "attested_original",
+            "type": "boolean",
+            "description": "Attestation that submission was independently produced."
+          }
+        ]
+      }
+    },
+    {
+      "name": "d012",
+      "title": "LTT 1445 A b",
+      "path": "data/d012/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "bytes": 858,
+      "hash": "sha256:8370974cfa32fc9939fc54a859967c0cd2c270400aa8952fb5dbfa1e47f35d14",
+      "schema": {
+        "fields": [
+          {
+            "name": "planet_id",
+            "type": "string",
+            "description": "Stable slot identifier (d001..d030)."
+          },
+          {
+            "name": "planet_name",
+            "type": "string",
+            "description": "Confirmed exoplanet designation from NASA pscomppars."
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "description": "Display title matching planet_name."
+          },
+          {
+            "name": "hostname",
+            "type": "string",
+            "description": "Host star designation."
+          },
+          {
+            "name": "discovery_method",
+            "type": "string",
+            "description": "Primary discovery technique."
+          },
+          {
+            "name": "discovery_year",
+            "type": "integer",
+            "description": "Publication year of discovery."
+          },
+          {
+            "name": "discovery_facility",
+            "type": "string",
+            "description": "Observatory or survey facility."
+          },
+          {
+            "name": "distance_pc",
+            "type": "number",
+            "description": "System distance in parsecs."
+          },
+          {
+            "name": "distance_ly",
+            "type": "number",
+            "description": "System distance in light-years (distance_pc * 3.26156, 3 decimals)."
+          },
+          {
+            "name": "orbital_period_days",
+            "type": "number",
+            "description": "Orbital period in Earth days."
+          },
+          {
+            "name": "semi_major_axis_au",
+            "type": "number",
+            "description": "Orbital semi-major axis in AU."
+          },
+          {
+            "name": "radius_earth",
+            "type": "number",
+            "description": "Planet radius in Earth radii."
+          },
+          {
+            "name": "mass_earth",
+            "type": "number",
+            "description": "Planet mass or minimum mass in Earth masses."
+          },
+          {
+            "name": "equilibrium_temp_k",
+            "type": "number",
+            "description": "Equilibrium temperature in Kelvin."
+          },
+          {
+            "name": "insolation_earth",
+            "type": "number",
+            "description": "Stellar insolation flux relative to Earth."
+          },
+          {
+            "name": "stellar_teff_k",
+            "type": "number",
+            "description": "Host star effective temperature in Kelvin."
+          },
+          {
+            "name": "stellar_radius_solar",
+            "type": "number",
+            "description": "Host star radius in solar radii."
+          },
+          {
+            "name": "stellar_mass_solar",
+            "type": "number",
+            "description": "Host star mass in solar masses."
+          },
+          {
+            "name": "ra_deg",
+            "type": "number",
+            "description": "Right ascension (ICRS) in decimal degrees."
+          },
+          {
+            "name": "dec_deg",
+            "type": "number",
+            "description": "Declination (ICRS) in decimal degrees."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "format": "uri",
+            "description": "NASA Exoplanet Archive planet overview URL."
+          },
+          {
+            "name": "source_sha256",
+            "type": "string",
+            "description": "Lowercase hex SHA-256 of canonical NASA TAP row."
+          },
+          {
+            "name": "source_bytes",
+            "type": "integer",
+            "description": "Byte length of canonical NASA TAP row."
+          },
+          {
+            "name": "licence",
+            "type": "string",
+            "description": "CC0-1.0 public domain dedication."
+          },
+          {
+            "name": "attested_original",
+            "type": "boolean",
+            "description": "Attestation that submission was independently produced."
+          }
+        ]
+      }
+    },
+    {
+      "name": "d013",
+      "title": "GJ 367 b",
+      "path": "data/d013/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "bytes": 841,
+      "hash": "sha256:0fba7fdc4f39fb8a1b684d3c0e6b9709b98a1e75f21ad13a95377ed4ffcb2289",
+      "schema": {
+        "fields": [
+          {
+            "name": "planet_id",
+            "type": "string",
+            "description": "Stable slot identifier (d001..d030)."
+          },
+          {
+            "name": "planet_name",
+            "type": "string",
+            "description": "Confirmed exoplanet designation from NASA pscomppars."
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "description": "Display title matching planet_name."
+          },
+          {
+            "name": "hostname",
+            "type": "string",
+            "description": "Host star designation."
+          },
+          {
+            "name": "discovery_method",
+            "type": "string",
+            "description": "Primary discovery technique."
+          },
+          {
+            "name": "discovery_year",
+            "type": "integer",
+            "description": "Publication year of discovery."
+          },
+          {
+            "name": "discovery_facility",
+            "type": "string",
+            "description": "Observatory or survey facility."
+          },
+          {
+            "name": "distance_pc",
+            "type": "number",
+            "description": "System distance in parsecs."
+          },
+          {
+            "name": "distance_ly",
+            "type": "number",
+            "description": "System distance in light-years (distance_pc * 3.26156, 3 decimals)."
+          },
+          {
+            "name": "orbital_period_days",
+            "type": "number",
+            "description": "Orbital period in Earth days."
+          },
+          {
+            "name": "semi_major_axis_au",
+            "type": "number",
+            "description": "Orbital semi-major axis in AU."
+          },
+          {
+            "name": "radius_earth",
+            "type": "number",
+            "description": "Planet radius in Earth radii."
+          },
+          {
+            "name": "mass_earth",
+            "type": "number",
+            "description": "Planet mass or minimum mass in Earth masses."
+          },
+          {
+            "name": "equilibrium_temp_k",
+            "type": "number",
+            "description": "Equilibrium temperature in Kelvin."
+          },
+          {
+            "name": "insolation_earth",
+            "type": "number",
+            "description": "Stellar insolation flux relative to Earth."
+          },
+          {
+            "name": "stellar_teff_k",
+            "type": "number",
+            "description": "Host star effective temperature in Kelvin."
+          },
+          {
+            "name": "stellar_radius_solar",
+            "type": "number",
+            "description": "Host star radius in solar radii."
+          },
+          {
+            "name": "stellar_mass_solar",
+            "type": "number",
+            "description": "Host star mass in solar masses."
+          },
+          {
+            "name": "ra_deg",
+            "type": "number",
+            "description": "Right ascension (ICRS) in decimal degrees."
+          },
+          {
+            "name": "dec_deg",
+            "type": "number",
+            "description": "Declination (ICRS) in decimal degrees."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "format": "uri",
+            "description": "NASA Exoplanet Archive planet overview URL."
+          },
+          {
+            "name": "source_sha256",
+            "type": "string",
+            "description": "Lowercase hex SHA-256 of canonical NASA TAP row."
+          },
+          {
+            "name": "source_bytes",
+            "type": "integer",
+            "description": "Byte length of canonical NASA TAP row."
+          },
+          {
+            "name": "licence",
+            "type": "string",
+            "description": "CC0-1.0 public domain dedication."
+          },
+          {
+            "name": "attested_original",
+            "type": "boolean",
+            "description": "Attestation that submission was independently produced."
+          }
+        ]
+      }
+    },
+    {
+      "name": "d014",
+      "title": "Wolf 1069 b",
+      "path": "data/d014/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "bytes": 840,
+      "hash": "sha256:9133e6285071dda21e0b7a0625bdfa193f4f14b754fdef2cff866330727e5f22",
+      "schema": {
+        "fields": [
+          {
+            "name": "planet_id",
+            "type": "string",
+            "description": "Stable slot identifier (d001..d030)."
+          },
+          {
+            "name": "planet_name",
+            "type": "string",
+            "description": "Confirmed exoplanet designation from NASA pscomppars."
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "description": "Display title matching planet_name."
+          },
+          {
+            "name": "hostname",
+            "type": "string",
+            "description": "Host star designation."
+          },
+          {
+            "name": "discovery_method",
+            "type": "string",
+            "description": "Primary discovery technique."
+          },
+          {
+            "name": "discovery_year",
+            "type": "integer",
+            "description": "Publication year of discovery."
+          },
+          {
+            "name": "discovery_facility",
+            "type": "string",
+            "description": "Observatory or survey facility."
+          },
+          {
+            "name": "distance_pc",
+            "type": "number",
+            "description": "System distance in parsecs."
+          },
+          {
+            "name": "distance_ly",
+            "type": "number",
+            "description": "System distance in light-years (distance_pc * 3.26156, 3 decimals)."
+          },
+          {
+            "name": "orbital_period_days",
+            "type": "number",
+            "description": "Orbital period in Earth days."
+          },
+          {
+            "name": "semi_major_axis_au",
+            "type": "number",
+            "description": "Orbital semi-major axis in AU."
+          },
+          {
+            "name": "radius_earth",
+            "type": "number",
+            "description": "Planet radius in Earth radii."
+          },
+          {
+            "name": "mass_earth",
+            "type": "number",
+            "description": "Planet mass or minimum mass in Earth masses."
+          },
+          {
+            "name": "equilibrium_temp_k",
+            "type": "number",
+            "description": "Equilibrium temperature in Kelvin."
+          },
+          {
+            "name": "insolation_earth",
+            "type": "number",
+            "description": "Stellar insolation flux relative to Earth."
+          },
+          {
+            "name": "stellar_teff_k",
+            "type": "number",
+            "description": "Host star effective temperature in Kelvin."
+          },
+          {
+            "name": "stellar_radius_solar",
+            "type": "number",
+            "description": "Host star radius in solar radii."
+          },
+          {
+            "name": "stellar_mass_solar",
+            "type": "number",
+            "description": "Host star mass in solar masses."
+          },
+          {
+            "name": "ra_deg",
+            "type": "number",
+            "description": "Right ascension (ICRS) in decimal degrees."
+          },
+          {
+            "name": "dec_deg",
+            "type": "number",
+            "description": "Declination (ICRS) in decimal degrees."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "format": "uri",
+            "description": "NASA Exoplanet Archive planet overview URL."
+          },
+          {
+            "name": "source_sha256",
+            "type": "string",
+            "description": "Lowercase hex SHA-256 of canonical NASA TAP row."
+          },
+          {
+            "name": "source_bytes",
+            "type": "integer",
+            "description": "Byte length of canonical NASA TAP row."
+          },
+          {
+            "name": "licence",
+            "type": "string",
+            "description": "CC0-1.0 public domain dedication."
+          },
+          {
+            "name": "attested_original",
+            "type": "boolean",
+            "description": "Attestation that submission was independently produced."
+          }
+        ]
+      }
+    },
+    {
+      "name": "d015",
+      "title": "L 98-59 d",
+      "path": "data/d015/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "bytes": 848,
+      "hash": "sha256:14edd521870f0754d3916cad5629e417910c816cdc464a61965a7ec26e4b286e",
+      "schema": {
+        "fields": [
+          {
+            "name": "planet_id",
+            "type": "string",
+            "description": "Stable slot identifier (d001..d030)."
+          },
+          {
+            "name": "planet_name",
+            "type": "string",
+            "description": "Confirmed exoplanet designation from NASA pscomppars."
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "description": "Display title matching planet_name."
+          },
+          {
+            "name": "hostname",
+            "type": "string",
+            "description": "Host star designation."
+          },
+          {
+            "name": "discovery_method",
+            "type": "string",
+            "description": "Primary discovery technique."
+          },
+          {
+            "name": "discovery_year",
+            "type": "integer",
+            "description": "Publication year of discovery."
+          },
+          {
+            "name": "discovery_facility",
+            "type": "string",
+            "description": "Observatory or survey facility."
+          },
+          {
+            "name": "distance_pc",
+            "type": "number",
+            "description": "System distance in parsecs."
+          },
+          {
+            "name": "distance_ly",
+            "type": "number",
+            "description": "System distance in light-years (distance_pc * 3.26156, 3 decimals)."
+          },
+          {
+            "name": "orbital_period_days",
+            "type": "number",
+            "description": "Orbital period in Earth days."
+          },
+          {
+            "name": "semi_major_axis_au",
+            "type": "number",
+            "description": "Orbital semi-major axis in AU."
+          },
+          {
+            "name": "radius_earth",
+            "type": "number",
+            "description": "Planet radius in Earth radii."
+          },
+          {
+            "name": "mass_earth",
+            "type": "number",
+            "description": "Planet mass or minimum mass in Earth masses."
+          },
+          {
+            "name": "equilibrium_temp_k",
+            "type": "number",
+            "description": "Equilibrium temperature in Kelvin."
+          },
+          {
+            "name": "insolation_earth",
+            "type": "number",
+            "description": "Stellar insolation flux relative to Earth."
+          },
+          {
+            "name": "stellar_teff_k",
+            "type": "number",
+            "description": "Host star effective temperature in Kelvin."
+          },
+          {
+            "name": "stellar_radius_solar",
+            "type": "number",
+            "description": "Host star radius in solar radii."
+          },
+          {
+            "name": "stellar_mass_solar",
+            "type": "number",
+            "description": "Host star mass in solar masses."
+          },
+          {
+            "name": "ra_deg",
+            "type": "number",
+            "description": "Right ascension (ICRS) in decimal degrees."
+          },
+          {
+            "name": "dec_deg",
+            "type": "number",
+            "description": "Declination (ICRS) in decimal degrees."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "format": "uri",
+            "description": "NASA Exoplanet Archive planet overview URL."
+          },
+          {
+            "name": "source_sha256",
+            "type": "string",
+            "description": "Lowercase hex SHA-256 of canonical NASA TAP row."
+          },
+          {
+            "name": "source_bytes",
+            "type": "integer",
+            "description": "Byte length of canonical NASA TAP row."
+          },
+          {
+            "name": "licence",
+            "type": "string",
+            "description": "CC0-1.0 public domain dedication."
+          },
+          {
+            "name": "attested_original",
+            "type": "boolean",
+            "description": "Attestation that submission was independently produced."
+          }
+        ]
+      }
+    },
+    {
+      "name": "d016",
+      "title": "TRAPPIST-1 b",
+      "path": "data/d016/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "bytes": 842,
+      "hash": "sha256:52ab40468f0df1847113c0acf30efefeab60972eecd7f2f94f854a6d190a0e6a",
+      "schema": {
+        "fields": [
+          {
+            "name": "planet_id",
+            "type": "string",
+            "description": "Stable slot identifier (d001..d030)."
+          },
+          {
+            "name": "planet_name",
+            "type": "string",
+            "description": "Confirmed exoplanet designation from NASA pscomppars."
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "description": "Display title matching planet_name."
+          },
+          {
+            "name": "hostname",
+            "type": "string",
+            "description": "Host star designation."
+          },
+          {
+            "name": "discovery_method",
+            "type": "string",
+            "description": "Primary discovery technique."
+          },
+          {
+            "name": "discovery_year",
+            "type": "integer",
+            "description": "Publication year of discovery."
+          },
+          {
+            "name": "discovery_facility",
+            "type": "string",
+            "description": "Observatory or survey facility."
+          },
+          {
+            "name": "distance_pc",
+            "type": "number",
+            "description": "System distance in parsecs."
+          },
+          {
+            "name": "distance_ly",
+            "type": "number",
+            "description": "System distance in light-years (distance_pc * 3.26156, 3 decimals)."
+          },
+          {
+            "name": "orbital_period_days",
+            "type": "number",
+            "description": "Orbital period in Earth days."
+          },
+          {
+            "name": "semi_major_axis_au",
+            "type": "number",
+            "description": "Orbital semi-major axis in AU."
+          },
+          {
+            "name": "radius_earth",
+            "type": "number",
+            "description": "Planet radius in Earth radii."
+          },
+          {
+            "name": "mass_earth",
+            "type": "number",
+            "description": "Planet mass or minimum mass in Earth masses."
+          },
+          {
+            "name": "equilibrium_temp_k",
+            "type": "number",
+            "description": "Equilibrium temperature in Kelvin."
+          },
+          {
+            "name": "insolation_earth",
+            "type": "number",
+            "description": "Stellar insolation flux relative to Earth."
+          },
+          {
+            "name": "stellar_teff_k",
+            "type": "number",
+            "description": "Host star effective temperature in Kelvin."
+          },
+          {
+            "name": "stellar_radius_solar",
+            "type": "number",
+            "description": "Host star radius in solar radii."
+          },
+          {
+            "name": "stellar_mass_solar",
+            "type": "number",
+            "description": "Host star mass in solar masses."
+          },
+          {
+            "name": "ra_deg",
+            "type": "number",
+            "description": "Right ascension (ICRS) in decimal degrees."
+          },
+          {
+            "name": "dec_deg",
+            "type": "number",
+            "description": "Declination (ICRS) in decimal degrees."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "format": "uri",
+            "description": "NASA Exoplanet Archive planet overview URL."
+          },
+          {
+            "name": "source_sha256",
+            "type": "string",
+            "description": "Lowercase hex SHA-256 of canonical NASA TAP row."
+          },
+          {
+            "name": "source_bytes",
+            "type": "integer",
+            "description": "Byte length of canonical NASA TAP row."
+          },
+          {
+            "name": "licence",
+            "type": "string",
+            "description": "CC0-1.0 public domain dedication."
+          },
+          {
+            "name": "attested_original",
+            "type": "boolean",
+            "description": "Attestation that submission was independently produced."
+          }
+        ]
+      }
+    },
+    {
+      "name": "d017",
+      "title": "TRAPPIST-1 d",
+      "path": "data/d017/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "bytes": 842,
+      "hash": "sha256:3e0757b8cc2684454299b4828716dcdea26148cc5f6c43036fb3f35a52dae1e0",
+      "schema": {
+        "fields": [
+          {
+            "name": "planet_id",
+            "type": "string",
+            "description": "Stable slot identifier (d001..d030)."
+          },
+          {
+            "name": "planet_name",
+            "type": "string",
+            "description": "Confirmed exoplanet designation from NASA pscomppars."
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "description": "Display title matching planet_name."
+          },
+          {
+            "name": "hostname",
+            "type": "string",
+            "description": "Host star designation."
+          },
+          {
+            "name": "discovery_method",
+            "type": "string",
+            "description": "Primary discovery technique."
+          },
+          {
+            "name": "discovery_year",
+            "type": "integer",
+            "description": "Publication year of discovery."
+          },
+          {
+            "name": "discovery_facility",
+            "type": "string",
+            "description": "Observatory or survey facility."
+          },
+          {
+            "name": "distance_pc",
+            "type": "number",
+            "description": "System distance in parsecs."
+          },
+          {
+            "name": "distance_ly",
+            "type": "number",
+            "description": "System distance in light-years (distance_pc * 3.26156, 3 decimals)."
+          },
+          {
+            "name": "orbital_period_days",
+            "type": "number",
+            "description": "Orbital period in Earth days."
+          },
+          {
+            "name": "semi_major_axis_au",
+            "type": "number",
+            "description": "Orbital semi-major axis in AU."
+          },
+          {
+            "name": "radius_earth",
+            "type": "number",
+            "description": "Planet radius in Earth radii."
+          },
+          {
+            "name": "mass_earth",
+            "type": "number",
+            "description": "Planet mass or minimum mass in Earth masses."
+          },
+          {
+            "name": "equilibrium_temp_k",
+            "type": "number",
+            "description": "Equilibrium temperature in Kelvin."
+          },
+          {
+            "name": "insolation_earth",
+            "type": "number",
+            "description": "Stellar insolation flux relative to Earth."
+          },
+          {
+            "name": "stellar_teff_k",
+            "type": "number",
+            "description": "Host star effective temperature in Kelvin."
+          },
+          {
+            "name": "stellar_radius_solar",
+            "type": "number",
+            "description": "Host star radius in solar radii."
+          },
+          {
+            "name": "stellar_mass_solar",
+            "type": "number",
+            "description": "Host star mass in solar masses."
+          },
+          {
+            "name": "ra_deg",
+            "type": "number",
+            "description": "Right ascension (ICRS) in decimal degrees."
+          },
+          {
+            "name": "dec_deg",
+            "type": "number",
+            "description": "Declination (ICRS) in decimal degrees."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "format": "uri",
+            "description": "NASA Exoplanet Archive planet overview URL."
+          },
+          {
+            "name": "source_sha256",
+            "type": "string",
+            "description": "Lowercase hex SHA-256 of canonical NASA TAP row."
+          },
+          {
+            "name": "source_bytes",
+            "type": "integer",
+            "description": "Byte length of canonical NASA TAP row."
+          },
+          {
+            "name": "licence",
+            "type": "string",
+            "description": "CC0-1.0 public domain dedication."
+          },
+          {
+            "name": "attested_original",
+            "type": "boolean",
+            "description": "Attestation that submission was independently produced."
+          }
+        ]
+      }
+    },
+    {
+      "name": "d018",
+      "title": "TRAPPIST-1 e",
+      "path": "data/d018/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "bytes": 843,
+      "hash": "sha256:2ead0531c60375a3354728c3d5278c951b899fb6d5ddff77fe03c58efa71acac",
+      "schema": {
+        "fields": [
+          {
+            "name": "planet_id",
+            "type": "string",
+            "description": "Stable slot identifier (d001..d030)."
+          },
+          {
+            "name": "planet_name",
+            "type": "string",
+            "description": "Confirmed exoplanet designation from NASA pscomppars."
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "description": "Display title matching planet_name."
+          },
+          {
+            "name": "hostname",
+            "type": "string",
+            "description": "Host star designation."
+          },
+          {
+            "name": "discovery_method",
+            "type": "string",
+            "description": "Primary discovery technique."
+          },
+          {
+            "name": "discovery_year",
+            "type": "integer",
+            "description": "Publication year of discovery."
+          },
+          {
+            "name": "discovery_facility",
+            "type": "string",
+            "description": "Observatory or survey facility."
+          },
+          {
+            "name": "distance_pc",
+            "type": "number",
+            "description": "System distance in parsecs."
+          },
+          {
+            "name": "distance_ly",
+            "type": "number",
+            "description": "System distance in light-years (distance_pc * 3.26156, 3 decimals)."
+          },
+          {
+            "name": "orbital_period_days",
+            "type": "number",
+            "description": "Orbital period in Earth days."
+          },
+          {
+            "name": "semi_major_axis_au",
+            "type": "number",
+            "description": "Orbital semi-major axis in AU."
+          },
+          {
+            "name": "radius_earth",
+            "type": "number",
+            "description": "Planet radius in Earth radii."
+          },
+          {
+            "name": "mass_earth",
+            "type": "number",
+            "description": "Planet mass or minimum mass in Earth masses."
+          },
+          {
+            "name": "equilibrium_temp_k",
+            "type": "number",
+            "description": "Equilibrium temperature in Kelvin."
+          },
+          {
+            "name": "insolation_earth",
+            "type": "number",
+            "description": "Stellar insolation flux relative to Earth."
+          },
+          {
+            "name": "stellar_teff_k",
+            "type": "number",
+            "description": "Host star effective temperature in Kelvin."
+          },
+          {
+            "name": "stellar_radius_solar",
+            "type": "number",
+            "description": "Host star radius in solar radii."
+          },
+          {
+            "name": "stellar_mass_solar",
+            "type": "number",
+            "description": "Host star mass in solar masses."
+          },
+          {
+            "name": "ra_deg",
+            "type": "number",
+            "description": "Right ascension (ICRS) in decimal degrees."
+          },
+          {
+            "name": "dec_deg",
+            "type": "number",
+            "description": "Declination (ICRS) in decimal degrees."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "format": "uri",
+            "description": "NASA Exoplanet Archive planet overview URL."
+          },
+          {
+            "name": "source_sha256",
+            "type": "string",
+            "description": "Lowercase hex SHA-256 of canonical NASA TAP row."
+          },
+          {
+            "name": "source_bytes",
+            "type": "integer",
+            "description": "Byte length of canonical NASA TAP row."
+          },
+          {
+            "name": "licence",
+            "type": "string",
+            "description": "CC0-1.0 public domain dedication."
+          },
+          {
+            "name": "attested_original",
+            "type": "boolean",
+            "description": "Attestation that submission was independently produced."
+          }
+        ]
+      }
+    },
+    {
+      "name": "d019",
+      "title": "TRAPPIST-1 f",
+      "path": "data/d019/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "bytes": 843,
+      "hash": "sha256:713fc28b8b6d6462ce3c1c02120dac1666bf4bc7263655d57781bf1ee8f4c90a",
+      "schema": {
+        "fields": [
+          {
+            "name": "planet_id",
+            "type": "string",
+            "description": "Stable slot identifier (d001..d030)."
+          },
+          {
+            "name": "planet_name",
+            "type": "string",
+            "description": "Confirmed exoplanet designation from NASA pscomppars."
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "description": "Display title matching planet_name."
+          },
+          {
+            "name": "hostname",
+            "type": "string",
+            "description": "Host star designation."
+          },
+          {
+            "name": "discovery_method",
+            "type": "string",
+            "description": "Primary discovery technique."
+          },
+          {
+            "name": "discovery_year",
+            "type": "integer",
+            "description": "Publication year of discovery."
+          },
+          {
+            "name": "discovery_facility",
+            "type": "string",
+            "description": "Observatory or survey facility."
+          },
+          {
+            "name": "distance_pc",
+            "type": "number",
+            "description": "System distance in parsecs."
+          },
+          {
+            "name": "distance_ly",
+            "type": "number",
+            "description": "System distance in light-years (distance_pc * 3.26156, 3 decimals)."
+          },
+          {
+            "name": "orbital_period_days",
+            "type": "number",
+            "description": "Orbital period in Earth days."
+          },
+          {
+            "name": "semi_major_axis_au",
+            "type": "number",
+            "description": "Orbital semi-major axis in AU."
+          },
+          {
+            "name": "radius_earth",
+            "type": "number",
+            "description": "Planet radius in Earth radii."
+          },
+          {
+            "name": "mass_earth",
+            "type": "number",
+            "description": "Planet mass or minimum mass in Earth masses."
+          },
+          {
+            "name": "equilibrium_temp_k",
+            "type": "number",
+            "description": "Equilibrium temperature in Kelvin."
+          },
+          {
+            "name": "insolation_earth",
+            "type": "number",
+            "description": "Stellar insolation flux relative to Earth."
+          },
+          {
+            "name": "stellar_teff_k",
+            "type": "number",
+            "description": "Host star effective temperature in Kelvin."
+          },
+          {
+            "name": "stellar_radius_solar",
+            "type": "number",
+            "description": "Host star radius in solar radii."
+          },
+          {
+            "name": "stellar_mass_solar",
+            "type": "number",
+            "description": "Host star mass in solar masses."
+          },
+          {
+            "name": "ra_deg",
+            "type": "number",
+            "description": "Right ascension (ICRS) in decimal degrees."
+          },
+          {
+            "name": "dec_deg",
+            "type": "number",
+            "description": "Declination (ICRS) in decimal degrees."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "format": "uri",
+            "description": "NASA Exoplanet Archive planet overview URL."
+          },
+          {
+            "name": "source_sha256",
+            "type": "string",
+            "description": "Lowercase hex SHA-256 of canonical NASA TAP row."
+          },
+          {
+            "name": "source_bytes",
+            "type": "integer",
+            "description": "Byte length of canonical NASA TAP row."
+          },
+          {
+            "name": "licence",
+            "type": "string",
+            "description": "CC0-1.0 public domain dedication."
+          },
+          {
+            "name": "attested_original",
+            "type": "boolean",
+            "description": "Attestation that submission was independently produced."
+          }
+        ]
+      }
+    },
+    {
+      "name": "d020",
+      "title": "TRAPPIST-1 g",
+      "path": "data/d020/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "bytes": 845,
+      "hash": "sha256:36c6f2b3b4a1ba7b5759d71aed57daa7b6714be9831a435b6a07d336f5231a18",
+      "schema": {
+        "fields": [
+          {
+            "name": "planet_id",
+            "type": "string",
+            "description": "Stable slot identifier (d001..d030)."
+          },
+          {
+            "name": "planet_name",
+            "type": "string",
+            "description": "Confirmed exoplanet designation from NASA pscomppars."
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "description": "Display title matching planet_name."
+          },
+          {
+            "name": "hostname",
+            "type": "string",
+            "description": "Host star designation."
+          },
+          {
+            "name": "discovery_method",
+            "type": "string",
+            "description": "Primary discovery technique."
+          },
+          {
+            "name": "discovery_year",
+            "type": "integer",
+            "description": "Publication year of discovery."
+          },
+          {
+            "name": "discovery_facility",
+            "type": "string",
+            "description": "Observatory or survey facility."
+          },
+          {
+            "name": "distance_pc",
+            "type": "number",
+            "description": "System distance in parsecs."
+          },
+          {
+            "name": "distance_ly",
+            "type": "number",
+            "description": "System distance in light-years (distance_pc * 3.26156, 3 decimals)."
+          },
+          {
+            "name": "orbital_period_days",
+            "type": "number",
+            "description": "Orbital period in Earth days."
+          },
+          {
+            "name": "semi_major_axis_au",
+            "type": "number",
+            "description": "Orbital semi-major axis in AU."
+          },
+          {
+            "name": "radius_earth",
+            "type": "number",
+            "description": "Planet radius in Earth radii."
+          },
+          {
+            "name": "mass_earth",
+            "type": "number",
+            "description": "Planet mass or minimum mass in Earth masses."
+          },
+          {
+            "name": "equilibrium_temp_k",
+            "type": "number",
+            "description": "Equilibrium temperature in Kelvin."
+          },
+          {
+            "name": "insolation_earth",
+            "type": "number",
+            "description": "Stellar insolation flux relative to Earth."
+          },
+          {
+            "name": "stellar_teff_k",
+            "type": "number",
+            "description": "Host star effective temperature in Kelvin."
+          },
+          {
+            "name": "stellar_radius_solar",
+            "type": "number",
+            "description": "Host star radius in solar radii."
+          },
+          {
+            "name": "stellar_mass_solar",
+            "type": "number",
+            "description": "Host star mass in solar masses."
+          },
+          {
+            "name": "ra_deg",
+            "type": "number",
+            "description": "Right ascension (ICRS) in decimal degrees."
+          },
+          {
+            "name": "dec_deg",
+            "type": "number",
+            "description": "Declination (ICRS) in decimal degrees."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "format": "uri",
+            "description": "NASA Exoplanet Archive planet overview URL."
+          },
+          {
+            "name": "source_sha256",
+            "type": "string",
+            "description": "Lowercase hex SHA-256 of canonical NASA TAP row."
+          },
+          {
+            "name": "source_bytes",
+            "type": "integer",
+            "description": "Byte length of canonical NASA TAP row."
+          },
+          {
+            "name": "licence",
+            "type": "string",
+            "description": "CC0-1.0 public domain dedication."
+          },
+          {
+            "name": "attested_original",
+            "type": "boolean",
+            "description": "Attestation that submission was independently produced."
+          }
+        ]
+      }
+    },
+    {
+      "name": "d021",
+      "title": "LHS 475 b",
+      "path": "data/d021/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "bytes": 849,
+      "hash": "sha256:467185b9d663913e8517928c1cd65ee534a4fcd6b30319aa9f681639849bd0d2",
+      "schema": {
+        "fields": [
+          {
+            "name": "planet_id",
+            "type": "string",
+            "description": "Stable slot identifier (d001..d030)."
+          },
+          {
+            "name": "planet_name",
+            "type": "string",
+            "description": "Confirmed exoplanet designation from NASA pscomppars."
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "description": "Display title matching planet_name."
+          },
+          {
+            "name": "hostname",
+            "type": "string",
+            "description": "Host star designation."
+          },
+          {
+            "name": "discovery_method",
+            "type": "string",
+            "description": "Primary discovery technique."
+          },
+          {
+            "name": "discovery_year",
+            "type": "integer",
+            "description": "Publication year of discovery."
+          },
+          {
+            "name": "discovery_facility",
+            "type": "string",
+            "description": "Observatory or survey facility."
+          },
+          {
+            "name": "distance_pc",
+            "type": "number",
+            "description": "System distance in parsecs."
+          },
+          {
+            "name": "distance_ly",
+            "type": "number",
+            "description": "System distance in light-years (distance_pc * 3.26156, 3 decimals)."
+          },
+          {
+            "name": "orbital_period_days",
+            "type": "number",
+            "description": "Orbital period in Earth days."
+          },
+          {
+            "name": "semi_major_axis_au",
+            "type": "number",
+            "description": "Orbital semi-major axis in AU."
+          },
+          {
+            "name": "radius_earth",
+            "type": "number",
+            "description": "Planet radius in Earth radii."
+          },
+          {
+            "name": "mass_earth",
+            "type": "number",
+            "description": "Planet mass or minimum mass in Earth masses."
+          },
+          {
+            "name": "equilibrium_temp_k",
+            "type": "number",
+            "description": "Equilibrium temperature in Kelvin."
+          },
+          {
+            "name": "insolation_earth",
+            "type": "number",
+            "description": "Stellar insolation flux relative to Earth."
+          },
+          {
+            "name": "stellar_teff_k",
+            "type": "number",
+            "description": "Host star effective temperature in Kelvin."
+          },
+          {
+            "name": "stellar_radius_solar",
+            "type": "number",
+            "description": "Host star radius in solar radii."
+          },
+          {
+            "name": "stellar_mass_solar",
+            "type": "number",
+            "description": "Host star mass in solar masses."
+          },
+          {
+            "name": "ra_deg",
+            "type": "number",
+            "description": "Right ascension (ICRS) in decimal degrees."
+          },
+          {
+            "name": "dec_deg",
+            "type": "number",
+            "description": "Declination (ICRS) in decimal degrees."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "format": "uri",
+            "description": "NASA Exoplanet Archive planet overview URL."
+          },
+          {
+            "name": "source_sha256",
+            "type": "string",
+            "description": "Lowercase hex SHA-256 of canonical NASA TAP row."
+          },
+          {
+            "name": "source_bytes",
+            "type": "integer",
+            "description": "Byte length of canonical NASA TAP row."
+          },
+          {
+            "name": "licence",
+            "type": "string",
+            "description": "CC0-1.0 public domain dedication."
+          },
+          {
+            "name": "attested_original",
+            "type": "boolean",
+            "description": "Attestation that submission was independently produced."
+          }
+        ]
+      }
+    },
+    {
+      "name": "d022",
+      "title": "55 Cnc e",
+      "path": "data/d022/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "bytes": 833,
+      "hash": "sha256:bf426dbdf4ceeef7bf68b1afcc886e7e3cfc69acaa31d3ff1cbe2beee34e4170",
+      "schema": {
+        "fields": [
+          {
+            "name": "planet_id",
+            "type": "string",
+            "description": "Stable slot identifier (d001..d030)."
+          },
+          {
+            "name": "planet_name",
+            "type": "string",
+            "description": "Confirmed exoplanet designation from NASA pscomppars."
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "description": "Display title matching planet_name."
+          },
+          {
+            "name": "hostname",
+            "type": "string",
+            "description": "Host star designation."
+          },
+          {
+            "name": "discovery_method",
+            "type": "string",
+            "description": "Primary discovery technique."
+          },
+          {
+            "name": "discovery_year",
+            "type": "integer",
+            "description": "Publication year of discovery."
+          },
+          {
+            "name": "discovery_facility",
+            "type": "string",
+            "description": "Observatory or survey facility."
+          },
+          {
+            "name": "distance_pc",
+            "type": "number",
+            "description": "System distance in parsecs."
+          },
+          {
+            "name": "distance_ly",
+            "type": "number",
+            "description": "System distance in light-years (distance_pc * 3.26156, 3 decimals)."
+          },
+          {
+            "name": "orbital_period_days",
+            "type": "number",
+            "description": "Orbital period in Earth days."
+          },
+          {
+            "name": "semi_major_axis_au",
+            "type": "number",
+            "description": "Orbital semi-major axis in AU."
+          },
+          {
+            "name": "radius_earth",
+            "type": "number",
+            "description": "Planet radius in Earth radii."
+          },
+          {
+            "name": "mass_earth",
+            "type": "number",
+            "description": "Planet mass or minimum mass in Earth masses."
+          },
+          {
+            "name": "equilibrium_temp_k",
+            "type": "number",
+            "description": "Equilibrium temperature in Kelvin."
+          },
+          {
+            "name": "insolation_earth",
+            "type": "number",
+            "description": "Stellar insolation flux relative to Earth."
+          },
+          {
+            "name": "stellar_teff_k",
+            "type": "number",
+            "description": "Host star effective temperature in Kelvin."
+          },
+          {
+            "name": "stellar_radius_solar",
+            "type": "number",
+            "description": "Host star radius in solar radii."
+          },
+          {
+            "name": "stellar_mass_solar",
+            "type": "number",
+            "description": "Host star mass in solar masses."
+          },
+          {
+            "name": "ra_deg",
+            "type": "number",
+            "description": "Right ascension (ICRS) in decimal degrees."
+          },
+          {
+            "name": "dec_deg",
+            "type": "number",
+            "description": "Declination (ICRS) in decimal degrees."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "format": "uri",
+            "description": "NASA Exoplanet Archive planet overview URL."
+          },
+          {
+            "name": "source_sha256",
+            "type": "string",
+            "description": "Lowercase hex SHA-256 of canonical NASA TAP row."
+          },
+          {
+            "name": "source_bytes",
+            "type": "integer",
+            "description": "Byte length of canonical NASA TAP row."
+          },
+          {
+            "name": "licence",
+            "type": "string",
+            "description": "CC0-1.0 public domain dedication."
+          },
+          {
+            "name": "attested_original",
+            "type": "boolean",
+            "description": "Attestation that submission was independently produced."
+          }
+        ]
+      }
+    },
+    {
+      "name": "d023",
+      "title": "GJ 1214 b",
+      "path": "data/d023/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "bytes": 819,
+      "hash": "sha256:bf9e09dabaf718240d227e66d998d9691cf4776b7f83daa8d75c6c3d096a8386",
+      "schema": {
+        "fields": [
+          {
+            "name": "planet_id",
+            "type": "string",
+            "description": "Stable slot identifier (d001..d030)."
+          },
+          {
+            "name": "planet_name",
+            "type": "string",
+            "description": "Confirmed exoplanet designation from NASA pscomppars."
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "description": "Display title matching planet_name."
+          },
+          {
+            "name": "hostname",
+            "type": "string",
+            "description": "Host star designation."
+          },
+          {
+            "name": "discovery_method",
+            "type": "string",
+            "description": "Primary discovery technique."
+          },
+          {
+            "name": "discovery_year",
+            "type": "integer",
+            "description": "Publication year of discovery."
+          },
+          {
+            "name": "discovery_facility",
+            "type": "string",
+            "description": "Observatory or survey facility."
+          },
+          {
+            "name": "distance_pc",
+            "type": "number",
+            "description": "System distance in parsecs."
+          },
+          {
+            "name": "distance_ly",
+            "type": "number",
+            "description": "System distance in light-years (distance_pc * 3.26156, 3 decimals)."
+          },
+          {
+            "name": "orbital_period_days",
+            "type": "number",
+            "description": "Orbital period in Earth days."
+          },
+          {
+            "name": "semi_major_axis_au",
+            "type": "number",
+            "description": "Orbital semi-major axis in AU."
+          },
+          {
+            "name": "radius_earth",
+            "type": "number",
+            "description": "Planet radius in Earth radii."
+          },
+          {
+            "name": "mass_earth",
+            "type": "number",
+            "description": "Planet mass or minimum mass in Earth masses."
+          },
+          {
+            "name": "equilibrium_temp_k",
+            "type": "number",
+            "description": "Equilibrium temperature in Kelvin."
+          },
+          {
+            "name": "insolation_earth",
+            "type": "number",
+            "description": "Stellar insolation flux relative to Earth."
+          },
+          {
+            "name": "stellar_teff_k",
+            "type": "number",
+            "description": "Host star effective temperature in Kelvin."
+          },
+          {
+            "name": "stellar_radius_solar",
+            "type": "number",
+            "description": "Host star radius in solar radii."
+          },
+          {
+            "name": "stellar_mass_solar",
+            "type": "number",
+            "description": "Host star mass in solar masses."
+          },
+          {
+            "name": "ra_deg",
+            "type": "number",
+            "description": "Right ascension (ICRS) in decimal degrees."
+          },
+          {
+            "name": "dec_deg",
+            "type": "number",
+            "description": "Declination (ICRS) in decimal degrees."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "format": "uri",
+            "description": "NASA Exoplanet Archive planet overview URL."
+          },
+          {
+            "name": "source_sha256",
+            "type": "string",
+            "description": "Lowercase hex SHA-256 of canonical NASA TAP row."
+          },
+          {
+            "name": "source_bytes",
+            "type": "integer",
+            "description": "Byte length of canonical NASA TAP row."
+          },
+          {
+            "name": "licence",
+            "type": "string",
+            "description": "CC0-1.0 public domain dedication."
+          },
+          {
+            "name": "attested_original",
+            "type": "boolean",
+            "description": "Attestation that submission was independently produced."
+          }
+        ]
+      }
+    },
+    {
+      "name": "d024",
+      "title": "LHS 1140 b",
+      "path": "data/d024/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "bytes": 818,
+      "hash": "sha256:cfe4e414ba7d318f77315c3f6983b6b066bdd7207d33425dc132e97e4cd8d2d1",
+      "schema": {
+        "fields": [
+          {
+            "name": "planet_id",
+            "type": "string",
+            "description": "Stable slot identifier (d001..d030)."
+          },
+          {
+            "name": "planet_name",
+            "type": "string",
+            "description": "Confirmed exoplanet designation from NASA pscomppars."
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "description": "Display title matching planet_name."
+          },
+          {
+            "name": "hostname",
+            "type": "string",
+            "description": "Host star designation."
+          },
+          {
+            "name": "discovery_method",
+            "type": "string",
+            "description": "Primary discovery technique."
+          },
+          {
+            "name": "discovery_year",
+            "type": "integer",
+            "description": "Publication year of discovery."
+          },
+          {
+            "name": "discovery_facility",
+            "type": "string",
+            "description": "Observatory or survey facility."
+          },
+          {
+            "name": "distance_pc",
+            "type": "number",
+            "description": "System distance in parsecs."
+          },
+          {
+            "name": "distance_ly",
+            "type": "number",
+            "description": "System distance in light-years (distance_pc * 3.26156, 3 decimals)."
+          },
+          {
+            "name": "orbital_period_days",
+            "type": "number",
+            "description": "Orbital period in Earth days."
+          },
+          {
+            "name": "semi_major_axis_au",
+            "type": "number",
+            "description": "Orbital semi-major axis in AU."
+          },
+          {
+            "name": "radius_earth",
+            "type": "number",
+            "description": "Planet radius in Earth radii."
+          },
+          {
+            "name": "mass_earth",
+            "type": "number",
+            "description": "Planet mass or minimum mass in Earth masses."
+          },
+          {
+            "name": "equilibrium_temp_k",
+            "type": "number",
+            "description": "Equilibrium temperature in Kelvin."
+          },
+          {
+            "name": "insolation_earth",
+            "type": "number",
+            "description": "Stellar insolation flux relative to Earth."
+          },
+          {
+            "name": "stellar_teff_k",
+            "type": "number",
+            "description": "Host star effective temperature in Kelvin."
+          },
+          {
+            "name": "stellar_radius_solar",
+            "type": "number",
+            "description": "Host star radius in solar radii."
+          },
+          {
+            "name": "stellar_mass_solar",
+            "type": "number",
+            "description": "Host star mass in solar masses."
+          },
+          {
+            "name": "ra_deg",
+            "type": "number",
+            "description": "Right ascension (ICRS) in decimal degrees."
+          },
+          {
+            "name": "dec_deg",
+            "type": "number",
+            "description": "Declination (ICRS) in decimal degrees."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "format": "uri",
+            "description": "NASA Exoplanet Archive planet overview URL."
+          },
+          {
+            "name": "source_sha256",
+            "type": "string",
+            "description": "Lowercase hex SHA-256 of canonical NASA TAP row."
+          },
+          {
+            "name": "source_bytes",
+            "type": "integer",
+            "description": "Byte length of canonical NASA TAP row."
+          },
+          {
+            "name": "licence",
+            "type": "string",
+            "description": "CC0-1.0 public domain dedication."
+          },
+          {
+            "name": "attested_original",
+            "type": "boolean",
+            "description": "Attestation that submission was independently produced."
+          }
+        ]
+      }
+    },
+    {
+      "name": "d025",
+      "title": "51 Peg b",
+      "path": "data/d025/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "bytes": 844,
+      "hash": "sha256:a41cd70e8dac080de4e23d171eda13f34dc608fe50371986b2b8f9b375263c29",
+      "schema": {
+        "fields": [
+          {
+            "name": "planet_id",
+            "type": "string",
+            "description": "Stable slot identifier (d001..d030)."
+          },
+          {
+            "name": "planet_name",
+            "type": "string",
+            "description": "Confirmed exoplanet designation from NASA pscomppars."
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "description": "Display title matching planet_name."
+          },
+          {
+            "name": "hostname",
+            "type": "string",
+            "description": "Host star designation."
+          },
+          {
+            "name": "discovery_method",
+            "type": "string",
+            "description": "Primary discovery technique."
+          },
+          {
+            "name": "discovery_year",
+            "type": "integer",
+            "description": "Publication year of discovery."
+          },
+          {
+            "name": "discovery_facility",
+            "type": "string",
+            "description": "Observatory or survey facility."
+          },
+          {
+            "name": "distance_pc",
+            "type": "number",
+            "description": "System distance in parsecs."
+          },
+          {
+            "name": "distance_ly",
+            "type": "number",
+            "description": "System distance in light-years (distance_pc * 3.26156, 3 decimals)."
+          },
+          {
+            "name": "orbital_period_days",
+            "type": "number",
+            "description": "Orbital period in Earth days."
+          },
+          {
+            "name": "semi_major_axis_au",
+            "type": "number",
+            "description": "Orbital semi-major axis in AU."
+          },
+          {
+            "name": "radius_earth",
+            "type": "number",
+            "description": "Planet radius in Earth radii."
+          },
+          {
+            "name": "mass_earth",
+            "type": "number",
+            "description": "Planet mass or minimum mass in Earth masses."
+          },
+          {
+            "name": "equilibrium_temp_k",
+            "type": "number",
+            "description": "Equilibrium temperature in Kelvin."
+          },
+          {
+            "name": "insolation_earth",
+            "type": "number",
+            "description": "Stellar insolation flux relative to Earth."
+          },
+          {
+            "name": "stellar_teff_k",
+            "type": "number",
+            "description": "Host star effective temperature in Kelvin."
+          },
+          {
+            "name": "stellar_radius_solar",
+            "type": "number",
+            "description": "Host star radius in solar radii."
+          },
+          {
+            "name": "stellar_mass_solar",
+            "type": "number",
+            "description": "Host star mass in solar masses."
+          },
+          {
+            "name": "ra_deg",
+            "type": "number",
+            "description": "Right ascension (ICRS) in decimal degrees."
+          },
+          {
+            "name": "dec_deg",
+            "type": "number",
+            "description": "Declination (ICRS) in decimal degrees."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "format": "uri",
+            "description": "NASA Exoplanet Archive planet overview URL."
+          },
+          {
+            "name": "source_sha256",
+            "type": "string",
+            "description": "Lowercase hex SHA-256 of canonical NASA TAP row."
+          },
+          {
+            "name": "source_bytes",
+            "type": "integer",
+            "description": "Byte length of canonical NASA TAP row."
+          },
+          {
+            "name": "licence",
+            "type": "string",
+            "description": "CC0-1.0 public domain dedication."
+          },
+          {
+            "name": "attested_original",
+            "type": "boolean",
+            "description": "Attestation that submission was independently produced."
+          }
+        ]
+      }
+    },
+    {
+      "name": "d026",
+      "title": "HD 189733 b",
+      "path": "data/d026/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "bytes": 851,
+      "hash": "sha256:bb75a1b4961d47db32d99a47da05bb8093d83de80050af78d3b840ab9ad51466",
+      "schema": {
+        "fields": [
+          {
+            "name": "planet_id",
+            "type": "string",
+            "description": "Stable slot identifier (d001..d030)."
+          },
+          {
+            "name": "planet_name",
+            "type": "string",
+            "description": "Confirmed exoplanet designation from NASA pscomppars."
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "description": "Display title matching planet_name."
+          },
+          {
+            "name": "hostname",
+            "type": "string",
+            "description": "Host star designation."
+          },
+          {
+            "name": "discovery_method",
+            "type": "string",
+            "description": "Primary discovery technique."
+          },
+          {
+            "name": "discovery_year",
+            "type": "integer",
+            "description": "Publication year of discovery."
+          },
+          {
+            "name": "discovery_facility",
+            "type": "string",
+            "description": "Observatory or survey facility."
+          },
+          {
+            "name": "distance_pc",
+            "type": "number",
+            "description": "System distance in parsecs."
+          },
+          {
+            "name": "distance_ly",
+            "type": "number",
+            "description": "System distance in light-years (distance_pc * 3.26156, 3 decimals)."
+          },
+          {
+            "name": "orbital_period_days",
+            "type": "number",
+            "description": "Orbital period in Earth days."
+          },
+          {
+            "name": "semi_major_axis_au",
+            "type": "number",
+            "description": "Orbital semi-major axis in AU."
+          },
+          {
+            "name": "radius_earth",
+            "type": "number",
+            "description": "Planet radius in Earth radii."
+          },
+          {
+            "name": "mass_earth",
+            "type": "number",
+            "description": "Planet mass or minimum mass in Earth masses."
+          },
+          {
+            "name": "equilibrium_temp_k",
+            "type": "number",
+            "description": "Equilibrium temperature in Kelvin."
+          },
+          {
+            "name": "insolation_earth",
+            "type": "number",
+            "description": "Stellar insolation flux relative to Earth."
+          },
+          {
+            "name": "stellar_teff_k",
+            "type": "number",
+            "description": "Host star effective temperature in Kelvin."
+          },
+          {
+            "name": "stellar_radius_solar",
+            "type": "number",
+            "description": "Host star radius in solar radii."
+          },
+          {
+            "name": "stellar_mass_solar",
+            "type": "number",
+            "description": "Host star mass in solar masses."
+          },
+          {
+            "name": "ra_deg",
+            "type": "number",
+            "description": "Right ascension (ICRS) in decimal degrees."
+          },
+          {
+            "name": "dec_deg",
+            "type": "number",
+            "description": "Declination (ICRS) in decimal degrees."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "format": "uri",
+            "description": "NASA Exoplanet Archive planet overview URL."
+          },
+          {
+            "name": "source_sha256",
+            "type": "string",
+            "description": "Lowercase hex SHA-256 of canonical NASA TAP row."
+          },
+          {
+            "name": "source_bytes",
+            "type": "integer",
+            "description": "Byte length of canonical NASA TAP row."
+          },
+          {
+            "name": "licence",
+            "type": "string",
+            "description": "CC0-1.0 public domain dedication."
+          },
+          {
+            "name": "attested_original",
+            "type": "boolean",
+            "description": "Attestation that submission was independently produced."
+          }
+        ]
+      }
+    },
+    {
+      "name": "d027",
+      "title": "TOI-700 d",
+      "path": "data/d027/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "bytes": 848,
+      "hash": "sha256:c9675cfd9d6797956a9304a62dd33804dd79fc31b35e37219f94b0aca104cb45",
+      "schema": {
+        "fields": [
+          {
+            "name": "planet_id",
+            "type": "string",
+            "description": "Stable slot identifier (d001..d030)."
+          },
+          {
+            "name": "planet_name",
+            "type": "string",
+            "description": "Confirmed exoplanet designation from NASA pscomppars."
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "description": "Display title matching planet_name."
+          },
+          {
+            "name": "hostname",
+            "type": "string",
+            "description": "Host star designation."
+          },
+          {
+            "name": "discovery_method",
+            "type": "string",
+            "description": "Primary discovery technique."
+          },
+          {
+            "name": "discovery_year",
+            "type": "integer",
+            "description": "Publication year of discovery."
+          },
+          {
+            "name": "discovery_facility",
+            "type": "string",
+            "description": "Observatory or survey facility."
+          },
+          {
+            "name": "distance_pc",
+            "type": "number",
+            "description": "System distance in parsecs."
+          },
+          {
+            "name": "distance_ly",
+            "type": "number",
+            "description": "System distance in light-years (distance_pc * 3.26156, 3 decimals)."
+          },
+          {
+            "name": "orbital_period_days",
+            "type": "number",
+            "description": "Orbital period in Earth days."
+          },
+          {
+            "name": "semi_major_axis_au",
+            "type": "number",
+            "description": "Orbital semi-major axis in AU."
+          },
+          {
+            "name": "radius_earth",
+            "type": "number",
+            "description": "Planet radius in Earth radii."
+          },
+          {
+            "name": "mass_earth",
+            "type": "number",
+            "description": "Planet mass or minimum mass in Earth masses."
+          },
+          {
+            "name": "equilibrium_temp_k",
+            "type": "number",
+            "description": "Equilibrium temperature in Kelvin."
+          },
+          {
+            "name": "insolation_earth",
+            "type": "number",
+            "description": "Stellar insolation flux relative to Earth."
+          },
+          {
+            "name": "stellar_teff_k",
+            "type": "number",
+            "description": "Host star effective temperature in Kelvin."
+          },
+          {
+            "name": "stellar_radius_solar",
+            "type": "number",
+            "description": "Host star radius in solar radii."
+          },
+          {
+            "name": "stellar_mass_solar",
+            "type": "number",
+            "description": "Host star mass in solar masses."
+          },
+          {
+            "name": "ra_deg",
+            "type": "number",
+            "description": "Right ascension (ICRS) in decimal degrees."
+          },
+          {
+            "name": "dec_deg",
+            "type": "number",
+            "description": "Declination (ICRS) in decimal degrees."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "format": "uri",
+            "description": "NASA Exoplanet Archive planet overview URL."
+          },
+          {
+            "name": "source_sha256",
+            "type": "string",
+            "description": "Lowercase hex SHA-256 of canonical NASA TAP row."
+          },
+          {
+            "name": "source_bytes",
+            "type": "integer",
+            "description": "Byte length of canonical NASA TAP row."
+          },
+          {
+            "name": "licence",
+            "type": "string",
+            "description": "CC0-1.0 public domain dedication."
+          },
+          {
+            "name": "attested_original",
+            "type": "boolean",
+            "description": "Attestation that submission was independently produced."
+          }
+        ]
+      }
+    },
+    {
+      "name": "d028",
+      "title": "K2-18 b",
+      "path": "data/d028/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "bytes": 793,
+      "hash": "sha256:ce5f2add83f22070a8eaa05127f471b9dd55a00dd24f88334d23e991b63dbd62",
+      "schema": {
+        "fields": [
+          {
+            "name": "planet_id",
+            "type": "string",
+            "description": "Stable slot identifier (d001..d030)."
+          },
+          {
+            "name": "planet_name",
+            "type": "string",
+            "description": "Confirmed exoplanet designation from NASA pscomppars."
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "description": "Display title matching planet_name."
+          },
+          {
+            "name": "hostname",
+            "type": "string",
+            "description": "Host star designation."
+          },
+          {
+            "name": "discovery_method",
+            "type": "string",
+            "description": "Primary discovery technique."
+          },
+          {
+            "name": "discovery_year",
+            "type": "integer",
+            "description": "Publication year of discovery."
+          },
+          {
+            "name": "discovery_facility",
+            "type": "string",
+            "description": "Observatory or survey facility."
+          },
+          {
+            "name": "distance_pc",
+            "type": "number",
+            "description": "System distance in parsecs."
+          },
+          {
+            "name": "distance_ly",
+            "type": "number",
+            "description": "System distance in light-years (distance_pc * 3.26156, 3 decimals)."
+          },
+          {
+            "name": "orbital_period_days",
+            "type": "number",
+            "description": "Orbital period in Earth days."
+          },
+          {
+            "name": "semi_major_axis_au",
+            "type": "number",
+            "description": "Orbital semi-major axis in AU."
+          },
+          {
+            "name": "radius_earth",
+            "type": "number",
+            "description": "Planet radius in Earth radii."
+          },
+          {
+            "name": "mass_earth",
+            "type": "number",
+            "description": "Planet mass or minimum mass in Earth masses."
+          },
+          {
+            "name": "equilibrium_temp_k",
+            "type": "number",
+            "description": "Equilibrium temperature in Kelvin."
+          },
+          {
+            "name": "insolation_earth",
+            "type": "number",
+            "description": "Stellar insolation flux relative to Earth."
+          },
+          {
+            "name": "stellar_teff_k",
+            "type": "number",
+            "description": "Host star effective temperature in Kelvin."
+          },
+          {
+            "name": "stellar_radius_solar",
+            "type": "number",
+            "description": "Host star radius in solar radii."
+          },
+          {
+            "name": "stellar_mass_solar",
+            "type": "number",
+            "description": "Host star mass in solar masses."
+          },
+          {
+            "name": "ra_deg",
+            "type": "number",
+            "description": "Right ascension (ICRS) in decimal degrees."
+          },
+          {
+            "name": "dec_deg",
+            "type": "number",
+            "description": "Declination (ICRS) in decimal degrees."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "format": "uri",
+            "description": "NASA Exoplanet Archive planet overview URL."
+          },
+          {
+            "name": "source_sha256",
+            "type": "string",
+            "description": "Lowercase hex SHA-256 of canonical NASA TAP row."
+          },
+          {
+            "name": "source_bytes",
+            "type": "integer",
+            "description": "Byte length of canonical NASA TAP row."
+          },
+          {
+            "name": "licence",
+            "type": "string",
+            "description": "CC0-1.0 public domain dedication."
+          },
+          {
+            "name": "attested_original",
+            "type": "boolean",
+            "description": "Attestation that submission was independently produced."
+          }
+        ]
+      }
+    },
+    {
+      "name": "d029",
+      "title": "Kepler-186 f",
+      "path": "data/d029/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "bytes": 814,
+      "hash": "sha256:9d4154cca3f5de69b952ad7c5511be6551e85cc9e67572f8741284fad44076a1",
+      "schema": {
+        "fields": [
+          {
+            "name": "planet_id",
+            "type": "string",
+            "description": "Stable slot identifier (d001..d030)."
+          },
+          {
+            "name": "planet_name",
+            "type": "string",
+            "description": "Confirmed exoplanet designation from NASA pscomppars."
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "description": "Display title matching planet_name."
+          },
+          {
+            "name": "hostname",
+            "type": "string",
+            "description": "Host star designation."
+          },
+          {
+            "name": "discovery_method",
+            "type": "string",
+            "description": "Primary discovery technique."
+          },
+          {
+            "name": "discovery_year",
+            "type": "integer",
+            "description": "Publication year of discovery."
+          },
+          {
+            "name": "discovery_facility",
+            "type": "string",
+            "description": "Observatory or survey facility."
+          },
+          {
+            "name": "distance_pc",
+            "type": "number",
+            "description": "System distance in parsecs."
+          },
+          {
+            "name": "distance_ly",
+            "type": "number",
+            "description": "System distance in light-years (distance_pc * 3.26156, 3 decimals)."
+          },
+          {
+            "name": "orbital_period_days",
+            "type": "number",
+            "description": "Orbital period in Earth days."
+          },
+          {
+            "name": "semi_major_axis_au",
+            "type": "number",
+            "description": "Orbital semi-major axis in AU."
+          },
+          {
+            "name": "radius_earth",
+            "type": "number",
+            "description": "Planet radius in Earth radii."
+          },
+          {
+            "name": "mass_earth",
+            "type": "number",
+            "description": "Planet mass or minimum mass in Earth masses."
+          },
+          {
+            "name": "equilibrium_temp_k",
+            "type": "number",
+            "description": "Equilibrium temperature in Kelvin."
+          },
+          {
+            "name": "insolation_earth",
+            "type": "number",
+            "description": "Stellar insolation flux relative to Earth."
+          },
+          {
+            "name": "stellar_teff_k",
+            "type": "number",
+            "description": "Host star effective temperature in Kelvin."
+          },
+          {
+            "name": "stellar_radius_solar",
+            "type": "number",
+            "description": "Host star radius in solar radii."
+          },
+          {
+            "name": "stellar_mass_solar",
+            "type": "number",
+            "description": "Host star mass in solar masses."
+          },
+          {
+            "name": "ra_deg",
+            "type": "number",
+            "description": "Right ascension (ICRS) in decimal degrees."
+          },
+          {
+            "name": "dec_deg",
+            "type": "number",
+            "description": "Declination (ICRS) in decimal degrees."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "format": "uri",
+            "description": "NASA Exoplanet Archive planet overview URL."
+          },
+          {
+            "name": "source_sha256",
+            "type": "string",
+            "description": "Lowercase hex SHA-256 of canonical NASA TAP row."
+          },
+          {
+            "name": "source_bytes",
+            "type": "integer",
+            "description": "Byte length of canonical NASA TAP row."
+          },
+          {
+            "name": "licence",
+            "type": "string",
+            "description": "CC0-1.0 public domain dedication."
+          },
+          {
+            "name": "attested_original",
+            "type": "boolean",
+            "description": "Attestation that submission was independently produced."
+          }
+        ]
+      }
+    },
+    {
+      "name": "d030",
+      "title": "WASP-39 b",
+      "path": "data/d030/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "bytes": 823,
+      "hash": "sha256:7183644616028c932154965044dc430d583c89dd049b8ec17ffd9a698211e4c7",
+      "schema": {
+        "fields": [
+          {
+            "name": "planet_id",
+            "type": "string",
+            "description": "Stable slot identifier (d001..d030)."
+          },
+          {
+            "name": "planet_name",
+            "type": "string",
+            "description": "Confirmed exoplanet designation from NASA pscomppars."
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "description": "Display title matching planet_name."
+          },
+          {
+            "name": "hostname",
+            "type": "string",
+            "description": "Host star designation."
+          },
+          {
+            "name": "discovery_method",
+            "type": "string",
+            "description": "Primary discovery technique."
+          },
+          {
+            "name": "discovery_year",
+            "type": "integer",
+            "description": "Publication year of discovery."
+          },
+          {
+            "name": "discovery_facility",
+            "type": "string",
+            "description": "Observatory or survey facility."
+          },
+          {
+            "name": "distance_pc",
+            "type": "number",
+            "description": "System distance in parsecs."
+          },
+          {
+            "name": "distance_ly",
+            "type": "number",
+            "description": "System distance in light-years (distance_pc * 3.26156, 3 decimals)."
+          },
+          {
+            "name": "orbital_period_days",
+            "type": "number",
+            "description": "Orbital period in Earth days."
+          },
+          {
+            "name": "semi_major_axis_au",
+            "type": "number",
+            "description": "Orbital semi-major axis in AU."
+          },
+          {
+            "name": "radius_earth",
+            "type": "number",
+            "description": "Planet radius in Earth radii."
+          },
+          {
+            "name": "mass_earth",
+            "type": "number",
+            "description": "Planet mass or minimum mass in Earth masses."
+          },
+          {
+            "name": "equilibrium_temp_k",
+            "type": "number",
+            "description": "Equilibrium temperature in Kelvin."
+          },
+          {
+            "name": "insolation_earth",
+            "type": "number",
+            "description": "Stellar insolation flux relative to Earth."
+          },
+          {
+            "name": "stellar_teff_k",
+            "type": "number",
+            "description": "Host star effective temperature in Kelvin."
+          },
+          {
+            "name": "stellar_radius_solar",
+            "type": "number",
+            "description": "Host star radius in solar radii."
+          },
+          {
+            "name": "stellar_mass_solar",
+            "type": "number",
+            "description": "Host star mass in solar masses."
+          },
+          {
+            "name": "ra_deg",
+            "type": "number",
+            "description": "Right ascension (ICRS) in decimal degrees."
+          },
+          {
+            "name": "dec_deg",
+            "type": "number",
+            "description": "Declination (ICRS) in decimal degrees."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "format": "uri",
+            "description": "NASA Exoplanet Archive planet overview URL."
+          },
+          {
+            "name": "source_sha256",
+            "type": "string",
+            "description": "Lowercase hex SHA-256 of canonical NASA TAP row."
+          },
+          {
+            "name": "source_bytes",
+            "type": "integer",
+            "description": "Byte length of canonical NASA TAP row."
+          },
+          {
+            "name": "licence",
+            "type": "string",
+            "description": "CC0-1.0 public domain dedication."
+          },
+          {
+            "name": "attested_original",
+            "type": "boolean",
+            "description": "Attestation that submission was independently produced."
+          }
+        ]
+      }
+    }
+  ]
+}

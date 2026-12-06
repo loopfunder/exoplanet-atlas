@@ -1,0 +1,21 @@
+{
+  "name": "exoplanet-atlas",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "description": "Nearby Exoplanet Atlas — 30 verified confirmed exoplanets from the NASA Exoplanet Archive (CC0-1.0).",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "fetch": "node tools/fetch-exoplanets.mjs",
+    "check": "node tools/desk-check/exoplanet-item.mjs",
+    "build": "node tools/build-atlas.mjs",
+    "test": "node --test test/*.mjs",
+    "rubric": "node tools/gauntlet-rubric.mjs",
+    "registry": "node tools/registry/build-data-index.mjs --local",
+    "catalog": "node tools/remix/build-data-catalog.mjs --site dist/atlas --out dist/atlas/catalog.json",
+    "release": "node tools/remix/build-release.mjs"
+  }
+}

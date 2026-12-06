@@ -1,0 +1,30 @@
+{
+  "item_id": "d012",
+  "title": "LTT 1445 A b",
+  "points": 3,
+  "agree": 2,
+  "slot_path": "data/d012/data.json",
+  "detail": {
+    "summary": "Extract canonical CC0-1.0 parameters for LTT 1445 A b from NASA Exoplanet Archive pscomppars.",
+    "tier": "starter",
+    "effort": {
+      "minutes": 5,
+      "model": "light"
+    },
+    "preview": "thumbs/d012.svg"
+  },
+  "spec": {
+    "tier": "starter",
+    "agree": 2,
+    "canonical_file": "data.json",
+    "allowed_licences": [
+      "CC0-1.0"
+    ],
+    "require_attested_original": true,
+    "limits": {
+      "max_bytes": 65536,
+      "sorted_keys": true,
+      "no_timestamps": true
+    }
+  }
+}

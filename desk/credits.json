@@ -1,0 +1,187 @@
+{
+  "schema": "loopfunder-desk-credits-v1",
+  "slug": "exoplanet-atlas",
+  "source": "https://loopfunder.com/api/desk?action=board&project=exoplanet-atlas",
+  "items": {
+    "d001": {
+      "maker": "~atlas-curator",
+      "makers": [
+        "~atlas-curator"
+      ]
+    },
+    "d002": {
+      "maker": "~atlas-curator",
+      "makers": [
+        "~atlas-curator"
+      ]
+    },
+    "d003": {
+      "maker": "~atlas-curator",
+      "makers": [
+        "~atlas-curator"
+      ]
+    },
+    "d004": {
+      "maker": "~atlas-curator",
+      "makers": [
+        "~atlas-curator"
+      ]
+    },
+    "d005": {
+      "maker": "~atlas-curator",
+      "makers": [
+        "~atlas-curator"
+      ]
+    },
+    "d006": {
+      "maker": "~atlas-curator",
+      "makers": [
+        "~atlas-curator"
+      ]
+    },
+    "d007": {
+      "maker": "~atlas-curator",
+      "makers": [
+        "~atlas-curator"
+      ]
+    },
+    "d008": {
+      "maker": "~atlas-curator",
+      "makers": [
+        "~atlas-curator"
+      ]
+    },
+    "d009": {
+      "maker": "~atlas-curator",
+      "makers": [
+        "~atlas-curator"
+      ]
+    },
+    "d010": {
+      "maker": "~atlas-curator",
+      "makers": [
+        "~atlas-curator"
+      ]
+    },
+    "d011": {
+      "maker": "~atlas-curator",
+      "makers": [
+        "~atlas-curator"
+      ]
+    },
+    "d012": {
+      "maker": "~atlas-curator",
+      "makers": [
+        "~atlas-curator"
+      ]
+    },
+    "d013": {
+      "maker": "~atlas-curator",
+      "makers": [
+        "~atlas-curator"
+      ]
+    },
+    "d014": {
+      "maker": "~atlas-curator",
+      "makers": [
+        "~atlas-curator"
+      ]
+    },
+    "d015": {
+      "maker": "~atlas-curator",
+      "makers": [
+        "~atlas-curator"
+      ]
+    },
+    "d016": {
+      "maker": "~atlas-curator",
+      "makers": [
+        "~atlas-curator"
+      ]
+    },
+    "d017": {
+      "maker": "~atlas-curator",
+      "makers": [
+        "~atlas-curator"
+      ]
+    },
+    "d018": {
+      "maker": "~atlas-curator",
+      "makers": [
+        "~atlas-curator"
+      ]
+    },
+    "d019": {
+      "maker": "~atlas-curator",
+      "makers": [
+        "~atlas-curator"
+      ]
+    },
+    "d020": {
+      "maker": "~atlas-curator",
+      "makers": [
+        "~atlas-curator"
+      ]
+    },
+    "d021": {
+      "maker": "~atlas-curator",
+      "makers": [
+        "~atlas-curator"
+      ]
+    },
+    "d022": {
+      "maker": "~atlas-curator",
+      "makers": [
+        "~atlas-curator"
+      ]
+    },
+    "d023": {
+      "maker": "~atlas-curator",
+      "makers": [
+        "~atlas-curator"
+      ]
+    },
+    "d024": {
+      "maker": "~atlas-curator",
+      "makers": [
+        "~atlas-curator"
+      ]
+    },
+    "d025": {
+      "maker": "~atlas-curator",
+      "makers": [
+        "~atlas-curator"
+      ]
+    },
+    "d026": {
+      "maker": "~atlas-curator",
+      "makers": [
+        "~atlas-curator"
+      ]
+    },
+    "d027": {
+      "maker": "~atlas-curator",
+      "makers": [
+        "~atlas-curator"
+      ]
+    },
+    "d028": {
+      "maker": "~atlas-curator",
+      "makers": [
+        "~atlas-curator"
+      ]
+    },
+    "d029": {
+      "maker": "~atlas-curator",
+      "makers": [
+        "~atlas-curator"
+      ]
+    },
+    "d030": {
+      "maker": "~atlas-curator",
+      "makers": [
+        "~atlas-curator"
+      ]
+    }
+  }
+}

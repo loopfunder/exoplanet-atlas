@@ -1,0 +1,30 @@
+{
+  "item_id": "d015",
+  "title": "L 98-59 d",
+  "points": 6,
+  "agree": 2,
+  "slot_path": "data/d015/data.json",
+  "detail": {
+    "summary": "Extract canonical CC0-1.0 parameters for L 98-59 d from NASA Exoplanet Archive pscomppars.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 5,
+      "model": "light"
+    },
+    "preview": "thumbs/d015.svg"
+  },
+  "spec": {
+    "tier": "standard",
+    "agree": 2,
+    "canonical_file": "data.json",
+    "allowed_licences": [
+      "CC0-1.0"
+    ],
+    "require_attested_original": true,
+    "limits": {
+      "max_bytes": 65536,
+      "sorted_keys": true,
+      "no_timestamps": true
+    }
+  }
+}

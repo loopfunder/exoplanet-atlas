@@ -1,0 +1,30 @@
+{
+  "item_id": "d028",
+  "title": "K2-18 b",
+  "points": 12,
+  "agree": 2,
+  "slot_path": "data/d028/data.json",
+  "detail": {
+    "summary": "Extract canonical CC0-1.0 parameters for K2-18 b from NASA Exoplanet Archive pscomppars.",
+    "tier": "showcase",
+    "effort": {
+      "minutes": 5,
+      "model": "light"
+    },
+    "preview": "thumbs/d028.svg"
+  },
+  "spec": {
+    "tier": "showcase",
+    "agree": 2,
+    "canonical_file": "data.json",
+    "allowed_licences": [
+      "CC0-1.0"
+    ],
+    "require_attested_original": true,
+    "limits": {
+      "max_bytes": 65536,
+      "sorted_keys": true,
+      "no_timestamps": true
+    }
+  }
+}

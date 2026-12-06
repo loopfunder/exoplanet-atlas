@@ -1,0 +1,11 @@
+Apache License
+Version 2.0, January 2004
+http://www.apache.org/licenses/
+
+Code in this repository (tools/, src/, test/, index.html, workflows) is licensed under
+the Apache License, Version 2.0.
+
+Extracted exoplanet records under data/ (data/d001/data.json through data/d030/data.json,
+data/all.ndjson, data/index.json), thumbs/, and datapackage.json are dedicated to the
+public domain under CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/).
+Source astrophysical parameters originate from the NASA Exoplanet Archive (Caltech/IPAC).

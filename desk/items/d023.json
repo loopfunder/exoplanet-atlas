@@ -1,0 +1,30 @@
+{
+  "item_id": "d023",
+  "title": "GJ 1214 b",
+  "points": 6,
+  "agree": 2,
+  "slot_path": "data/d023/data.json",
+  "detail": {
+    "summary": "Extract canonical CC0-1.0 parameters for GJ 1214 b from NASA Exoplanet Archive pscomppars.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 5,
+      "model": "light"
+    },
+    "preview": "thumbs/d023.svg"
+  },
+  "spec": {
+    "tier": "standard",
+    "agree": 2,
+    "canonical_file": "data.json",
+    "allowed_licences": [
+      "CC0-1.0"
+    ],
+    "require_attested_original": true,
+    "limits": {
+      "max_bytes": 65536,
+      "sorted_keys": true,
+      "no_timestamps": true
+    }
+  }
+}

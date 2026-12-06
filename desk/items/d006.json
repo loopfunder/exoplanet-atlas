@@ -1,0 +1,30 @@
+{
+  "item_id": "d006",
+  "title": "Ross 128 b",
+  "points": 3,
+  "agree": 2,
+  "slot_path": "data/d006/data.json",
+  "detail": {
+    "summary": "Extract canonical CC0-1.0 parameters for Ross 128 b from NASA Exoplanet Archive pscomppars.",
+    "tier": "starter",
+    "effort": {
+      "minutes": 5,
+      "model": "light"
+    },
+    "preview": "thumbs/d006.svg"
+  },
+  "spec": {
+    "tier": "starter",
+    "agree": 2,
+    "canonical_file": "data.json",
+    "allowed_licences": [
+      "CC0-1.0"
+    ],
+    "require_attested_original": true,
+    "limits": {
+      "max_bytes": 65536,
+      "sorted_keys": true,
+      "no_timestamps": true
+    }
+  }
+}
