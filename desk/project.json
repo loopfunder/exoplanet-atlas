@@ -1,5 +1,6 @@
 {
   "slug": "exoplanet-atlas",
+  "archetype": "data-atlas",
   "repo": "loopfunder/exoplanet-atlas",
   "check_name": "desk-check",
   "desk_bot_id": 363262555,
