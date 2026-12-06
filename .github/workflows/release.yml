@@ -67,6 +67,8 @@ jobs:
       - name: Publish GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPO: ${{ github.repository }}
+          GITHUB_SHA: ${{ github.sha }}
           TAG_INPUT: ${{ github.event.inputs.tag || '' }}
           REF_NAME: ${{ github.ref_name }}
           RELEASE_TITLE: "Nearby Exoplanet Atlas"
@@ -86,10 +88,10 @@ jobs:
           {
             echo "$RELEASE_TITLE ($TAG)"
             echo ""
-            echo "Deterministic CC0-1.0 release archive for $PROJECT_SLUG."
+            echo "Deterministic CC0-1.0 release archive for $PROJECT_SLUG (commit ${GITHUB_SHA:0:12})."
           } > dist/release-notes.md
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" "$ZIP" --clobber
+          if gh release view "$TAG" --repo "$GITHUB_REPO" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$ZIP" --repo "$GITHUB_REPO" --clobber
           else
-            gh release create "$TAG" "$ZIP" --title "$RELEASE_TITLE $TAG" --notes-file dist/release-notes.md
+            gh release create "$TAG" "$ZIP" --repo "$GITHUB_REPO" --target "$GITHUB_SHA" --title "$RELEASE_TITLE $TAG" --notes-file dist/release-notes.md
           fi
