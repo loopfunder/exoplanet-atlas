@@ -1,6 +1,7 @@
 // Browser viewer controller for Nearby Exoplanet Atlas.
 import {
   filterPlanets,
+  measurement,
   parseAtlasState,
   serializeAtlasState,
   sortPlanets
@@ -12,15 +13,6 @@ function esc(s) {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
-}
-
-function fmtNum(val, digits = 2) {
-  if (val === null || val === undefined || !Number.isFinite(Number(val))) return '—';
-  const n = Number(val);
-  if (Math.abs(n) >= 1000) return n.toLocaleString('en-US', { maximumFractionDigits: 1 });
-  if (Math.abs(n) >= 10) return n.toFixed(Math.min(digits, 2));
-  if (Math.abs(n) >= 1) return n.toFixed(digits);
-  return Number(n.toPrecision(3)).toString();
 }
 
 export function initAtlasApp({
@@ -51,7 +43,7 @@ export function initAtlasApp({
   for (const p of planets) {
     const opt = documentObj.createElement('option');
     opt.value = p.planet_id;
-    opt.textContent = p.planet_id.toUpperCase() + ' · ' + p.planet_name + ' (' + fmtNum(p.distance_pc, 2) + ' pc)';
+    opt.textContent = p.planet_id.toUpperCase() + ' · ' + p.planet_name + ' (' + measurement(p.distance_pc, 'pc') + ')';
     planetSel.appendChild(opt);
   }
 
@@ -77,8 +69,8 @@ export function initAtlasApp({
     span.innerHTML =
       esc(p.planet_name) +
       ' <span class="picker-meta">(' +
-      esc(fmtNum(p.distance_pc, 2)) +
-      ' pc)</span>';
+      esc(measurement(p.distance_pc, 'pc')) +
+      ')</span>';
     lbl.appendChild(cb);
     lbl.appendChild(span);
     pickerEl.appendChild(lbl);
@@ -156,16 +148,15 @@ export function initAtlasApp({
       '</div>';
 
     const cards = [
-      { label: 'Distance', value: fmtNum(p.distance_pc, 2) + ' pc', sub: fmtNum(p.distance_ly, 2) + ' light-years' },
-      { label: 'Planet Radius', value: fmtNum(p.radius_earth, 2) + ' R⊕', sub: 'Earth radii' },
-      { label: 'Planet Mass', value: fmtNum(p.mass_earth, 2) + ' M⊕', sub: 'Earth masses' },
-      { label: 'Orbital Period', value: fmtNum(p.orbital_period_days, 2) + ' d', sub: 'Semi-major axis ' + fmtNum(p.semi_major_axis_au, 4) + ' AU' },
-      { label: 'Equilibrium Temp', value: fmtNum(p.equilibrium_temp_k, 0) + ' K', sub: 'Zero-albedo estimate' },
-      { label: 'Insolation Flux', value: fmtNum(p.insolation_earth, 2) + ' S⊕', sub: 'Relative to Earth' },
-      { label: 'Host Star Teff', value: fmtNum(p.stellar_teff_k, 0) + ' K', sub: 'Radius ' + fmtNum(p.stellar_radius_solar, 3) + ' R☉ · Mass ' + fmtNum(p.stellar_mass_solar, 3) + ' M☉' },
-      { label: 'Sky Coordinates', value: fmtNum(p.ra_deg, 3) + '° / ' + fmtNum(p.dec_deg, 3) + '°', sub: 'ICRS RA / Dec' }
+      { label: 'Distance', value: measurement(p.distance_pc, 'pc'), sub: measurement(p.distance_ly, 'light-years') },
+      { label: 'Planet radius', value: measurement(p.radius_earth, 'R⊕', 3), sub: 'Earth radii' },
+      { label: 'Planet mass', value: measurement(p.mass_earth, 'M⊕', 3), sub: 'Earth masses' },
+      { label: 'Orbital period', value: measurement(p.orbital_period_days, 'd', 3), sub: 'Semi-major axis ' + measurement(p.semi_major_axis_au, 'AU', 4) },
+      { label: 'Equilibrium temperature', value: measurement(p.equilibrium_temp_k, 'K', 0), sub: 'Blackbody estimate' },
+      { label: 'Insolation', value: measurement(p.insolation_earth, 'S⊕', 3), sub: 'Flux relative to Earth' },
+      { label: 'Host star temperature', value: measurement(p.stellar_teff_k, 'K', 0), sub: 'Radius ' + measurement(p.stellar_radius_solar, 'R☉', 3) + ' · Mass ' + measurement(p.stellar_mass_solar, 'M☉', 3) },
+      { label: 'Sky coordinates', value: measurement(p.ra_deg, '°', 3) + ' / ' + measurement(p.dec_deg, '°', 3), sub: 'ICRS RA / Dec' }
     ];
-
     documentObj.getElementById('single-metrics').innerHTML = cards
       .map(
         (c) =>
@@ -213,13 +204,13 @@ export function initAtlasApp({
         (p) =>
           '<tr data-planet-id="' + esc(p.planet_id) + '">' +
           '<td><strong>' + esc(p.planet_name) + '</strong><div class="cell-sub">' + esc(p.planet_id.toUpperCase()) + ' · Host: ' + esc(p.hostname) + '</div></td>' +
-          '<td class="num">' + esc(fmtNum(p.distance_pc, 2)) + ' pc<div class="cell-sub">' + esc(fmtNum(p.distance_ly, 2)) + ' ly</div></td>' +
+          '<td class="num">' + esc(measurement(p.distance_pc, 'pc')) + '<div class="cell-sub">' + esc(measurement(p.distance_ly, 'ly')) + '</div></td>' +
           '<td>' + esc(p.discovery_method) + ' (' + esc(String(p.discovery_year)) + ')<div class="cell-sub">' + esc(p.discovery_facility) + '</div></td>' +
-          '<td class="num">' + esc(fmtNum(p.radius_earth, 2)) + '</td>' +
-          '<td class="num">' + esc(fmtNum(p.mass_earth, 2)) + '</td>' +
-          '<td class="num">' + esc(fmtNum(p.orbital_period_days, 2)) + '</td>' +
-          '<td class="num">' + esc(fmtNum(p.equilibrium_temp_k, 0)) + '</td>' +
-          '<td class="num">' + esc(fmtNum(p.insolation_earth, 2)) + '</td>' +
+          '<td class="num">' + esc(measurement(p.radius_earth, '', 3)) + '</td>' +
+          '<td class="num">' + esc(measurement(p.mass_earth, '', 3)) + '</td>' +
+          '<td class="num">' + esc(measurement(p.orbital_period_days, '', 3)) + '</td>' +
+          '<td class="num">' + esc(measurement(p.equilibrium_temp_k, '', 0)) + '</td>' +
+          '<td class="num">' + esc(measurement(p.insolation_earth, '', 3)) + '</td>' +
           '<td><a href="' + esc(p.source_url) + '" target="_blank" rel="noopener noreferrer">NASA Archive</a>' +
           '<div class="cell-sub"><span class="hash" title="' + esc(p.source_sha256) + '">' + esc(p.source_sha256.slice(0, 14)) + '…</span></div></td>' +
           '</tr>'
@@ -236,7 +227,7 @@ export function initAtlasApp({
           '<td><code>' + esc(p.planet_id) + '</code></td>' +
           '<td><strong>' + esc(p.planet_name) + '</strong><div class="cell-sub">Host: ' + esc(p.hostname) + '</div></td>' +
           '<td>' + esc(p.tier || 'starter') + '</td>' +
-          '<td class="num">' + esc(fmtNum(p.distance_pc, 2)) + ' pc</td>' +
+          '<td class="num">' + esc(measurement(p.distance_pc, 'pc')) + '</td>' +
           '<td>' + esc(p.discovery_method) + ' (' + esc(String(p.discovery_year)) + ')</td>' +
           '<td>' + esc(p.discovery_facility) + '</td>' +
           '<td><a href="data/' + esc(p.planet_id) + '/data.json">data.json</a> · <a href="thumbs/' + esc(p.planet_id) + '.svg">card.svg</a> · <a href="' + esc(p.source_url) + '" target="_blank" rel="noopener noreferrer">NASA</a></td>' +

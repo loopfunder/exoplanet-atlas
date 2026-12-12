@@ -8,6 +8,7 @@
  * - index.html (with embedded atlas-data JSON + ./src/app.js ESM viewer)
  */
 
+import { measurement, distanceRange } from '../src/atlas-state.js';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -26,29 +27,17 @@ function escapeXml(s) {
     .replace(/'/g, '&apos;');
 }
 
-function fmtCompact(val, digits = 2) {
-  if (val === null || val === undefined || !Number.isFinite(Number(val))) return '—';
-  const n = Number(val);
-  if (Math.abs(n) >= 1000) return n.toLocaleString('en-US', { maximumFractionDigits: 1 });
-  if (Math.abs(n) >= 10) return n.toFixed(Math.min(digits, 2));
-  if (Math.abs(n) >= 1) return n.toFixed(digits);
-  return Number(n.toPrecision(3)).toString();
-}
-
 function renderThumbSvg(p) {
   const eyebrow = `${p.planet_id.toUpperCase()} · ${p.discovery_method.toUpperCase()} · ${p.discovery_year}`;
   const sub = `Host: ${p.hostname} · ${p.discovery_facility}`;
   const subTrunc = sub.length > 54 ? sub.slice(0, 53).trimEnd() + '…' : sub;
 
-  // Visual planet size indicator scaled gently from Earth radii (clamped 6..26 px)
-  const circleR = Math.max(6, Math.min(26, Math.round(6 + Math.log2(Math.max(0.5, p.radius_earth) + 1) * 5.2)));
-
   const rows = [
-    ['Distance', `${fmtCompact(p.distance_pc, 2)} pc (${fmtCompact(p.distance_ly, 2)} ly)`],
-    ['Radius / Mass', `${fmtCompact(p.radius_earth, 2)} R⊕  ·  ${fmtCompact(p.mass_earth, 2)} M⊕`],
-    ['Orbital Period', `${fmtCompact(p.orbital_period_days, 2)} days (${fmtCompact(p.semi_major_axis_au, 4)} AU)`],
-    ['Equilibrium Temp', `${fmtCompact(p.equilibrium_temp_k, 0)} K  ·  ${fmtCompact(p.insolation_earth, 2)} S⊕`],
-    ['Host Star', `${fmtCompact(p.stellar_teff_k, 0)} K  ·  ${fmtCompact(p.stellar_radius_solar, 2)} R☉  ·  ${fmtCompact(p.stellar_mass_solar, 2)} M☉`]
+    ['Distance', `${measurement(p.distance_pc, 'pc')} (${measurement(p.distance_ly, 'ly')})`],
+    ['Radius / Mass', `${measurement(p.radius_earth, 'R⊕', 3)}  ·  ${measurement(p.mass_earth, 'M⊕', 3)}`],
+    ['Orbital Period', `${measurement(p.orbital_period_days, 'days', 3)} (${measurement(p.semi_major_axis_au, 'AU', 4)})`],
+    ['Equilibrium Temp', `${measurement(p.equilibrium_temp_k, 'K', 0)}  ·  ${measurement(p.insolation_earth, 'S⊕', 3)}`],
+    ['Host Star', `${measurement(p.stellar_teff_k, 'K', 0)}  ·  ${measurement(p.stellar_radius_solar, 'R☉', 3)}  ·  ${measurement(p.stellar_mass_solar, 'M☉', 3)}`]
   ];
 
   const rowsMarkup = rows
@@ -70,7 +59,7 @@ function renderThumbSvg(p) {
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360">\n` +
     `  <rect width="480" height="360" fill="#faf9f6"/>\n` +
     `  <rect width="480" height="92" fill="#0f2b38"/>\n` +
-    `  <circle cx="426" cy="46" r="${circleR}" fill="#e09b2d" stroke="#8ed6ce" stroke-width="2"/>\n` +
+    `  <circle cx="426" cy="46" r="14" fill="#e09b2d" stroke="#8ed6ce" stroke-width="2"/>\n` +
     `  <text x="22" y="27" fill="#8ed6ce" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="11" font-weight="700" letter-spacing="0.6">${escapeXml(eyebrow)}</text>\n` +
     `  <text x="22" y="56" fill="#ffffff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="21" font-weight="700">${escapeXml(p.planet_name)}</text>\n` +
     `  <text x="22" y="77" fill="#c9d9e0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="11.5" font-weight="500">${escapeXml(subTrunc)}</text>\n` +
@@ -214,8 +203,7 @@ const embeddedPayload = {
 };
 
 const safeJson = JSON.stringify(embeddedPayload).replace(/</g, '\\u003c');
-const minDist = Math.min(...planets.map((p) => p.data.distance_pc)).toFixed(2);
-const maxDist = Math.max(...planets.map((p) => p.data.distance_pc)).toFixed(1);
+const distances = distanceRange(planets.map(p => p.data));
 
 const html = `<!doctype html>
 <html lang="en">
@@ -230,7 +218,7 @@ const html = `<!doctype html>
   <meta property="og:site_name" content="Loopfunder" />
   <meta property="og:url" content="https://loopfunder.github.io/exoplanet-atlas/" />
   <meta property="og:title" content="Nearby Exoplanet Atlas" />
-  <meta property="og:description" content="${planets.length} verified confirmed exoplanets from ${minDist} pc to ${maxDist} pc with canonical CC0-1.0 JSON records, shareable deep-links, and bulk NDJSON/CSV exports." />
+  <meta property="og:description" content="${planets.length} verified confirmed exoplanets (${distances}) with canonical CC0-1.0 JSON records, shareable deep-links, and bulk NDJSON/CSV exports." />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Nearby Exoplanet Atlas" />
   <meta name="twitter:description" content="${planets.length} verified confirmed exoplanets from the NASA Exoplanet Archive (CC0-1.0)." />
@@ -551,10 +539,10 @@ const html = `<!doctype html>
   <header>
     <div class="wrap">
       <h1>Nearby Exoplanet Atlas</h1>
-      <p>Canonical, byte-deterministic CC0-1.0 records for ${planets.length} confirmed exoplanets queried from the NASA Exoplanet Archive (pscomppars), ordered from ${minDist} pc to ${maxDist} pc.</p>
+      <p>Canonical, byte-deterministic CC0-1.0 records for ${planets.length} confirmed exoplanets queried from the NASA Exoplanet Archive (pscomppars), ordered by distance (${distances}).</p>
       <div class="header-meta">
         <span class="stat-pill">${planets.length} Verified Planets</span>
-        <span class="stat-pill">${minDist} – ${maxDist} pc</span>
+        <span class="stat-pill">${distances}</span>
         <span class="stat-pill">Blind Agreement = 2</span>
         <span class="stat-pill">CC0-1.0 Data</span>
         <a class="header-link" href="https://loopfunder.com/help-build/exoplanet-atlas">View on Loopfunder</a>

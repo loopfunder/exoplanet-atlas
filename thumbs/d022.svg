@@ -12,13 +12,13 @@
   <text x="444" y="148" text-anchor="end" fill="#0f2b38" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="12.5" font-weight="700">12.59 pc (41.05 ly)</text>
   <line x1="36" y1="159" x2="444" y2="159" stroke="#eeece6" stroke-width="1"/>
   <text x="36" y="179" fill="#525866" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="12.5" font-weight="600">Radius / Mass</text>
-  <text x="444" y="179" text-anchor="end" fill="#0f2b38" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="12.5" font-weight="700">1.88 R⊕  ·  7.99 M⊕</text>
+  <text x="444" y="179" text-anchor="end" fill="#0f2b38" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="12.5" font-weight="700">1.875 R⊕  ·  7.99 M⊕</text>
   <line x1="36" y1="190" x2="444" y2="190" stroke="#eeece6" stroke-width="1"/>
   <text x="36" y="210" fill="#525866" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="12.5" font-weight="600">Orbital Period</text>
-  <text x="444" y="210" text-anchor="end" fill="#0f2b38" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="12.5" font-weight="700">0.737 days (0.0154 AU)</text>
+  <text x="444" y="210" text-anchor="end" fill="#0f2b38" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="12.5" font-weight="700">0.737 days (0.01544 AU)</text>
   <line x1="36" y1="221" x2="444" y2="221" stroke="#eeece6" stroke-width="1"/>
   <text x="36" y="241" fill="#525866" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="12.5" font-weight="600">Equilibrium Temp</text>
-  <text x="444" y="241" text-anchor="end" fill="#0f2b38" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="12.5" font-weight="700">1,958 K  ·  2,657.8 S⊕</text>
+  <text x="444" y="241" text-anchor="end" fill="#0f2b38" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="12.5" font-weight="700">1,958 K  ·  2,657.832 S⊕</text>
   <line x1="36" y1="252" x2="444" y2="252" stroke="#eeece6" stroke-width="1"/>
   <text x="36" y="272" fill="#525866" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="12.5" font-weight="600">Host Star</text>
   <text x="444" y="272" text-anchor="end" fill="#0f2b38" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="12.5" font-weight="700">5,172 K  ·  0.943 R☉  ·  0.905 M☉</text>
