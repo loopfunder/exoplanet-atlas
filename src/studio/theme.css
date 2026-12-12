@@ -1,0 +1,78 @@
+/* Shared navigation and type. Fonts and licenses are served with the project. */
+@font-face{font-family:Studio Fraunces;src:url(./fraunces.woff2) format("woff2");font-style:normal;font-weight:100 900;font-display:swap}
+@font-face{font-family:Studio Outfit;src:url(./outfit.woff2) format("woff2");font-style:normal;font-weight:100 900;font-display:swap}
+@font-face{font-family:Studio Plex;src:url(./plex-mono-500.woff2) format("woff2");font-style:normal;font-weight:500;font-display:swap}
+:root {
+  --lf-display:"Studio Fraunces", Georgia, serif;
+  --lf-sans:"Studio Outfit", system-ui, sans-serif;
+  --lf-mono:"Studio Plex", ui-monospace, monospace;
+  --lf-paper:#faf8f2;
+  --lf-ink:#192b26;
+  --lf-pine:#114a3b;
+  --lf-gold:#f4b943;
+  --lf-margin:clamp(18px,4vw,64px);
+}
+nav.lf-nav {position:relative; display:block; margin:0; padding:0; width:100%; background:var(--lf-paper);color:var(--lf-ink);border:0;border-bottom:1px solid #192b2626;font:500 14px/1.2 var(--lf-sans);box-sizing:border-box;flex:none;}
+.lf-nav .lf-inner{display:flex;align-items:center;gap:18px;min-height:64px;width:calc(100% - 2 * var(--lf-margin));max-width:1376px;margin:0 auto;padding:0;}
+.lf-nav a.lf-brand,.lf-nav a.lf-board,.lf-nav a.lf-browse{display:inline-flex;align-items:center;letter-spacing:0;font-family:var(--lf-sans);text-transform:none;color:inherit;text-decoration:none;gap:8px;margin:0;padding:0;min-height:40px;line-height:1.12;position:static;white-space:nowrap;flex:none;border:0;background:transparent;box-shadow:none;}
+.lf-nav a.lf-brand{font-size:21px;font-weight:650;letter-spacing:-.045em;}
+.lf-nav .lf-brand svg {width:31px;height:31px;display:block;flex:none;}
+.lf-nav a.lf-browse{font-size:14px;font-weight:450;gap:0;color:#515b53;}
+.lf-nav a.lf-browse::before{content:"";display:block;height:20px;width:1px;background:#192b2633;transform:rotate(15deg);margin-right:18px;}
+.lf-nav a.lf-board{margin-left:auto;font-size:14px;font-weight:600;color:var(--lf-pine);gap:5px;}
+.lf-nav a.lf-board svg{display:block;width:16px;height:16px;}
+.lf-nav a.lf-brand:hover,.lf-nav a.lf-board:hover,.lf-nav a.lf-browse:hover{text-decoration:underline;text-underline-offset:4px;color:var(--lf-pine);}
+.lf-nav a:focus-visible{outline:3px solid var(--lf-pine);outline-offset:3px;border-radius:4px;}
+@media(max-width:590px){
+  .lf-nav .lf-inner{gap:8px;min-height:54px;}
+  .lf-nav a.lf-browse{display:none;}
+  .lf-nav a.lf-brand{font-size:19px;gap:6px;}
+  .lf-nav .lf-brand svg{width:27px;height:27px;}
+  .lf-nav a.lf-board{font-size:13px;gap:3px;}
+}
+
+
+:root {
+ --paper:var(--lf-paper); --serif:var(--lf-display); --mono:var(--lf-mono);
+ --ink:#132e36; --marine:#145648; --line:#c4cec6; --gold:#ffd080
+}
+body { font:400 16px/1.48 var(--lf-sans) }
+.wrap,nav.lf-nav .lf-inner { max-width:1200px; width:calc(100% - 2 * var(--lf-margin)); margin-inline:auto }
+h1,.planet-heading { font-weight:465; letter-spacing:-.043em; text-wrap:balance }
+.masthead { padding:30px 0 24px }
+.masthead p { font:500 13px/1.5 var(--lf-mono); margin-top:13px; color:var(--ink-muted) }
+.masthead .header-link { font-size:15px }
+.toolbar-row { padding:8px 0; margin-bottom:20px }
+.toolbar-row .tab-btn { padding-block:11px; font-size:16px; font-weight:550 }
+#planet-select { max-width:410px }
+.card-summary,.size-strip {
+ background-color:#101e29;
+ background-image:radial-gradient(ellipse at 82% 90%,#1f414d80,transparent 68%),linear-gradient(115deg,#0d2b39 0%,#091822 95%);
+}
+.card-summary { border-radius:9px; min-height:320px; position:relative; isolation:isolate; padding:34px clamp(28px,5vw,62px) }
+.card-summary::before {
+ content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+ background-image:radial-gradient(1px 1px at 20% 38%,#fff9 80%,transparent),radial-gradient(1px 1px at 65% 20%,#fff7 80%,transparent),radial-gradient(.9px .9px at 70% 80%,#fff5 80%,transparent);
+ background-size:113px 131px,163px 181px,83px 97px;
+ mask-image:linear-gradient(90deg,transparent 10%,#000 65%)
+}
+.planet-heading { font-size:clamp(38px,4.4vw,64px); font-weight:460; line-height:1.07 }
+.summary-main .discovery { font-size:15px }
+.summary-links { font-size:15px }
+.summary-links a:first-child { color:#13252a; background:var(--lf-gold); min-height:43px }
+.measurement-note { font-size:14px; margin-block:12px 22px }
+.metric-value { font-weight:490; letter-spacing:-.03em }
+.body-name,.body-size { font-size:15px }
+@media(max-width:640px) {
+ .masthead { padding:18px 0 10px; gap:5px }
+ .masthead p { margin-top:9px; font-size:11px }
+ .masthead p span { padding:0 }
+ .masthead .header-link { font-size:13px }
+ .toolbar-row { gap:8px; margin-bottom:14px }
+ .toolbar-row .tab-btn { font-size:14px; padding-block:8px }
+ .card-summary { padding:22px 16px }
+ .planet-heading { font-size:clamp(30px,8vw,42px) }
+ .summary-links { flex-wrap:wrap; font-size:14px; gap:14px }
+ .summary-main .discovery { font-size:14px }
+ .measurement-note { margin-bottom:15px }
+}
