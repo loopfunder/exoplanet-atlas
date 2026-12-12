@@ -39,6 +39,7 @@
         <div class="share-bar">
           <button type="button" id="copy-share-link" class="btn-secondary">Copy link</button>
           <span id="share-status" class="share-status" aria-live="polite"></span>
+          <input type="url" id="share-url" aria-label="Link to this view" readonly hidden />
         </div>
       </div>
 
@@ -67,22 +68,30 @@
           </div>
           <div>
             <label for="compare-max-dist-input">Max distance (pc)</label>
-            <input type="number" id="compare-max-dist-input" min="0.1" max="10000" step="any" placeholder="e.g. 20" />
+            <input type="number" id="compare-max-dist-input" min="0" max="10000" step="any" placeholder="e.g. 20" aria-describedby="compare-dist-note" />
+            <span id="compare-dist-note" role="status"></span>
           </div>
         </div>
 
         <div class="picker-box">
           <div class="picker-header">
             <span id="compare-filter-summary" role="status" class="picker-summary"></span>
-            <button type="button" id="compare-clear-btn" class="btn-secondary">Clear filter</button>
+            <button type="button" id="compare-clear-picks" class="btn-secondary" hidden>Clear picks</button>
+            <button type="button" id="compare-clear-btn" class="btn-secondary">Clear all</button>
           </div>
           <div id="compare-planet-picker" class="picker-grid" role="group" aria-label="Select planets to compare"></div>
         </div>
 
         <figure class="radius-view" id="radius-study" hidden>
-          <figcaption>Planet radii <span>·</span> Earth = 1 R⊕</figcaption>
+          <figcaption>
+            <span>Planet radii · Earth = 1 R⊕</span>
+            <span id="radius-nav" hidden>
+              <button type="button" id="radius-prev" aria-controls="radius-bodies" aria-label="Previous planets">←</button>
+              <button type="button" id="radius-next" aria-controls="radius-bodies" aria-label="Next planets">→</button>
+            </span>
+          </figcaption>
           <div class="size-strip" tabindex="0" role="group" aria-label="Scroll through planet sizes" id="radius-bodies"></div>
-          <p>All disks share a scale. Colours are illustrative. The measurements follow below.</p>
+          <p>All globes share one scale. Colours are illustrative. Choose a planet for its measurements.</p>
         </figure>
         <div class="table-scroll" tabindex="0" role="region" aria-label="Planet measurements">
           <table>

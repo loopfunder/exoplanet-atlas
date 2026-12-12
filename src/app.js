@@ -1,5 +1,6 @@
 // Browser viewer controller for Nearby Exoplanet Atlas.
 import {
+  KNOWN_ATLAS_PARAMS,
   filterPlanets,
   measurement,
   parseAtlasState,
@@ -17,7 +18,7 @@ function esc(s) {
 }
 
 // Each cell has the same pixel width. The two models use identical framing.
-export function renderSizeStudy(rows) {
+export function renderSizeStudy(rows, { links = false } = {}) {
   return sizeStudy(rows).map(({ id, label, radius, diameter }, index) => {
     const image = diameter === null
       ? '<span class="unknown" aria-hidden="true">?</span>'
@@ -25,8 +26,12 @@ export function renderSizeStudy(rows) {
           '.webp" style="width:' + (diameter * 100).toFixed(6) + '%" />';
     const caption = '<span class="body-name">' + esc(label) + '</span>' +
       '<span class="body-size">' + (radius ? esc(measurement(radius, 'R⊕', 5)) : 'Radius unavailable') + '</span>';
-    return '<div class="body-cell" data-reference="' + (index === 0) + '">' +
-      '<div class="body-orb">' + image + '</div>' + caption + '</div>';
+    const content = '<span class="body-orb">' + image + '</span>' + caption;
+    if (links && id) {
+      return '<a class="body-cell" data-view-link href="?view=single&amp;planet=' +
+        encodeURIComponent(id) + '">' + content + '</a>';
+    }
+    return '<div class="body-cell" data-reference="' + (index === 0) + '">' + content + '</div>';
   }).join('');
 }
 
@@ -54,6 +59,50 @@ export function initAtlasApp({
   const filterSummaryEl = documentObj.getElementById('compare-filter-summary');
   const copyShareBtn = documentObj.getElementById('copy-share-link');
   const shareStatusEl = documentObj.getElementById('share-status');
+  const shareLink = documentObj.getElementById('share-url');
+  const distanceNote = documentObj.getElementById('compare-dist-note');
+  const clearPicks = documentObj.getElementById('compare-clear-picks');
+  const study = documentObj.getElementById('radius-study');
+  const chart = documentObj.getElementById('radius-bodies');
+  const chartNav = documentObj.getElementById('radius-nav');
+  const prev = documentObj.getElementById('radius-prev');
+  const next = documentObj.getElementById('radius-next');
+  let shareRevision = 0;
+
+  function clearShare() {
+    shareRevision++;
+    shareStatusEl.textContent = '';
+    shareLink.hidden = true;
+    shareLink.value = '';
+  }
+
+  function distanceError(invalid) {
+    maxDistInput.setAttribute('aria-invalid', invalid ? 'true' : 'false');
+    distanceNote.textContent = invalid
+      ? 'Enter a distance above 0 and up to 10,000 pc. Distance filtering is off.'
+      : '';
+  }
+
+  function updateChartNav() {
+    const remaining = chart.scrollWidth - chart.clientWidth;
+    chartNav.hidden = study.hidden || remaining <= 1;
+    prev.disabled = chart.scrollLeft <= 1;
+    next.disabled = chart.scrollLeft >= remaining - 1;
+  }
+
+  function stepChart(direction) {
+    // Move by whole globes, leaving one in common between adjacent views.
+    const [first, second] = chart.children;
+    if (!second) return;
+    const stride = second.offsetLeft - first.offsetLeft;
+    chart.scrollLeft += direction * stride * Math.max(1, Math.floor(chart.clientWidth / stride) - 1);
+    updateChartNav();
+  }
+
+  prev.addEventListener('click', () => stepChart(-1));
+  next.addEventListener('click', () => stepChart(1));
+  chart.addEventListener('scroll', updateChartNav, { passive: true });
+  windowObj?.addEventListener?.('resize', updateChartNav);
 
   for (const p of planets) {
     const opt = documentObj.createElement('option');
@@ -73,6 +122,7 @@ export function initAtlasApp({
     methodSel.appendChild(opt);
   }
 
+  const choices = [];
   for (const p of planets) {
     const lbl = documentObj.createElement('label');
     lbl.className = 'picker-chip';
@@ -89,6 +139,7 @@ export function initAtlasApp({
     lbl.appendChild(cb);
     lbl.appendChild(span);
     pickerEl.appendChild(lbl);
+    choices.push({ label: lbl, id: cb.value });
   }
 
   const defaultState = {
@@ -114,12 +165,16 @@ export function initAtlasApp({
   function setActiveTab(view) {
     for (const [key, btnId, panelId] of tabs) {
       const active = key === view;
-      documentObj.getElementById(btnId).setAttribute('aria-selected', active ? 'true' : 'false');
+      const tab = documentObj.getElementById(btnId);
+      tab.setAttribute('aria-selected', active ? 'true' : 'false');
+      tab.tabIndex = active ? 0 : -1;
       documentObj.getElementById(panelId).classList.toggle('hidden', !active);
     }
+    if (view === 'compare') updateChartNav();
   }
 
   function syncControlsFromState() {
+    distanceError(false);
     setActiveTab(state.view);
     planetSel.value = planetById.has(state.planet) ? state.planet : defaultState.planet;
     methodSel.value = state.method || '';
@@ -133,6 +188,7 @@ export function initAtlasApp({
   }
 
   function pushUrlState(mode) {
+    clearShare();
     if (!windowObj || !windowObj.history) return;
     const fn = mode === 'push' ? windowObj.history.pushState : windowObj.history.replaceState;
     if (typeof fn !== 'function') return;
@@ -198,31 +254,29 @@ export function initAtlasApp({
   }
 
   function renderCompare() {
-    const filtered = filterPlanets(planets, {
-      q: state.q,
-      method: state.method,
-      max_dist_pc: state.max_dist_pc,
-      selectedIds: state.planets
+    const matches = filterPlanets(planets, {
+      q: state.q, method: state.method, max_dist_pc: state.max_dist_pc
     });
-
-    const parts = ['Showing ' + filtered.length + ' of ' + planets.length + ' exoplanets (sorted by distance)'];
-    if (state.method) parts.push('Method: ' + state.method);
-    if (state.max_dist_pc !== '') parts.push('Max distance: ' + state.max_dist_pc + ' pc');
-    if (state.q) parts.push('Search: "' + state.q + '"');
-    if (state.planets.length > 0) parts.push(state.planets.length + ' selected');
+    const matching = new Set(matches.map(p => p.planet_id));
+    const selected = new Set(state.planets);
+    const filtered = selected.size ? matches.filter(p => selected.has(p.planet_id)) : matches;
+    const outside = selected.size ? selected.size - filtered.length : 0;
+    for (const { label, id } of choices) label.hidden = !matching.has(id) && !selected.has(id);
+    pickerEl.hidden = !matches.length && !selected.size;
+    clearPicks.hidden = !selected.size;
+    const parts = ['Showing ' + filtered.length + ' of ' + planets.length + ' planets by distance'];
+    if (selected.size) parts.push(selected.size + ' selected');
+    if (outside) parts.push(outside + ' outside the filters');
     filterSummaryEl.textContent = parts.join(' · ');
 
-    const study = documentObj.getElementById('radius-study');
-    if (study) {
-      study.hidden = filtered.length === 0;
-      const chart = documentObj.getElementById('radius-bodies');
-      chart.innerHTML = renderSizeStudy(filtered);
-      chart.scrollLeft = 0;
-    }
+    study.hidden = filtered.length === 0;
+    chart.innerHTML = renderSizeStudy(filtered, { links: true });
+    chart.scrollLeft = 0;
+    updateChartNav();
     const tbody = documentObj.getElementById('compare-tbody');
     if (filtered.length === 0) {
       tbody.innerHTML =
-        '<tr><td colspan="9" style="color:var(--ink-muted);text-align:center;padding:18px;">No exoplanets match the active search, method, distance, and selection filters. Use Clear filter to reset.</td></tr>';
+        '<tr><td colspan="9" style="color:var(--ink-muted);text-align:center;padding:18px;">No planets match. Try removing a selection or clearing the filters.</td></tr>';
       return;
     }
 
@@ -264,6 +318,7 @@ export function initAtlasApp({
   }
 
   function applyUrlFromWindow(replaceInvalid) {
+    clearShare();
     const search = windowObj?.location?.search || '';
     const hash = windowObj?.location?.hash || '';
     const parsed = parseAtlasState(search, hash, DATA);
@@ -283,13 +338,30 @@ export function initAtlasApp({
     }
   }
 
-  for (const [key, btnId] of tabs) {
-    documentObj.getElementById(btnId).addEventListener('click', () => {
-      state.view = key;
-      setActiveTab(key);
-      pushUrlState('push');
-    });
+  function activate(key) {
+    if (state.view === key) return;
+    state.view = key;
+    setActiveTab(key);
+    pushUrlState('push');
   }
+
+  tabs.forEach(([key, btnId], index) => {
+    const tab = documentObj.getElementById(btnId);
+    tab.addEventListener('click', () => activate(key));
+    tab.addEventListener('keydown', e => {
+      if (e.altKey || e.metaKey || e.ctrlKey) return;
+      const pos = {
+        Home: 0, End: tabs.length - 1,
+        ArrowLeft: (index + tabs.length - 1) % tabs.length,
+        ArrowRight: (index + 1) % tabs.length
+      }[e.key];
+      if (!Number.isInteger(pos)) return;
+      e.preventDefault();
+      const [target, id] = tabs[pos];
+      activate(target);
+      documentObj.getElementById(id).focus();
+    });
+  });
 
   planetSel.addEventListener('change', () => {
     state.planet = planetSel.value;
@@ -303,6 +375,8 @@ export function initAtlasApp({
     const rawDist = (maxDistInput.value || '').trim();
     const numDist = rawDist ? Number(rawDist) : NaN;
     state.max_dist_pc = Number.isFinite(numDist) && numDist > 0 && numDist <= 10000 ? numDist : '';
+    distanceError(Boolean(maxDistInput.validity?.badInput || (rawDist && state.max_dist_pc === '')));
+    pickerEl.scrollTop = 0;
     renderCompare();
     pushUrlState('replace');
   }
@@ -323,6 +397,14 @@ export function initAtlasApp({
     pushUrlState('replace');
   });
 
+  clearPicks.addEventListener('click', () => {
+    state.planets = [];
+    for (const cb of pickerEl.querySelectorAll('input[type="checkbox"]')) cb.checked = false;
+    renderCompare();
+    searchInput.focus();
+    pushUrlState('replace');
+  });
+
   clearBtn.addEventListener('click', () => {
     state.q = '';
     state.method = '';
@@ -334,27 +416,33 @@ export function initAtlasApp({
   });
 
   copyShareBtn.addEventListener('click', async () => {
-    const qs = serializeAtlasState(state);
-    const origin =
-      windowObj?.location?.origin && windowObj.location.origin !== 'null'
-        ? windowObj.location.origin
-        : '';
-    const pathname = windowObj?.location?.pathname || '/';
-    const shareUrl = origin + pathname + qs;
+    const { origin = '', pathname = '/' } = windowObj?.location || {};
+    const base = /^https?:\/\//.test(origin) ? origin + pathname : 'https://loopfunder.github.io/exoplanet-atlas/';
+    const shareUrl = base + serializeAtlasState(state);
     pushUrlState('replace');
-    try {
-      if (navigatorObj?.clipboard && typeof navigatorObj.clipboard.writeText === 'function') {
+    const requested = shareRevision;
+    if (typeof navigatorObj?.clipboard?.writeText === 'function') {
+      try {
         await navigatorObj.clipboard.writeText(shareUrl);
-        shareStatusEl.textContent = 'Share link copied.';
-      } else {
-        shareStatusEl.textContent = 'Share URL ready: ' + shareUrl;
+        if (requested === shareRevision) shareStatusEl.textContent = 'Share link copied.';
+        return;
+      } catch {
+        // Restricted clipboard. Select the same URL for manual copying below.
       }
-    } catch {
-      shareStatusEl.textContent = 'Share URL ready: ' + shareUrl;
     }
+    if (requested !== shareRevision) return;
+    shareStatusEl.textContent = 'Select and copy this link.';
+    shareLink.value = shareUrl;
+    shareLink.hidden = false;
+    shareLink.focus();
+    shareLink.select();
   });
 
   if (windowObj && typeof windowObj.addEventListener === 'function') {
+    windowObj.addEventListener('hashchange', () => {
+      const hash = new URLSearchParams((windowObj.location.hash || '').replace(/^#\??/, ''));
+      if (KNOWN_ATLAS_PARAMS.some(key => hash.has(key))) applyUrlFromWindow(true);
+    });
     windowObj.addEventListener('popstate', () => {
       applyUrlFromWindow(false);
     });

@@ -13,7 +13,6 @@
 [hidden], .hidden { display:none !important; }
 body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.48 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
 button,input,select { font:inherit; color:inherit; }
-button,select,summary,label:has(input) { cursor:pointer; }
 a { color:var(--marine); text-decoration-thickness:1px; text-underline-offset:3px; }
 a:hover { text-decoration-thickness:2px; }
 :focus-visible { outline:3px solid #146fab; outline-offset:4px; }
@@ -36,7 +35,10 @@ h1,.planet-heading { font:normal clamp(34px,4.1vw,54px)/1.03 var(--serif); lette
 .tab-btn:hover { color:#884016; }
 .share-bar { min-width:0; gap:10px; font-size:14px; }
 .share-status { overflow-wrap:anywhere; }
-.share-status:empty { display:none; }
+.share-status:empty,#compare-dist-note:empty { display:none; }
+#share-url { width:min(320px,100%); border:1px solid var(--marine); padding:8px; border-radius:4px; background:white; }
+#compare-dist-note { display:block; margin-top:5px; font-size:14px; color:#9c3429; }
+[aria-invalid="true"] { border-color:#9c3429; }
 .btn-secondary { min-height:40px; padding:7px 15px; border-radius:6px; border:1px solid #97aba7; background:transparent; color:var(--marine); font-size:14px; font-weight:600; }
 .btn-secondary:hover,.picker-chip:hover { background:#e3eee9; }
 .controls { display:flex; align-items:end; flex-wrap:wrap; gap:14px; margin:0 0 16px; }
@@ -98,7 +100,15 @@ h1,.planet-heading { font:normal clamp(34px,4.1vw,54px)/1.03 var(--serif); lette
 .picker-chip input { flex:none; margin:0; width:17px; height:17px; accent-color:var(--marine); }
 .picker-meta { font-size:12px; color:var(--ink-muted); }
 #radius-study { margin-block:24px; }
-#radius-study figcaption { text-align:left; font-size:13px; margin-bottom:10px; }
+#radius-study figcaption { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:4px; text-align:left; font-size:13px; margin-bottom:10px; }
+#radius-nav { display:flex; gap:6px; }
+#radius-nav button { width:44px; height:44px; font-size:18px; border:1px solid var(--marine); border-radius:50%; background:none; color:var(--marine); }
+#radius-nav button:disabled { border-color:var(--line); color:#677e7d; }
+#radius-nav button:enabled:hover { background:#e3eee9; }
+.size-strip a { color:white; text-decoration:none; }
+.size-strip a:focus-visible { outline-color:var(--gold); }
+.size-strip a .body-name { text-decoration:underline; text-decoration-color:#92cacf; text-underline-offset:3px; }
+.size-strip a:hover .body-name { text-decoration-thickness:2px; color:var(--gold); }
 #radius-study p { font-size:13px; color:var(--ink-muted); }
 .size-strip {
   display:flex; color:white; gap:15px; overflow-x:auto; padding:21px; margin-bottom:10px; border-radius:10px;
@@ -111,7 +121,9 @@ h1,.planet-heading { font:normal clamp(34px,4.1vw,54px)/1.03 var(--serif); lette
 table { border-spacing:0; width:100%; font-size:14px; }
 th,td { padding:13px 11px; text-align:left; vertical-align:top; border-bottom:1px solid var(--line); }
 th { color:var(--ink-muted); font-size:11px; background:#e9eee7; }
-td:first-child { min-width:145px; }
+#view-compare :is(th,td):first-child { position:sticky; left:0; z-index:1; box-shadow:1px 0 var(--line); min-width:clamp(115px,33vw,152px); }
+#view-compare td:first-child { background:var(--paper); }
+#view-compare .table-scroll { scroll-padding-left:clamp(115px,33vw,152px); }
 td a { font-weight:600; }
 .num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
 .cell-sub { color:var(--ink-muted); font-size:12px; margin-top:4px; }
@@ -151,7 +163,10 @@ footer { margin-top:42px; border-top:1px solid var(--line); color:var(--ink-mute
   .metric-value { font-size:22px; }
   .metric { padding-block:16px; }
   .picker-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .picker-chip { font-size:13px; min-height:44px; }
+  .picker-chip { font-size:13px; min-height:44px; overflow-wrap:anywhere; }
+  .picker-summary { flex-basis:100%; }
+  #radius-study figcaption { font-size:11px; }
+  .size-strip .body-cell { width:min(121px,calc(50% - 6px)); }
   .picker-meta { display:none; }
   .source-links { gap:8px; }
   .size-strip { gap:12px; padding:16px; }
