@@ -241,9 +241,11 @@ function createMockDom(initialUrl, embeddedJson) {
         if (!listeners.has(type)) listeners.set(type, []);
         listeners.get(type).push(fn);
       },
-      async dispatchEvent(type) {
+      focus() { el.focused = true; },
+      select() { el.selected = true; },
+      async dispatchEvent(type, init = {}) {
         const results = [];
-        for (const fn of listeners.get(type) || []) results.push(await fn({ type, target: el }));
+        for (const fn of listeners.get(type) || []) results.push(await fn({ type, target: el, ...init }));
         return results;
       },
       querySelectorAll(selector) {
@@ -280,6 +282,14 @@ function createMockDom(initialUrl, embeddedJson) {
     'compare-filter-summary',
     'copy-share-link',
     'share-status',
+    'share-url',
+    'compare-clear-picks',
+    'compare-dist-note',
+    'radius-study',
+    'radius-bodies',
+    'radius-nav',
+    'radius-next',
+    'radius-prev',
     'single-card-summary',
     'single-metrics',
     'single-provenance',
@@ -324,6 +334,10 @@ function createMockDom(initialUrl, embeddedJson) {
       addEventListener(type, fn) {
         if (!windowListeners.has(type)) windowListeners.set(type, []);
         windowListeners.get(type).push(fn);
+      },
+      triggerHash(nextHash) {
+        urlObj.hash = nextHash;
+        for (const fn of windowListeners.get('hashchange') || []) fn({ type: 'hashchange' });
       },
       triggerPopstate(nextUrl) {
         const updated = new URL(nextUrl, urlObj.origin);
@@ -400,4 +414,105 @@ test('index.html + src/app.js restores deep-linked compare state, filters, updat
   dom.windowObj.triggerPopstate('https://loopfunder.github.io/exoplanet-atlas/?view=catalog');
   assert.equal(dom.elements.get('tab-catalog').getAttribute('aria-selected'), 'true');
   assert.equal(dom.elements.get('view-catalog').classList.contains('hidden'), false);
+});
+
+function start(url = 'https://loopfunder.github.io/exoplanet-atlas/') {
+  const dom = createMockDom(url, JSON.stringify(SAMPLE_DATA));
+  const app = initAtlasApp(dom);
+  return { ...dom, ...app, el: id => dom.elements.get(id) };
+}
+
+test('tab focus wraps, supports Home and End and records each actual switch once', async () => {
+  const { el, getState, historyCalls } = start();
+  const keys = ['single', 'compare', 'catalog'];
+  let prevented = 0;
+  async function press(key, expected) {
+    await el('tab-' + getState().view).dispatchEvent('keydown', {key, preventDefault() { prevented++; }});
+    assert.equal(getState().view, expected);
+    assert.equal(el('tab-' + expected).focused, true);
+    for (const s of keys) {
+      assert.equal(el('tab-' + s).tabIndex, s === expected ? 0 : -1);
+      assert.equal(el('view-' + s).classList.contains('hidden'), s !== expected);
+    }
+  }
+  await press('ArrowLeft', 'catalog');
+  await press('ArrowRight', 'single');
+  await press('End', 'catalog');
+  await press('Home', 'single');
+  await el('tab-single').dispatchEvent('click');
+  assert.equal(prevented, 4);
+  assert.equal(historyCalls.length, 4);
+});
+
+test('filter applies to matching choices and the chart while keeping prior picks reachable', async () => {
+  const { el, getState } = start('https://example.org/?view=compare');
+  const choices = el('compare-planet-picker');
+  const visibleIds = () => choices.children.filter(label => !label.hidden).map(label => label.children[0].value);
+  choices.children[0].children[0].checked = true;
+  await choices.dispatchEvent('change');
+  el('compare-search-input').value = 'TESS';
+  await el('compare-search-input').dispatchEvent('input');
+  assert.deepEqual(visibleIds(), ['d001', 'd012']);
+  assert.equal(el('radius-study').hidden, true);
+  assert.match(el('compare-filter-summary').textContent, /1 outside/);
+  await el('compare-clear-picks').dispatchEvent('click');
+  assert.deepEqual(getState().planets, []);
+  assert.deepEqual(visibleIds(), ['d012']);
+  assert.equal(el('compare-search-input').value, 'TESS');
+  assert.equal(el('radius-study').hidden, false);
+  assert.match(el('radius-bodies').innerHTML, /href="\?view=single&amp;planet=d012"/);
+  assert.doesNotMatch(el('radius-bodies').innerHTML, /planet=d001/);
+});
+
+test('bad distances are explained without leaking them into URLs or persisting on reset', async () => {
+  const {el, getState, windowObj} = start('https://example.org/?view=compare');
+  const dist = el('compare-max-dist-input');
+  for (const input of ['0', '-0.5', '10001', 'no']) {
+    dist.value = input;
+    await dist.dispatchEvent('input');
+    assert.equal(dist.getAttribute('aria-invalid'), 'true');
+    assert.match(el('compare-dist-note').textContent, /10,000/);
+    assert.equal(getState().max_dist_pc, '');
+    assert.doesNotMatch(windowObj.location.search, /max_dist/);
+  }
+  await el('compare-clear-btn').dispatchEvent('click');
+  assert.equal(el('compare-dist-note').textContent, '');
+  assert.equal(dist.getAttribute('aria-invalid'), 'false');
+  dist.value = '5.2';
+  await dist.dispatchEvent('input');
+  assert.equal(getState().max_dist_pc, 5.2);
+});
+
+test('blocked clipboard gives a selectable public URL and drops stale links on edits', async () => {
+  const {el,navigatorObj} = start('file:///Users/example/Documents/play/index.html?view=compare&q=TESS');
+  navigatorObj.clipboard.writeText = async () => { throw new Error('denied'); };
+  await el('copy-share-link').dispatchEvent('click');
+  const fallback = el('share-url');
+  assert.equal(fallback.value, 'https://loopfunder.github.io/exoplanet-atlas/?view=compare&q=TESS');
+  assert.ok(fallback.selected && !fallback.hidden);
+  await el('compare-clear-btn').dispatchEvent('click');
+  assert.ok(fallback.hidden);
+  assert.equal(el('share-status').textContent, '');
+});
+
+test('late clipboard replies never confirm a different view', async () => {
+  const {el,navigatorObj} = start();
+  let finish;
+  navigatorObj.clipboard.writeText = () => new Promise(resolve => { finish = resolve; });
+  const copying = el('copy-share-link').dispatchEvent('click');
+  await el('tab-compare').dispatchEvent('click');
+  finish();
+  await copying;
+  assert.equal(el('share-status').textContent, '');
+});
+
+test('legacy hash links work after load while document anchors leave selection intact', () => {
+  const { windowObj, getState } = start();
+  windowObj.triggerHash('#?planet=d014');
+  assert.equal(getState().planet, 'd014');
+  assert.equal(windowObj.location.hash, '');
+  assert.match(windowObj.location.search, /planet=d014/);
+  windowObj.triggerHash('#about-measurements');
+  assert.equal(getState().planet, 'd014');
+  assert.equal(windowObj.location.hash, '#about-measurements');
 });

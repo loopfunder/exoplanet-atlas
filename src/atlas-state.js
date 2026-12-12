@@ -17,6 +17,33 @@ export const KNOWN_ATLAS_PARAMS = Object.freeze([
 
 const KNOWN_PARAM_SET = new Set(KNOWN_ATLAS_PARAMS);
 
+// Only a finite positive distance can place a record on a distance scale.
+function distanceOf(planet) {
+  const value = planet?.distance_pc;
+  return Number.isFinite(value) && value > 0 ? value : Infinity;
+}
+
+export function distanceRange(planets) {
+  const values = planets.map(distanceOf).filter(Number.isFinite);
+  if (!values.length) return 'Distance unavailable';
+  const left = Math.min(...values);
+  const right = Math.max(...values);
+  if (left === right) return left.toFixed(2) + ' pc';
+  return left.toFixed(2) + ' – ' + right.toFixed(1) + ' pc';
+}
+
+// The cards, numeric table and exported artwork should agree, including on
+// nulls. Small orbital values need enough precision to avoid a spurious zero.
+export function measurement(value, unit = '', digits = 2) {
+  if (!Number.isFinite(value)) return '—';
+  const number = value.toLocaleString('en-US', {
+    ...(value !== 0 && Math.abs(value) < 1
+      ? { maximumSignificantDigits: Math.max(3, digits) }
+      : { maximumFractionDigits: digits })
+  });
+  return number + (unit && unit !== '°' ? ' ' : '') + unit;
+}
+
 export function sortPlanets(planets, sortBy = 'distance') {
   const list = [...(Array.isArray(planets) ? planets : [])];
   if (sortBy === 'name') {
@@ -27,9 +54,9 @@ export function sortPlanets(planets, sortBy = 'distance') {
     });
   }
   return list.sort((a, b) => {
-    const da = Number(a?.distance_pc);
-    const db = Number(b?.distance_pc);
-    if (Number.isFinite(da) && Number.isFinite(db) && da !== db) return da - db;
+    const da = distanceOf(a);
+    const db = distanceOf(b);
+    if (da !== db) return da - db;
     const byName = String(a?.planet_name || '').localeCompare(String(b?.planet_name || ''), 'en');
     if (byName !== 0) return byName;
     return String(a?.planet_id || '').localeCompare(String(b?.planet_id || ''), 'en');
@@ -220,7 +247,7 @@ export function filterPlanets(planets, { q = '', method = '', max_dist_pc = '', 
     if (cleanMethod && String(p?.discovery_method || '').trim().toLowerCase() !== cleanMethod) {
       return false;
     }
-    if (hasMaxDist && Number(p?.distance_pc) > maxDistNum) {
+    if (hasMaxDist && distanceOf(p) > maxDistNum) {
       return false;
     }
     if (idSet.size > 0 && !idSet.has(p?.planet_id)) {
@@ -243,4 +270,23 @@ export function filterPlanets(planets, { q = '', method = '', max_dist_pc = '', 
     }
     return true;
   });
+}
+
+// Fit the largest radius to one cell. A common denominator keeps diameters
+// comparable without making very small planets look disproportionately large.
+export function sizeStudy(rows) {
+  if (!rows.length) return [];
+  const bodies = [
+    { id: null, label: 'Earth', radius: 1 },
+    ...rows.map(({ planet_id, planet_name, radius_earth }) => ({
+      id: planet_id,
+      label: planet_name,
+      radius: Number.isFinite(radius_earth) && radius_earth > 0 ? radius_earth : null,
+    }))
+  ];
+  const largest = Math.max(...bodies.map(body => body.radius || 0));
+  return bodies.map(body => ({
+    ...body,
+    diameter: body.radius === null ? null : body.radius / largest
+  }));
 }
