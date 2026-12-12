@@ -223,15 +223,29 @@ const html = `<!doctype html>
   <meta name="twitter:title" content="Nearby Exoplanet Atlas" />
   <meta name="twitter:description" content="${planets.length} verified confirmed exoplanets from the NASA Exoplanet Archive (CC0-1.0)." />
   <link rel="stylesheet" href="./src/atlas.css" />
+  <link rel="stylesheet" href="./src/studio/theme.css">
 </head>
 <body>
+  <nav class="lf-nav" aria-label="Loopfunder">
+  <div class="lf-inner">
+    <a class="lf-brand" href="https://loopfunder.com/"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44" fill="none">
+  <rect width="44" height="44" rx="13" fill="#114a3b"/>
+  <g transform="rotate(-29 22 22)" stroke="#f9f7ef" stroke-width="3.5" stroke-linecap="round">
+    <path d="M22 22c-3-5-5-8-9-8a8 8 0 0 0 0 16c4.5 0 6.3-3.7 9-8s5-8 9-8a8 8 0 0 1 0 16c-2.4 0-4.3-1.1-5.8-3.2"/>
+    <circle cx="31" cy="22" r="2.4" stroke="none" fill="#ffd56b"/>
+  </g>
+</svg>Loopfunder</a>
+    <a class="lf-browse" href="https://loopfunder.com/help-build">All projects</a>
+    <a class="lf-board" href="https://loopfunder.com/help-build/exoplanet-atlas">Project board <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+  </div>
+</nav>
   <header>
     <div class="wrap masthead">
       <div>
-        <h1>Nearby Exoplanet Atlas</h1>
+        <h1>Nearby exoplanets</h1>
         <p>${planets.length} confirmed worlds <span>·</span> ${distances} <span>·</span> NASA Exoplanet Archive</p>
       </div>
-      <a class="header-link" href="https://loopfunder.com/help-build/exoplanet-atlas">Loopfunder ↗</a>
+      <a class="header-link" href="https://loopfunder.com/help-build/exoplanet-atlas">Contribute ↗</a>
     </div>
   </header>
 
