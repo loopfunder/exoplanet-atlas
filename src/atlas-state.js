@@ -271,3 +271,22 @@ export function filterPlanets(planets, { q = '', method = '', max_dist_pc = '', 
     return true;
   });
 }
+
+// Fit the largest radius to one cell. A common denominator keeps diameters
+// comparable without making very small planets look disproportionately large.
+export function sizeStudy(rows) {
+  if (!rows.length) return [];
+  const bodies = [
+    { id: null, label: 'Earth', radius: 1 },
+    ...rows.map(({ planet_id, planet_name, radius_earth }) => ({
+      id: planet_id,
+      label: planet_name,
+      radius: Number.isFinite(radius_earth) && radius_earth > 0 ? radius_earth : null,
+    }))
+  ];
+  const largest = Math.max(...bodies.map(body => body.radius || 0));
+  return bodies.map(body => ({
+    ...body,
+    diameter: body.radius === null ? null : body.radius / largest
+  }));
+}

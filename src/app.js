@@ -4,6 +4,7 @@ import {
   measurement,
   parseAtlasState,
   serializeAtlasState,
+  sizeStudy,
   sortPlanets
 } from './atlas-state.js';
 
@@ -13,6 +14,20 @@ function esc(s) {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
+}
+
+// Each cell has the same pixel width. The two models use identical framing.
+export function renderSizeStudy(rows) {
+  return sizeStudy(rows).map(({ id, label, radius, diameter }, index) => {
+    const image = diameter === null
+      ? '<span class="unknown" aria-hidden="true">?</span>'
+      : '<img alt="" width="640" height="640" src="src/models/' + (index ? 'planet' : 'earth') +
+          '.webp" style="width:' + (diameter * 100).toFixed(6) + '%" />';
+    const caption = '<span class="body-name">' + esc(label) + '</span>' +
+      '<span class="body-size">' + (radius ? esc(measurement(radius, 'R⊕', 5)) : 'Radius unavailable') + '</span>';
+    return '<div class="body-cell" data-reference="' + (index === 0) + '">' +
+      '<div class="body-orb">' + image + '</div>' + caption + '</div>';
+  }).join('');
 }
 
 export function initAtlasApp({
@@ -135,18 +150,22 @@ export function initAtlasApp({
     const p = planetById.get(planetSel.value) || planets[0];
     if (!p) return;
 
+    const system = planets.filter(other => other.hostname === p.hostname);
+    const others = system.length > 1;
     documentObj.getElementById('single-card-summary').innerHTML =
       '<div class="summary-main">' +
-      '<span class="badge">' + esc(p.planet_id.toUpperCase()) + '</span> ' +
-      '<strong class="planet-heading">' + esc(p.planet_name) + '</strong>' +
-      '<div class="summary-sub">Host Star: <strong>' + esc(p.hostname) + '</strong> · ' +
-      esc(p.discovery_method) + ' (' + esc(String(p.discovery_year)) + ') · ' +
-      esc(p.discovery_facility) + '</div>' +
+        '<div class="eyebrow">' + esc(p.planet_id.toUpperCase()) + ' &nbsp; / &nbsp; ' + esc(measurement(p.distance_ly, 'light-years', 3)) + '</div>' +
+        '<h2 class="planet-heading">' + esc(p.planet_name) + '</h2>' +
+        '<p>Orbits <strong>' + esc(p.hostname) + '</strong>' +
+          (p.orbital_period_days > 0 ? ' every ' + esc(measurement(p.orbital_period_days, 'Earth days', 3)) : '') + '.</p>' +
+        '<p class="discovery">' + esc(p.discovery_method) + ' · ' + esc(p.discovery_year) + '<br>' + esc(p.discovery_facility) + '</p>' +
+        '<div class="summary-links"><a data-view-link href="' +
+          esc(serializeAtlasState({view:'compare', planets:system.map(q=>q.planet_id)})) +
+          '">' + (others ? 'Compare this system' : 'Choose comparison') + '</a>' +
+          '<a href="thumbs/' + esc(p.planet_id) + '.svg">Data card</a></div>' +
       '</div>' +
-      '<div class="summary-thumb">' +
-      '<img src="thumbs/' + esc(p.planet_id) + '.svg" alt="' + esc(p.planet_name) + ' parameter card" width="240" height="180" />' +
-      '</div>';
-
+      '<figure class="radius-view"><figcaption>Radius relative to Earth</figcaption>' +
+      '<div class="size-pair">' + renderSizeStudy([p]) + '</div></figure>';
     const cards = [
       { label: 'Distance', value: measurement(p.distance_pc, 'pc'), sub: measurement(p.distance_ly, 'light-years') },
       { label: 'Planet radius', value: measurement(p.radius_earth, 'R⊕', 3), sub: 'Earth radii' },
@@ -169,12 +188,13 @@ export function initAtlasApp({
       .join('');
 
     documentObj.getElementById('single-provenance').innerHTML =
-      '<div><strong>NASA Exoplanet Archive Overview:</strong> <a href="' + esc(p.source_url) + '" target="_blank" rel="noopener noreferrer">' + esc(p.source_url) + '</a></div>' +
-      '<div><strong>Canonical Slot File:</strong> <a href="data/' + esc(p.planet_id) + '/data.json">data/' + esc(p.planet_id) + '/data.json</a> (' + esc(String(p.canonical_bytes || '')) + ' bytes) · Licence: <strong>' + esc(p.licence) + '</strong></div>' +
-      '<div><strong>NASA TAP Row SHA-256:</strong> <span class="hash">' + esc(p.source_sha256) + '</span> (' + esc(String(p.source_bytes)) + ' canonical bytes)</div>' +
-      (p.canonical_sha256
-        ? '<div><strong>Canonical data.json SHA-256:</strong> <span class="hash">' + esc(p.canonical_sha256) + '</span></div>'
-        : '');
+      '<div class="source-links"><a href="' + esc(p.source_url) + '" target="_blank" rel="noopener noreferrer">' +
+        'NASA archive for ' + esc(p.planet_name) + '</a>' +
+        '<a href="data/' + esc(p.planet_id) + '/data.json">Source record · ' + esc(p.canonical_bytes) + ' bytes</a></div>' +
+      '<details><summary>Verify source files</summary><dl class="hash-list">' +
+      '<dt>NASA TAP row · ' + esc(p.source_bytes) + ' bytes</dt><dd>' + esc(p.source_sha256) + '</dd>' +
+      (p.canonical_sha256 ? '<dt>Record · ' + esc(p.licence) + '</dt><dd>' + esc(p.canonical_sha256) + '</dd>' : '') +
+      '</dl><p>Both digests use SHA-256.</p></details>';
   }
 
   function renderCompare() {
@@ -192,6 +212,13 @@ export function initAtlasApp({
     if (state.planets.length > 0) parts.push(state.planets.length + ' selected');
     filterSummaryEl.textContent = parts.join(' · ');
 
+    const study = documentObj.getElementById('radius-study');
+    if (study) {
+      study.hidden = filtered.length === 0;
+      const chart = documentObj.getElementById('radius-bodies');
+      chart.innerHTML = renderSizeStudy(filtered);
+      chart.scrollLeft = 0;
+    }
     const tbody = documentObj.getElementById('compare-tbody');
     if (filtered.length === 0) {
       tbody.innerHTML =
@@ -203,7 +230,7 @@ export function initAtlasApp({
       .map(
         (p) =>
           '<tr data-planet-id="' + esc(p.planet_id) + '">' +
-          '<td><strong>' + esc(p.planet_name) + '</strong><div class="cell-sub">' + esc(p.planet_id.toUpperCase()) + ' · Host: ' + esc(p.hostname) + '</div></td>' +
+          '<td><a data-view-link href="?view=single&amp;planet=' + encodeURIComponent(p.planet_id) + '">' + esc(p.planet_name) + '</a><div class="cell-sub">' + esc(p.planet_id.toUpperCase()) + ' · Host: ' + esc(p.hostname) + '</div></td>' +
           '<td class="num">' + esc(measurement(p.distance_pc, 'pc')) + '<div class="cell-sub">' + esc(measurement(p.distance_ly, 'ly')) + '</div></td>' +
           '<td>' + esc(p.discovery_method) + ' (' + esc(String(p.discovery_year)) + ')<div class="cell-sub">' + esc(p.discovery_facility) + '</div></td>' +
           '<td class="num">' + esc(measurement(p.radius_earth, '', 3)) + '</td>' +
@@ -225,7 +252,7 @@ export function initAtlasApp({
         (p) =>
           '<tr data-planet-id="' + esc(p.planet_id) + '">' +
           '<td><code>' + esc(p.planet_id) + '</code></td>' +
-          '<td><strong>' + esc(p.planet_name) + '</strong><div class="cell-sub">Host: ' + esc(p.hostname) + '</div></td>' +
+          '<td><a data-view-link href="?view=single&amp;planet=' + encodeURIComponent(p.planet_id) + '">' + esc(p.planet_name) + '</a><div class="cell-sub">Host: ' + esc(p.hostname) + '</div></td>' +
           '<td>' + esc(p.tier || 'starter') + '</td>' +
           '<td class="num">' + esc(measurement(p.distance_pc, 'pc')) + '</td>' +
           '<td>' + esc(p.discovery_method) + ' (' + esc(String(p.discovery_year)) + ')</td>' +

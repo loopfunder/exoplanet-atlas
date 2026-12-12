@@ -222,331 +222,16 @@ const html = `<!doctype html>
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Nearby Exoplanet Atlas" />
   <meta name="twitter:description" content="${planets.length} verified confirmed exoplanets from the NASA Exoplanet Archive (CC0-1.0)." />
-  <style>
-    :root {
-      --bg: #faf9f6;
-      --surface: #ffffff;
-      --surface-muted: #f3f2ee;
-      --header: #0f2b38;
-      --ink: #16181d;
-      --ink-muted: #5b6170;
-      --accent: #0f6b64;
-      --amber: #e09b2d;
-      --border: #dfddd6;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.5;
-    }
-    .wrap {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-    header {
-      background: var(--header);
-      color: #ffffff;
-      padding: 28px 0 24px;
-      border-bottom: 4px solid var(--amber);
-    }
-    header h1 {
-      margin: 0 0 8px;
-      font-size: 28px;
-      line-height: 1.2;
-    }
-    header p {
-      margin: 0 0 14px;
-      color: #d6e4ea;
-      max-width: 780px;
-      font-size: 15px;
-    }
-    .header-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      font-size: 13px;
-    }
-    .stat-pill {
-      background: rgba(255, 255, 255, 0.12);
-      color: #e8f5f3;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-weight: 600;
-    }
-    .header-link {
-      color: #ffd382;
-      text-decoration: none;
-      font-weight: 600;
-      margin-left: auto;
-    }
-    .header-link:hover { text-decoration: underline; }
-    main { padding: 22px 0 40px; }
-    .toolbar-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-    }
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .tab-btn {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      padding: 9px 15px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 600;
-    }
-    .tab-btn[aria-selected="true"] {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-    }
-    .share-bar {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .btn-secondary {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      padding: 8px 13px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
-    }
-    .btn-secondary:hover { background: var(--surface-muted); }
-    .share-status {
-      font-size: 13px;
-      color: var(--accent);
-      font-weight: 600;
-    }
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-    }
-    .hidden { display: none; }
-    .controls {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-    label {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--ink-muted);
-      margin-bottom: 5px;
-    }
-    select, input[type="text"], input[type="search"], input[type="number"] {
-      width: 100%;
-      padding: 9px 11px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 14px;
-      background: #ffffff;
-      color: var(--ink);
-    }
-    .card-summary {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      padding: 14px 16px;
-      background: var(--surface-muted);
-      border-radius: 10px;
-      margin-bottom: 16px;
-    }
-    .badge {
-      display: inline-block;
-      background: var(--header);
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 5px;
-      vertical-align: middle;
-    }
-    .planet-heading {
-      font-size: 20px;
-      vertical-align: middle;
-    }
-    .summary-sub {
-      margin-top: 4px;
-      color: var(--ink-muted);
-      font-size: 14px;
-    }
-    .summary-thumb img {
-      display: block;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #ffffff;
-    }
-    .metrics {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    .metric {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-      background: #ffffff;
-    }
-    .metric-label {
-      font-size: 12px;
-      color: var(--ink-muted);
-      font-weight: 600;
-    }
-    .metric-value {
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--header);
-      margin-top: 2px;
-    }
-    .metric-sub {
-      font-size: 12px;
-      color: var(--ink-muted);
-      margin-top: 2px;
-    }
-    .provenance {
-      border-top: 1px solid var(--border);
-      padding-top: 14px;
-      font-size: 13px;
-      color: var(--ink-muted);
-      display: grid;
-      gap: 6px;
-    }
-    .provenance a { color: var(--accent); }
-    .hash {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
-      word-break: break-all;
-      color: var(--ink);
-    }
-    .picker-box {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-      background: var(--surface-muted);
-      margin-bottom: 16px;
-    }
-    .picker-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-    .picker-summary {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--ink);
-    }
-    .picker-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-      gap: 6px 10px;
-      max-height: 170px;
-      overflow-y: auto;
-    }
-    .picker-chip {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 13px;
-      font-weight: 500;
-      text-transform: none;
-      letter-spacing: 0;
-      color: var(--ink);
-      margin: 0;
-    }
-    .picker-meta { color: var(--ink-muted); font-size: 12px; }
-    .table-scroll { overflow-x: auto; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13.5px;
-    }
-    th, td {
-      padding: 10px 8px;
-      border-bottom: 1px solid var(--border);
-      text-align: left;
-      vertical-align: top;
-    }
-    th {
-      font-size: 11.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--ink-muted);
-      background: var(--surface-muted);
-    }
-    th.num, td.num { text-align: right; white-space: nowrap; }
-    .cell-sub {
-      font-size: 12px;
-      color: var(--ink-muted);
-    }
-    .exports-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-    .export-card {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-      background: var(--surface-muted);
-    }
-    .export-card a {
-      color: var(--accent);
-      font-weight: 700;
-      text-decoration: none;
-    }
-    .export-card a:hover { text-decoration: underline; }
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 20px 0 36px;
-      font-size: 13px;
-      color: var(--ink-muted);
-    }
-    footer a { color: var(--accent); }
-  </style>
+  <link rel="stylesheet" href="./src/atlas.css" />
 </head>
 <body>
   <header>
-    <div class="wrap">
-      <h1>Nearby Exoplanet Atlas</h1>
-      <p>Canonical, byte-deterministic CC0-1.0 records for ${planets.length} confirmed exoplanets queried from the NASA Exoplanet Archive (pscomppars), ordered by distance (${distances}).</p>
-      <div class="header-meta">
-        <span class="stat-pill">${planets.length} Verified Planets</span>
-        <span class="stat-pill">${distances}</span>
-        <span class="stat-pill">Blind Agreement = 2</span>
-        <span class="stat-pill">CC0-1.0 Data</span>
-        <a class="header-link" href="https://loopfunder.com/help-build/exoplanet-atlas">View on Loopfunder</a>
+    <div class="wrap masthead">
+      <div>
+        <h1>Nearby Exoplanet Atlas</h1>
+        <p>${planets.length} confirmed worlds <span>·</span> ${distances} <span>·</span> NASA Exoplanet Archive</p>
       </div>
+      <a class="header-link" href="https://loopfunder.com/help-build/exoplanet-atlas">Loopfunder ↗</a>
     </div>
   </header>
 
@@ -554,12 +239,12 @@ const html = `<!doctype html>
     <div class="wrap">
       <div class="toolbar-row">
         <div class="tabs" role="tablist" aria-label="Atlas views">
-          <button class="tab-btn" role="tab" id="tab-single" aria-selected="true" aria-controls="view-single">Single Planet Card</button>
-          <button class="tab-btn" role="tab" id="tab-compare" aria-selected="false" aria-controls="view-compare">Side-by-Side Comparison</button>
-          <button class="tab-btn" role="tab" id="tab-catalog" aria-selected="false" aria-controls="view-catalog">Catalog &amp; Bulk Exports</button>
+          <button class="tab-btn" role="tab" id="tab-single" aria-selected="true" aria-controls="view-single">Planet</button>
+          <button class="tab-btn" role="tab" id="tab-compare" aria-selected="false" aria-controls="view-compare">Compare</button>
+          <button class="tab-btn" role="tab" id="tab-catalog" aria-selected="false" aria-controls="view-catalog">Catalog</button>
         </div>
         <div class="share-bar">
-          <button type="button" id="copy-share-link" class="btn-secondary">Copy share link</button>
+          <button type="button" id="copy-share-link" class="btn-secondary">Copy link</button>
           <span id="share-status" class="share-status" aria-live="polite"></span>
         </div>
       </div>
@@ -567,11 +252,12 @@ const html = `<!doctype html>
       <section id="view-single" class="panel" role="tabpanel" aria-labelledby="tab-single">
         <div class="controls">
           <div>
-            <label for="planet-select">Confirmed Exoplanet (by distance)</label>
+            <label for="planet-select">Choose a planet</label>
             <select id="planet-select"></select>
           </div>
         </div>
-        <div id="single-card-summary" class="card-summary"></div>
+        <div id="single-card-summary" class="card-summary" aria-live="polite"></div>
+        <p class="measurement-note">The globes show relative size. Their colours are illustrative. <a href="#about-measurements">About the measurements</a></p>
         <div id="single-metrics" class="metrics"></div>
         <div id="single-provenance" class="provenance"></div>
       </section>
@@ -580,7 +266,7 @@ const html = `<!doctype html>
         <div class="controls">
           <div>
             <label for="compare-search-input">Search planet, host star, or facility</label>
-            <input type="search" id="compare-search-input" placeholder="e.g. TRAPPIST-1, TESS, Keck" />
+            <input type="search" id="compare-search-input" maxlength="80" placeholder="TRAPPIST-1, TESS, Keck" />
           </div>
           <div>
             <label for="compare-method-select">Discovery method</label>
@@ -588,19 +274,24 @@ const html = `<!doctype html>
           </div>
           <div>
             <label for="compare-max-dist-input">Max distance (pc)</label>
-            <input type="number" id="compare-max-dist-input" min="0.1" max="10000" step="0.5" placeholder="e.g. 20" />
+            <input type="number" id="compare-max-dist-input" min="0.1" max="10000" step="any" placeholder="e.g. 20" />
           </div>
         </div>
 
         <div class="picker-box">
           <div class="picker-header">
-            <span id="compare-filter-summary" class="picker-summary"></span>
+            <span id="compare-filter-summary" role="status" class="picker-summary"></span>
             <button type="button" id="compare-clear-btn" class="btn-secondary">Clear filter</button>
           </div>
           <div id="compare-planet-picker" class="picker-grid" role="group" aria-label="Select planets to compare"></div>
         </div>
 
-        <div class="table-scroll">
+        <figure class="radius-view" id="radius-study" hidden>
+          <figcaption>Planet radii <span>·</span> Earth = 1 R⊕</figcaption>
+          <div class="size-strip" tabindex="0" role="group" aria-label="Scroll through planet sizes" id="radius-bodies"></div>
+          <p>All disks share a scale. Colours are illustrative. The measurements follow below.</p>
+        </figure>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Planet measurements">
           <table>
             <thead>
               <tr>
@@ -644,7 +335,7 @@ const html = `<!doctype html>
           </div>
         </div>
 
-        <div class="table-scroll">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Source catalog">
           <table>
             <thead>
               <tr>
@@ -666,6 +357,13 @@ const html = `<!doctype html>
 
   <footer>
     <div class="wrap">
+      <div id="about-measurements"><strong>Reading the atlas</strong>
+        <p>One Earth radius is 1 R⊕. The NASA archive may calculate a missing radius or mass from a
+        <a href="https://exoplanetarchive.ipac.caltech.edu/docs/pscp_about.html">mass-radius relationship</a>.
+        The models show relative size only. A dash means the value is unavailable.</p>
+        <p>Equilibrium temperature is a <a href="https://exoplanetarchive.ipac.caltech.edu/docs/API_PS_columns.html">blackbody estimate</a>.
+        Surface conditions can differ. Distances are in parsecs (pc) and light-years (ly).</p>
+      </div>
       <div><strong>Source:</strong> NASA Exoplanet Archive composite planet parameters (<code>pscomppars</code>), Caltech/IPAC.</div>
       <div><strong>Licences:</strong> Records, SVG cards, and <code>datapackage.json</code> are <strong>CC0-1.0</strong>; viewer, scripts, and tests are <strong>Apache-2.0</strong>.</div>
     </div>
