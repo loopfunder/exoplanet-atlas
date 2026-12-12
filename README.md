@@ -2,6 +2,8 @@
 
 Canonical, byte-deterministic `CC0-1.0` records for 30 confirmed nearby and benchmark exoplanets queried from the live NASA Exoplanet Archive (`pscomppars` table).
 
+[Review a worked example](docs/QUALITY-GAUNTLET.md) and check its source, arithmetic and presentation.
+
 ## Interactive Atlas & Live Exports
 
 - Interactive viewer: https://loopfunder.github.io/exoplanet-atlas/
